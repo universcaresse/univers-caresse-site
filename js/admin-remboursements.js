@@ -276,7 +276,7 @@ function remAfficherArticles() {
             +     '<button class="bouton bouton-petit" onclick="remQteArticle(' + i + ',1)">+</button>'
             +   '</div>'
             +   '<label class="texte-secondaire" for="rem-art-prix-' + i + '">Prix payé</label>'
-            +   '<input type="text" inputmode="decimal" class="form-ctrl" style="max-width:90px" id="rem-art-prix-' + i + '" value="' + a.prix_rembourse.toFixed(2).replace('.', ',') + '" oninput="remSetPrixArticle(' + i + ',this.value)">'
+            +   '<input type="text" inputmode="decimal" data-argent class="form-ctrl" style="max-width:90px" id="rem-art-prix-' + i + '" value="' + a.prix_rembourse.toFixed(2).replace('.', ',') + '" oninput="remSetPrixArticle(' + i + ',this.value)">'
             +   '<select class="form-ctrl" style="max-width:200px" id="rem-art-dest-' + i + '" onchange="remSetDestArticle(' + i + ',this.value)">'
             +     '<option value="inventaire"' + (a.destination === 'inventaire' ? ' selected' : '') + '>Retour en inventaire</option>'
             +     '<option value="perte"' + (a.destination === 'perte' ? ' selected' : '') + '>Perte</option>'
@@ -323,8 +323,8 @@ function remSetDestArticle(i, val) {
 function remSetPrixArticle(i, val) {
   const a = remArticles[i];
   if (!a) return;
-  let p = parseFloat(String(val).replace(',', '.'));
-  if (isNaN(p) || p < 0) p = 0;
+  let p = nombreSaisi(val);
+  if (p < 0) p = 0;
   a.prix_rembourse = p;
   remMajSousTotal(i);
   remRecalculer();
@@ -343,7 +343,7 @@ function remMajSousTotal(i) {
 function remAjouterLibre() {
   const type        = document.getElementById('rem-libre-type').value || 'livraison';
   const description = document.getElementById('rem-libre-description').value.trim();
-  const montant     = parseFloat(String(document.getElementById('rem-libre-montant').value).replace(',', '.')) || 0;
+  const montant     = nombreSaisi(document.getElementById('rem-libre-montant').value);
 
   if (montant <= 0) {
     afficherMsg('remboursements', 'Entrer un montant valide.', 'erreur');

@@ -22,8 +22,7 @@ var EF_SCRAPING_IDS = ['FOUR-001', 'FOUR-002', 'FOUR-003', 'FOUR-004'];
 
 // ─── HELPERS ───
 function efParseFlt(val) {
-  if (val === null || val === undefined || val === '') return 0;
-  return parseFloat(String(val).replace(/\s/g, '').replace(',', '.')) || 0;
+  return nombreSaisi(val);
 }
 
 function efAScraping(four_id) {
@@ -465,7 +464,7 @@ function efRendreLigneSaisie() {
       '</select>' +
     '</td>' +
     '<td><input type="text" inputmode="decimal" class="form-ctrl" id="ef-qte" placeholder="Qté" oninput="efMajLigneTotal()"></td>' +
-    '<td><input type="text" inputmode="decimal" class="form-ctrl" id="ef-prix" placeholder="Prix $" oninput="efMajLigneTotal()"></td>' +
+    '<td><input type="text" inputmode="decimal" class="form-ctrl" data-argent id="ef-prix" placeholder="Prix $" oninput="efMajLigneTotal()"></td>' +
     '<td id="ef-total-ligne">—</td>' +
     '<td>' +
       '<button class="bouton bouton-petit" id="ef-btn-ajouter" onclick="efAjouterLigne()" title="Ajouter">+</button>' +
@@ -1008,7 +1007,7 @@ function efConfirmerModalFormat() {
   if (sel) {
     var opt = document.createElement('option');
     opt.value = JSON.stringify({ quantite: efParseFlt(qte), unite: unite });
-    opt.textContent = qte + ' ' + unite;
+    opt.textContent = String(efParseFlt(qte)).replace('.', ',') + ' ' + unite;
     var optNew = Array.from(sel.options).find(function(o) { return o.value === '__nouveau__'; });
     if (optNew) sel.insertBefore(opt, optNew);
     else sel.appendChild(opt);

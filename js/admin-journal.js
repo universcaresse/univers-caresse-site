@@ -84,8 +84,8 @@ function jgLigneHtml(compte, cote, montant) {
   return ''
     + '<div class="jg-ligne" style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap">'
     +   '<select class="form-ctrl jg-compte" style="flex:1;min-width:170px" onchange="jgRecalculerBalance()">' + jgOptionsComptes(compte || '') + '</select>'
-    +   '<input type="text" inputmode="decimal" class="form-ctrl jg-debit" style="max-width:120px" placeholder="Débit" value="' + vDebit + '" oninput="jgSaisieMontant(this, \'debit\')">'
-    +   '<input type="text" inputmode="decimal" class="form-ctrl jg-credit" style="max-width:120px" placeholder="Crédit" value="' + vCredit + '" oninput="jgSaisieMontant(this, \'credit\')">'
+    +   '<input type="text" inputmode="decimal" data-argent class="form-ctrl jg-debit" style="max-width:120px" placeholder="Débit" value="' + vDebit + '" oninput="jgSaisieMontant(this, \'debit\')">'
+    +   '<input type="text" inputmode="decimal" data-argent class="form-ctrl jg-credit" style="max-width:120px" placeholder="Crédit" value="' + vCredit + '" oninput="jgSaisieMontant(this, \'credit\')">'
     +   '<button class="bouton bouton-petit bouton-rouge" onclick="jgSupprimerLigne(this)" title="Retirer la ligne">✕</button>'
     + '</div>';
 }
@@ -127,7 +127,7 @@ function jgSaisieMontant(input, cote) {
 }
 
 function jgMontant(v) {
-  return parseFloat(String(v || '').replace(',', '.')) || 0;
+  return nombreSaisi(v);
 }
 
 function jgRecalculerBalance() {

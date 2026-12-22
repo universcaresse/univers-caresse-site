@@ -307,9 +307,8 @@ function cmdRafraichirPanier() {
 
 function cmdCalculerSolde() {
   const totalPrevu  = cmdLignes.reduce((s, l) => s + (l.prix_unitaire * l.quantite), 0);
-  const acompteRaw  = String(document.getElementById('cmd-acompte').value).replace(',', '.');
-  const acompteNum  = parseFloat(acompteRaw);
-  const acompte     = (isNaN(acompteNum) || acompteNum < 0) ? 0 : acompteNum;
+  const acompteNum  = nombreSaisi(document.getElementById('cmd-acompte').value);
+  const acompte     = Math.max(0, acompteNum);
   const solde       = Math.max(0, totalPrevu - acompte);
   document.getElementById('cmd-total-prevu').value = formaterPrix(totalPrevu);
   document.getElementById('cmd-solde').value       = formaterPrix(solde);
@@ -339,7 +338,7 @@ async function enregistrerCommande() {
 
   const cmd_id    = cmdIdEnCours;
   let resCree     = null;
-  const acompte   = parseFloat(String(document.getElementById('cmd-acompte').value).replace(',', '.')) || 0;
+  const acompte   = nombreSaisi(document.getElementById('cmd-acompte').value);
   const totalPrevu = cmdLignes.reduce((s, l) => s + (l.prix_unitaire * l.quantite), 0);
   const solde     = Math.max(0, totalPrevu - acompte);
   const notes     = document.getElementById('cmd-notes').value;
@@ -726,7 +725,7 @@ async function voirDetailCommande(cmd_id) {
     actionsHTML += `<div id="bloc-poste-${c.cmd_id}" class="cache">`;
     actionsHTML += `<div style="background:#fff4e6;border:1px solid #f0c98b;border-radius:6px;padding:10px 12px;margin-bottom:10px;font-size:0.85rem;color:#7a5a2a">⚠️ Attention, générer l'étiquette achète l'envoi chez Poste Canada et facture votre compte.</div>`;
     actionsHTML += `<div class="form-label">Poids du colis (g, boîte incluse)</div>`;
-    actionsHTML += `<input id="etiq-poids-${c.cmd_id}" type="number" min="1" value="${c.poids_colis || ''}" placeholder="ex. 250" style="width:100%;padding:10px;border:1px solid var(--primary);border-radius:6px;margin-bottom:10px">`;
+    actionsHTML += `<input id="etiq-poids-${c.cmd_id}" type="text" inputmode="decimal" value="${c.poids_colis || ''}" placeholder="ex. 250" style="width:100%;padding:10px;border:1px solid var(--primary);border-radius:6px;margin-bottom:10px">`;
     actionsHTML += `<button class="bouton bouton-or" onclick="genererEtiquette('${c.cmd_id}')">Générer l'étiquette</button>`;
     actionsHTML += `</div>`;
   }
@@ -1157,7 +1156,7 @@ function fermerFormCompleter() {
 // Crée le lien de paiement Square de la proposition, ferme l'ancien et retient le nouveau (19 nov. 2026 : sert au
 // bouton « Générer le lien Square » et à l'envoi, qui le crée lui-même s'il manque). Rend { ok, url, message }.
 async function cmdCompleterCreerLien(c) {
-  const livraison = parseFloat(String(document.getElementById('completer-livraison').value).replace(',', '.')) || 0;
+  const livraison = nombreSaisi(document.getElementById('completer-livraison').value);
   const rabais = cmdCompleterCalculerRabais();
   const montant = Math.max(0, Math.round((cmdCompleterSousTotalPrets() + livraison - rabais) * 100) / 100);
   if (montant <= 0) return { ok: false, message: 'Montant invalide — aucun produit prêt à payer.' };
@@ -1246,7 +1245,7 @@ function cmdCompleterMajPoids() {
 async function cmdCompleterCalculerTarif() {
   const c = toutesCommandes.find(x => x.cmd_id === cmdCompleterIdEnCours);
   if (!c) return;
-  const poids = parseFloat(String(document.getElementById('completer-poids').value).replace(',', '.')) || 0;
+  const poids = nombreSaisi(document.getElementById('completer-poids').value);
   if (poids <= 0) { afficherMsg('commandes', 'Indique d\'abord un poids.', 'erreur'); return; }
   if (!c.code_postal) { afficherMsg('commandes', 'Aucun code postal pour cette commande.', 'erreur'); return; }
   const cpNettoye = String(c.code_postal).replace(/[\s-]+/g, '').toUpperCase();
@@ -1449,11 +1448,11 @@ function cmdCompleterCalculerRabais() {
     return sousTotal * (p.valeur / 100);
   }
   if (data.kind === 'montant') {
-    const v = parseFloat(String(document.getElementById('completer-rabais-libre').value).replace(',', '.')) || 0;
+    const v = nombreSaisi(document.getElementById('completer-rabais-libre').value);
     return Math.max(0, v);
   }
   if (data.kind === 'pourcentage') {
-    const v = parseFloat(String(document.getElementById('completer-rabais-libre').value).replace(',', '.')) || 0;
+    const v = nombreSaisi(document.getElementById('completer-rabais-libre').value);
     return sousTotal * (Math.max(0, Math.min(100, v)) / 100);
   }
   return 0;
@@ -1469,7 +1468,7 @@ function cmdCompleterNomPromo() {
   }
   if (data.kind === 'montant') return 'Rabais';
   if (data.kind === 'pourcentage') {
-    const v = parseFloat(String(document.getElementById('completer-rabais-libre').value).replace(',', '.')) || 0;
+    const v = nombreSaisi(document.getElementById('completer-rabais-libre').value);
     return `Rabais (${v} %)`;
   }
   return '';
@@ -1496,7 +1495,7 @@ async function apercuProposition() {
   const courriel  = document.getElementById('completer-courriel').value.trim();
   const note      = document.getElementById('completer-note').value;
   const square    = document.getElementById('completer-square').value.trim();
-  const livraisonNum = parseFloat(String(document.getElementById('completer-livraison').value).replace(',', '.')) || 0;
+  const livraisonNum = nombreSaisi(document.getElementById('completer-livraison').value);
   const rabais    = cmdCompleterCalculerRabais();
   const sousTotalPrets = cmdCompleterSousTotalPrets();
   const totalAvec = Math.max(0, sousTotalPrets + livraisonNum - rabais);
@@ -1567,7 +1566,7 @@ async function envoyerPropositionV3() {
   const livraison = document.getElementById('completer-livraison').value;
   const note      = document.getElementById('completer-note').value;
   let square      = document.getElementById('completer-square').value.trim();
-  const livraisonNum = parseFloat(String(livraison).replace(',', '.')) || 0;
+  const livraisonNum = nombreSaisi(livraison);
 
   // Courriel vérifié avant de toucher à quoi que ce soit (18 nov. 2026) : un courriel invalide faisait sortir
   // le stock sans que la proposition parte
@@ -1992,7 +1991,7 @@ function choisirPosteCanada(cmd_id) {
 
 async function genererEtiquette(cmd_id) {
   const champPoids = document.getElementById('etiq-poids-' + cmd_id);
-  const poids = parseFloat(champPoids ? champPoids.value : '');
+  const poids = nombreSaisi(champPoids ? champPoids.value : '');
   if (!poids || poids <= 0) {
     afficherMsg('commandes', 'Entre le poids du colis en grammes avant de générer.', 'erreur');
     return;

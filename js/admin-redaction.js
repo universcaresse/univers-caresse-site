@@ -99,7 +99,7 @@ function redCliquer(el) {
     const safeVal = String(val).replace(/"/g, '&quot;');
     body = `
       ${isPct ? '<div class="form-label" style="margin-bottom:6px">Valeur en % — ex: 5 pour 5%</div>' : ''}
-      <input type="text" class="form-ctrl" id="red-champ" value="${safeVal}" oninput="redMettreAJour()" style="width:100%">`;
+      <input type="text"${isPct ? ' inputmode="decimal"' : ''} class="form-ctrl" id="red-champ" value="${safeVal}" oninput="redMettreAJour()" style="width:100%">`;
   }
 
   const panneau = document.getElementById('red-panneau');
@@ -126,7 +126,7 @@ function redMettreAJour() {
   const isPhoto = el && el.dataset.type === 'photo';
 
   if (isPct) {
-    const n = parseFloat(val);
+    const n = val.trim() ? nombreSaisi(val) : NaN;
     redContenu[redCleActive] = isNaN(n) ? 0 : n / 100;
     if (el) el.textContent = isNaN(n) ? '' : Math.round(n) + '%';
   } else if (isPhoto) {

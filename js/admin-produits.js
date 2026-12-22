@@ -1083,7 +1083,7 @@ async function sauvegarderRecette() {
 
     // Cure et surgras avec gestion N/A
     var cbCure = document.getElementById('fr-cure-na');
-    var cureFinal = (cbCure && cbCure.checked) ? 'N/A' : (parseInt(document.getElementById('fr-cure').value) || 0);
+    var cureFinal = (cbCure && cbCure.checked) ? 'N/A' : (nombreSaisi(document.getElementById('fr-cure').value) || 0);
     var cbSurgras = document.getElementById('fr-surgras-na');
     var surgrasFinal = (cbSurgras && cbSurgras.checked) ? 'N/A' : (document.getElementById('fr-surgras').value || '');
 
@@ -1729,14 +1729,14 @@ function rafraichirListeFormatsRecette() {
   '<span style="width:32px"></span>' +
 '</div>' +
 '<div class="ingredient-rangee">' +
-  '<input type="text" inputmode="decimal" class="form-ctrl" value="' + (f.poids || '') + '" placeholder="Contenu net" onchange="formatsRecette[' + i + '].poids=this.value">' +
+  '<input type="text" inputmode="decimal" class="form-ctrl" value="' + (f.poids || '') + '" placeholder="Contenu net" onchange="formatsRecette[' + i + '].poids=this.value.trim() ? String(nombreSaisi(this.value)) : \'\'">' +
           '<select class="form-ctrl" onchange="formatsRecette[' + i + '].unite=this.value">' +
             '<option value="g" ' + (f.unite === 'g' ? 'selected' : '') + '>g</option>' +
             '<option value="ml" ' + (f.unite === 'ml' ? 'selected' : '') + '>ml</option>' +
             '<option value="unite" ' + (f.unite === 'unite' ? 'selected' : '') + '>unité</option>' +
           '</select>' +
-          '<input type="text" inputmode="decimal" class="form-ctrl" value="' + (f.nb_unites || '') + '" placeholder="Nb unités produits" onchange="formatsRecette[' + i + '].nb_unites=parseInt(this.value)||0">' +
-          '<input type="text" inputmode="decimal" class="form-ctrl" value="' + (f.prix || '') + '" placeholder="Prix $" onchange="formatsRecette[' + i + '].prix=nombreSaisi(this.value)">' +
+          '<input type="text" inputmode="numeric" class="form-ctrl" value="' + (f.nb_unites || '') + '" placeholder="Nb unités produits" onchange="formatsRecette[' + i + '].nb_unites=nombreSaisi(this.value)">' +
+          '<input type="text" inputmode="decimal" data-argent class="form-ctrl" value="' + (f.prix || '') + '" placeholder="Prix $" onchange="formatsRecette[' + i + '].prix=nombreSaisi(this.value)">' +
           '<input type="text" inputmode="decimal" class="form-ctrl" value="' + (f.poste_gr || '') + '" placeholder="Poids réel (g)" onchange="formatsRecette[' + i + '].poste_gr=nombreSaisi(this.value)">' +
         '</div>' +
         '<div class="section-label">Contenant et emballage par unité</div>' +

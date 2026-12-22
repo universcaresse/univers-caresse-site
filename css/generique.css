@@ -869,3 +869,6 @@ input:autofill {
 @media (min-width: 1024px) and (max-width: 1199px) {
   .nav-admin-btn { padding: 8px 6px; letter-spacing: 0.03em; }
 }
+
+/* Un nombre tapé qui n'est pas clair : la case reste rouge jusqu'à la correction (22 déc. 2026) */
+input.saisie-refusee, input.saisie-refusee:focus { border-color: var(--rouge); }

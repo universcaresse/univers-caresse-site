@@ -1048,7 +1048,7 @@
               </div>
               <div class="form-groupe">
                 <label class="form-label">Cure (jours)</label>
-                <input type="text" inputmode="decimal" class="form-ctrl" id="fr-cure">
+                <input type="text" inputmode="numeric" class="form-ctrl" id="fr-cure">
                 <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:0.85rem;color:var(--gris);cursor:pointer">
                   <input type="checkbox" id="fr-cure-na" onchange="appliquerCureNA()"> Pas applicable
                 </label>
@@ -1297,22 +1297,22 @@
 
                 <div class="form-groupe">
                   <label class="form-label">TPS ($)</label>
-                  <input type="text" inputmode="decimal" id="ef-tps" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
+                  <input type="text" inputmode="decimal" data-argent id="ef-tps" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
                 </div>
 
                 <div class="form-groupe">
                   <label class="form-label">TVQ ($)</label>
-                  <input type="text" inputmode="decimal" id="ef-tvq" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
+                  <input type="text" inputmode="decimal" data-argent id="ef-tvq" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
                 </div>
 
                 <div class="form-groupe">
                   <label class="form-label">Livraison ($)</label>
-                  <input type="text" inputmode="decimal" id="ef-livraison" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
+                  <input type="text" inputmode="decimal" data-argent id="ef-livraison" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
                 </div>
 
                 <div class="form-groupe">
                   <label class="form-label">Crédit ($)</label>
-                  <input type="text" inputmode="decimal" id="ef-credit" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
+                  <input type="text" inputmode="decimal" data-argent id="ef-credit" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
                 </div>
 
                 <div class="form-groupe">
@@ -1443,11 +1443,11 @@
       </div>
       <div class="form-groupe">
         <label class="form-label">Densité (g/ml)</label>
-        <input type="number" step="0.01" class="form-ctrl" id="modal-ef-nouvelle-cat-uc-densite" placeholder="Ex: 0.92" autocomplete="off">
+        <input type="text" inputmode="decimal" class="form-ctrl" id="modal-ef-nouvelle-cat-uc-densite" placeholder="Ex: 0,92" autocomplete="off">
       </div>
       <div class="form-groupe">
         <label class="form-label">Marge de perte (%)</label>
-        <input type="number" step="0.1" class="form-ctrl" id="modal-ef-nouvelle-cat-uc-marge" placeholder="Ex: 2" autocomplete="off">
+        <input type="text" inputmode="decimal" class="form-ctrl" id="modal-ef-nouvelle-cat-uc-marge" placeholder="Ex: 2" autocomplete="off">
       </div>
       <div class="form-groupe">
         <label class="form-label" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="modal-ef-nouvelle-cat-uc-inci">INCI requis</label>
@@ -1849,7 +1849,7 @@
               <span class="form-panel-titre">Livraison</span>
             </div>
             <div class="form-body">
-              <input type="text" inputmode="decimal" class="form-ctrl" id="ven-livraison" placeholder="Livraison $ (0 si aucune)" oninput="venCalculerTotal()">
+              <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="ven-livraison" placeholder="Livraison $ (0 si aucune)" oninput="venCalculerTotal()">
             </div>
           </div>
 
@@ -1866,7 +1866,7 @@
               </div>
               <div class="form-groupe" id="ven-rabais-libre-zone" style="display:none;margin-top:12px">
                 <label class="form-label" id="ven-rabais-libre-label">Rabais</label>
-                <input type="text" inputmode="decimal" class="form-ctrl" id="ven-rabais-libre" placeholder="" oninput="venCalculerTotal()">
+                <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="ven-rabais-libre" placeholder="" oninput="venCalculerTotal()">
               </div>
               <div id="ven-promo-info" style="display:none;margin-top:12px;padding:12px;background:var(--primary-06);border-left:3px solid var(--primary);font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--gris-fonce)"></div>
             </div>
@@ -1995,7 +1995,7 @@
             <input type="text" class="form-ctrl" id="rem-libre-description" placeholder="Description (facultatif)">
           </div>
           <div class="form-groupe col-plein">
-            <input type="text" inputmode="decimal" class="form-ctrl" id="rem-libre-montant" placeholder="Montant ($)">
+            <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="rem-libre-montant" placeholder="Montant ($)">
           </div>
           <div class="form-groupe col-plein">
             <button class="bouton bouton-plein-largeur" onclick="remAjouterLibre()">+ Ajouter ce montant</button>
@@ -2193,7 +2193,7 @@
           </div>
           <div class="form-groupe col-plein">
             <label class="form-label">Acompte versé ($)</label>
-            <input type="text" inputmode="decimal" class="form-ctrl" id="cmd-acompte" placeholder="0,00" value="0" oninput="cmdCalculerSolde()">
+            <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="cmd-acompte" placeholder="0,00" value="0" oninput="cmdCalculerSolde()">
           </div>
           <div class="form-groupe col-plein">
             <label class="form-label">Solde à payer</label>
@@ -2290,7 +2290,7 @@
           <input type="checkbox" id="completer-livraison-perso" onchange="cmdLivraisonPerso()">
           <span>Je livre moi-même — 2,75 $</span>
         </label>
-        <input type="text" inputmode="decimal" class="form-ctrl" id="completer-livraison" placeholder="0,00 $ (0 si aucune)">
+        <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="completer-livraison" placeholder="0,00 $ (0 si aucune)">
       </div>
     </div>
 
@@ -2310,7 +2310,7 @@
         </div>
         <div class="form-groupe" id="completer-rabais-libre-zone" style="display:none;margin-top:12px">
           <label class="form-label" id="completer-rabais-libre-label">Rabais</label>
-          <input type="text" inputmode="decimal" class="form-ctrl" id="completer-rabais-libre" placeholder="">
+          <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="completer-rabais-libre" placeholder="">
         </div>
       </div>
     </div>
@@ -2853,7 +2853,7 @@
                 </div>
                 <div class="form-groupe">
                   <label class="form-label">Valeur</label>
-                  <input type="text" inputmode="decimal" class="form-ctrl" id="fp-valeur" placeholder="$ ou %">
+                  <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="fp-valeur" placeholder="$ ou %">
                 </div>
                 <div class="form-groupe" id="fp-groupe-qte">
                   <label class="form-label">Quantité minimum</label>

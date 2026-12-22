@@ -337,11 +337,11 @@ function pcRendre(sections, comptes, cats, config) {
         <div class="grille">
           <div class="champ">
             <label class="libelle">Densité (g/ml)</label>
-            <input type="number" step="0.01" class="controle" id="pc-cat-densite" placeholder="ex. 0.92">
+            <input type="text" inputmode="decimal" class="controle" id="pc-cat-densite" placeholder="ex. 0,92">
           </div>
           <div class="champ">
             <label class="libelle">Marge de perte (%)</label>
-            <input type="number" step="0.1" class="controle" id="pc-cat-marge" placeholder="ex. 2">
+            <input type="text" inputmode="decimal" class="controle" id="pc-cat-marge" placeholder="ex. 2">
           </div>
         </div>
         <div class="actions" id="pc-cat-actions">

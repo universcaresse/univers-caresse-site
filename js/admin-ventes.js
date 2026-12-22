@@ -535,13 +535,13 @@ function venCalculerRabais() {
 
   // Montant libre
   if (data.kind === 'montant') {
-    const v = parseFloat(String(document.getElementById('ven-rabais-libre').value).replace(',', '.')) || 0;
+    const v = nombreSaisi(document.getElementById('ven-rabais-libre').value);
     return Math.max(0, v);
   }
 
   // Pourcentage libre
   if (data.kind === 'pourcentage') {
-    const v = parseFloat(String(document.getElementById('ven-rabais-libre').value).replace(',', '.')) || 0;
+    const v = nombreSaisi(document.getElementById('ven-rabais-libre').value);
     return sousTotal * (Math.max(0, Math.min(100, v)) / 100);
   }
 
@@ -574,7 +574,7 @@ function venGetNomPromo() {
   }
   if (data.kind === 'montant')     return 'Rabais';
   if (data.kind === 'pourcentage') {
-    const v = parseFloat(String(document.getElementById('ven-rabais-libre').value).replace(',', '.')) || 0;
+    const v = nombreSaisi(document.getElementById('ven-rabais-libre').value);
     return `Rabais (${v} %)`;
   }
   return '';
@@ -603,7 +603,7 @@ function ouvrirApercuFacture() {
   const client    = document.getElementById('ven-client').value;
   const courriel  = document.getElementById('ven-courriel').value;
   const telephone = document.getElementById('ven-telephone').value;
-  const livraison = parseFloat(String(document.getElementById('ven-livraison').value).replace(',', '.')) || 0;
+  const livraison = nombreSaisi(document.getElementById('ven-livraison').value);
   const sousTotal = venPanier.reduce((s, l) => s + (l.prix_unitaire * l.quantite), 0);
   const rabais    = venCalculerRabais();
   const total     = Math.max(0, sousTotal + livraison - rabais);
@@ -701,7 +701,7 @@ async function payerParSquare() {
   if (!squareAppId) { afficherMsg('ventes', 'Square non configuré.', 'erreur'); return; }
 
   const sousTotal  = venPanier.reduce((s, l) => s + (l.prix_unitaire * l.quantite), 0);
-  const livraison  = parseFloat(String(document.getElementById('ven-livraison').value).replace(',', '.')) || 0;
+  const livraison  = nombreSaisi(document.getElementById('ven-livraison').value);
   const rabais     = venCalculerRabais();
   const total      = Math.max(0, sousTotal + livraison - rabais);
   const totalCents = Math.round(total * 100);
@@ -748,7 +748,7 @@ async function finaliserVente(modePaiement) {
   const client     = document.getElementById('ven-client').value;
   const courriel   = document.getElementById('ven-courriel').value;
   const telephone  = document.getElementById('ven-telephone').value;
-  const livraison  = parseFloat(String(document.getElementById('ven-livraison').value).replace(',', '.')) || 0;
+  const livraison  = nombreSaisi(document.getElementById('ven-livraison').value);
   const infolettre = document.getElementById('ven-infolettre')?.checked ? '1' : '0';
 
   // Détecter si on encaisse une vente "à payer" déjà existante

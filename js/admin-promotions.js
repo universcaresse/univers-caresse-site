@@ -96,8 +96,8 @@ async function sauvegarderPromotion() {
     type,
     nom,
     valeur:         nombreSaisi(document.getElementById('fp-valeur').value),
-    quantite_min:   parseInt(document.getElementById('fp-quantite-min').value)   || 0,
-    quantite_seuil: parseInt(document.getElementById('fp-quantite-seuil').value) || 1
+    quantite_min:   nombreSaisi(document.getElementById('fp-quantite-min').value)   || 0,
+    quantite_seuil: nombreSaisi(document.getElementById('fp-quantite-seuil').value) || 1
   };
   const res = await appelAPIPost('savePromotion', d);
   if (res && res.success) {

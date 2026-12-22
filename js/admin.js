@@ -362,12 +362,67 @@ function couleurTexteContraste(hex) {
   return luminance > 0.5 ? 'carte-infos-fonce' : 'carte-infos-clair';
 }
 
-// Un nombre tapé dans l'admin : « 2,25 », « 2.25 », « 1 234,50 $ » → 2.25; vide ou illisible → 0 (19 nov. 2026 :
-// parseFloat(« 2,25 ») donnait 2, et le clavier de l'iPad en français tape une virgule)
-function nombreSaisi(v) {
-  const n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/[\s$\u00a0]/g, '').replace(',', '.'));
-  return isFinite(n) ? n : 0;
+// Un nombre tapé dans l'admin : « 2,25 », « 2.25 », « 1 234,50 $ » → le nombre; vide → null; pas clair → NaN
+// (« 1.234,56 », « 12..50 » : jamais deviné, 22 déc. 2026). argent : pas plus de deux chiffres après la virgule.
+function lireNombre(v, argent) {
+  const t = String(v === null || v === undefined ? '' : v).replace(/[\u00a0\u202f]/g, ' ').trim()
+    .replace(/\s*(\$|%|g)$/i, '').replace(/^\$\s*/, '');
+  if (!t) return null;
+  if (!/^-?(\d+|\d{1,3}( \d{3})+)?([.,]\d*)?$/.test(t) || !/\d/.test(t)) return NaN;
+  if (argent && /[.,]\d{3,}$/.test(t)) return NaN;
+  return parseFloat(t.replace(/ /g, '').replace(',', '.'));
 }
+
+// Le même, prêt à calculer : vide ou pas clair → 0 (un nombre pas clair ne s'enregistre jamais : voir plus bas)
+function nombreSaisi(v) {
+  return lireNombre(v) || 0;
+}
+
+// ─── UN NOMBRE PAS CLAIR EST REFUSÉ, PARTOUT DANS L'ADMIN ───
+// Chaque case de nombre est couverte d'elle-même : inputmode « decimal », « numeric » (entier) ou type « number »
+// (entier); data-argent sur une case de montant. Seul ce qui est tapé est vérifié, pas ce que l'app y écrit.
+const CASES_NOMBRE = 'input[inputmode="decimal"], input[inputmode="numeric"], input[type="number"]';
+
+function nombrePasClair(champ) {
+  if (champ.type === 'number' && champ.validity.badInput) return true;
+  const n = lireNombre(champ.value, champ.hasAttribute('data-argent'));
+  if (n === null) return false;
+  const entier = champ.type === 'number' || champ.inputMode === 'numeric';
+  return isNaN(n) || (entier && !Number.isInteger(n));
+}
+
+function refuserNombre(champ) {
+  champ.classList.add('saisie-refusee');
+  const entier = champ.type === 'number' || champ.inputMode === 'numeric';
+  afficherMsg('nombre', (champ.value ? '« ' + champ.value + ' » n\'est pas clair.' : 'Ce nombre n\'est pas clair.') +
+    (entier ? ' Écrire un nombre entier, comme 12.' : ' Écrire le nombre comme ceci : 1234,56.'), 'erreur');
+}
+
+document.addEventListener('input', e => {
+  if (!e.target.matches || !e.target.matches(CASES_NOMBRE) || e.target.closest('#section-catalogue-builder')) return;
+  e.target.dataset.tape = '1';
+  e.target.classList.remove('saisie-refusee');
+}, true);
+
+document.addEventListener('change', e => {
+  if (e.target.dataset && e.target.dataset.tape && nombrePasClair(e.target)) refuserNombre(e.target);
+}, true);
+
+// Tant qu'un nombre tapé et visible n'est pas clair, aucun bouton n'agit, sauf le menu et ceux qui ferment ou annulent.
+function bloquerSiPasClair(e) {
+  const bouton = e.type === 'click' ? e.target.closest('button, a, [onclick]') : e.target;
+  if (!bouton) return;
+  if (e.type === 'click' && (bouton.closest('#sidebar-admin, nav') || /fermer/i.test(bouton.className) ||
+      /^\s*(annuler|fermer|retour|retirer|supprimer|✕|×)/i.test(bouton.textContent))) return;
+  const champ = Array.from(document.querySelectorAll('input[data-tape]')).find(c => c.getClientRects().length && nombrePasClair(c));
+  if (!champ) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  refuserNombre(champ);
+  champ.focus();
+}
+document.addEventListener('click', bloquerSiPasClair, true);
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') bloquerSiPasClair(e); }, true);
 
 function confirmerAction(message, callback, libelle) {
   document.getElementById('modal-confirm-message').textContent = message;

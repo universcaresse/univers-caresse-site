@@ -435,7 +435,7 @@ async function calculerApercuLot() {
   const nbUnitesFormat = formatVal.nb_unites || 0;
 
   const nbUnites = mode === 'existant'
-    ? parseInt(document.getElementById('fab-nb-unites').value) || 0
+    ? nombreSaisi(document.getElementById('fab-nb-unites').value) || 0
     : nbUnitesFormat * multi;
 
   const cure    = parseInt(opt.dataset.cure) || 0;
@@ -522,7 +522,7 @@ async function sauvegarderLot() {
   const formatVal = selFormat?.value ? JSON.parse(selFormat.value) : {};
   const nbUnitesFormat = formatVal.nb_unites || 0;
   const nbUnites = mode === 'existant'
-    ? parseInt(document.getElementById('fab-nb-unites').value) || 0
+    ? nombreSaisi(document.getElementById('fab-nb-unites').value) || 0
     : nbUnitesFormat * multi;
   const cure    = parseInt(opt.dataset.cure) || 0;
   const dateFab = document.getElementById('fab-date').value;
