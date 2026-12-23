@@ -337,7 +337,7 @@ function fermerSidebarMobile() {
 function afficherMsg(zone, texte, type = 'succes') {
   const el = document.getElementById('msg-' + zone);
   if (el) {
-    el.innerHTML = `<div class="msg msg-${type}">${texte}</div>`;
+    el.innerHTML = texte ? `<div class="msg msg-${type}">${texte}</div>` : ''; // texte vide : on efface, sans laisser une boîte vide
     setTimeout(() => { el.innerHTML = ''; }, 4000);
   }
   let toast = document.getElementById('toast-global');
@@ -432,6 +432,11 @@ function bloquerSiPasClair(e) {
 }
 document.addEventListener('click', bloquerSiPasClair, true);
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.tagName === 'INPUT') bloquerSiPasClair(e); }, true);
+
+// Une date en aaaa-mm-jj, à l'heure d'ici (toISOString donne l'heure de Londres : le soir, c'est déjà demain)
+function dateIso(d) {
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
 
 function confirmerAction(message, callback, libelle) {
   document.getElementById('modal-confirm-message').textContent = message;

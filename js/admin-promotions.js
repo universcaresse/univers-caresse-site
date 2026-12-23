@@ -16,8 +16,8 @@ async function chargerPromotions() {
   let html = '<div class="tableau-wrap"><table class="tableau-admin"><thead><tr><th>Nom</th><th>Type</th><th>Valeur</th><th>Qté min</th><th></th></tr></thead><tbody>';
   donneesPromotions.forEach(p => {
     html += `<tr class="ligne-cliquable" onclick="modifierPromotion('${p.promo_id}')">
-      <td>${p.nom}</td>
-      <td>${typesLabels[p.type] || p.type}</td>
+      <td>${echapperHtml(p.nom)}</td>
+      <td>${typesLabels[p.type] || echapperHtml(p.type)}</td>
       <td>${p.valeur}</td>
       <td>${p.quantite_min || '—'}</td>
       <td></td>
@@ -42,7 +42,7 @@ function ouvrirFormPromotion() {
     o.value = f.fam_id; o.textContent = f.nom; selFam.appendChild(o);
   });
   fpMettreAJourChamps();
-  document.getElementById('fp-btn-supprimer').classList.remove('cache');
+  document.getElementById('fp-btn-supprimer').classList.add('cache');
   document.getElementById('form-promotion').classList.remove('cache');
   document.getElementById('contenu-promotions').classList.add('cache');
   window.scrollTo(0, 0);
@@ -123,6 +123,7 @@ async function supprimerPromotion(promo_id) {
     const res = await appelAPIPost('deletePromotion', { promo_id });
     if (res && res.success) {
       cacherChargement();
+      fermerFormPromotion();
       afficherMsg('promotions', 'Promotion supprimée.');
       chargerPromotions();
     } else {

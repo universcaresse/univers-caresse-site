@@ -6,7 +6,7 @@ async function chargerContenuSite() {
   // V2 : getContenu
   const data = await appelAPI('getContenu');
   if (loading) loading.classList.add('cache');
-  if (!data || !data.success || !data.contenu) { afficherMsg('msg-contenu-site', 'Erreur de chargement.', 'erreur'); return; }
+  if (!data || !data.success || !data.contenu) { afficherMsg('contenu-site', 'Erreur de chargement.', 'erreur'); return; }
   const c = data.contenu;
   Object.keys(c).forEach(cle => {
     const el = document.getElementById('cs-' + cle);
@@ -28,9 +28,9 @@ async function sauvegarderContenuSite() {
   const data = await appelAPIPost('updateContenu', { contenu });
   if (data && data.success) {
     cacherChargement();
-    afficherMsg('msg-contenu-site', 'Contenu sauvegardé.', 'succes');
+    afficherMsg('contenu-site', 'Contenu sauvegardé.', 'succes');
   } else {
     cacherChargement();
-    afficherMsg('msg-contenu-site', '❌ ' + ((data && data.message) || 'Erreur lors de la sauvegarde.'), 'erreur');
+    afficherMsg('contenu-site', '❌ ' + ((data && data.message) || 'Erreur lors de la sauvegarde.'), 'erreur');
   }
 }

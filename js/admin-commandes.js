@@ -12,6 +12,8 @@ var ORIGINE_POSTALE = '';
 var cmdLignes          = [];
 var cmdIdEnCours       = null;
 var cmdNumeroAffiche   = '';
+var cmdSaisie          = '';    // le numéro de saisie du formulaire ouvert : un double envoi ne crée qu'une commande
+var cmdEnvoiEnCours    = false;
 var cmdModeEdition     = false;
 var toutesCommandes        = [];
 var toutesCommandesLignes  = [];
@@ -105,6 +107,7 @@ function ouvrirFormCommande() {
   cmdModeEdition = false;
   cmdIdEnCours = null;
   cmdNumeroAffiche = '';
+  cmdSaisie = Date.now() + '-' + Math.random().toString(36).slice(2);
 
   // Le numéro est donné par le serveur à l'enregistrement (19 nov. 2026 : celui deviné par l'écran pouvait
   // être faux, le serveur garde son propre compteur).
@@ -318,6 +321,7 @@ function cmdCalculerSolde() {
 // ENREGISTRER LA COMMANDE
 // ═══════════════════════════════════════
 async function enregistrerCommande() {
+  if (cmdEnvoiEnCours) return; // double toucher
   const prenom      = document.getElementById('cmd-prenom').value.trim();
   const nom         = document.getElementById('cmd-client').value.trim();
   const client      = (prenom + ' ' + nom).trim();
@@ -335,7 +339,15 @@ async function enregistrerCommande() {
   }
 
   afficherChargement();
+  cmdEnvoiEnCours = true;
+  try {
+    await cmdEnvoyer({ prenom, nom, client, courriel, telephone, code_postal });
+  } finally {
+    cmdEnvoiEnCours = false;
+  }
+}
 
+async function cmdEnvoyer({ prenom, nom, client, courriel, telephone, code_postal }) {
   const cmd_id    = cmdIdEnCours;
   let resCree     = null;
   const acompte   = nombreSaisi(document.getElementById('cmd-acompte').value);
@@ -376,6 +388,7 @@ async function enregistrerCommande() {
   } else {
     // Création : entête et lignes en une seule opération, total calculé par le serveur
     const resCreate = await appelAPIPost('createCommande', {
+      saisie: cmdSaisie,
       client,
       prenom,
       nom,
@@ -395,7 +408,7 @@ async function enregistrerCommande() {
   }
 
   cacherChargement();
-  afficherMsg('commandes', '✅ Commande ' + echapperHtml(cmdModeEdition ? (cmd_id || '') : ((resCree && resCree.cmd_id) || '')) + ' enregistrée.');
+  afficherMsg('commandes', '✅ Commande ' + echapperHtml(cmdModeEdition ? (cmd_id || '') : ((resCree && resCree.cmd_id) || '')) + (resCree && resCree.deja ? ' : elle était déjà enregistrée. Ouvrez-la pour la vérifier.' : ' enregistrée.'));
   fermerFormCommande();
   chargerCommandes();
 }
@@ -1054,7 +1067,7 @@ function ouvrirFormCompleter(cmd_id) {
     const cureJours = pro && pro.cure && !isNaN(pro.cure) ? parseInt(pro.cure) : 28;
     const dateAuto  = new Date();
     dateAuto.setDate(dateAuto.getDate() + cureJours + 7);
-    const dateAutoStr = dateAuto.toISOString().split('T')[0];
+    const dateAutoStr = dateIso(dateAuto);
 
     const cle = l.pro_id + '|' + l.format_poids + '|' + l.format_unite;
 
@@ -1314,7 +1327,7 @@ function cmdCompleterChangerType(sel) {
     // temporaire-fab ou temporaire-partiel
     const d = new Date();
     d.setDate(d.getDate() + cureJours + 7);
-    dateInput.value = d.toISOString().split('T')[0];
+    dateInput.value = dateIso(d);
   }
   dateInput.disabled = false;
 }

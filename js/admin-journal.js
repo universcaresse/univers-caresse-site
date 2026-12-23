@@ -55,10 +55,7 @@ async function jgRechargerListes() {
 }
 
 function jgAujourdhui() {
-  const d = new Date();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const j = String(d.getDate()).padStart(2, '0');
-  return d.getFullYear() + '-' + m + '-' + j;
+  return dateIso(new Date());
 }
 
 // ═══════════════════════════════════════
@@ -167,7 +164,7 @@ async function jgEnregistrer() {
     const compte = l.querySelector('.jg-compte').value;
     const debit  = jgMontant(l.querySelector('.jg-debit').value);
     const credit = jgMontant(l.querySelector('.jg-credit').value);
-    if (compte && (debit > 0 || credit > 0)) lignes.push({ compte, debit, credit });
+    if (debit > 0 || credit > 0) lignes.push({ compte, debit, credit });
   });
 
   if (lignes.length < 2) {

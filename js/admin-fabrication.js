@@ -441,7 +441,7 @@ async function calculerApercuLot() {
   const cure    = parseInt(opt.dataset.cure) || 0;
   const dateFab = document.getElementById('fab-date').value;
   let dateDispo = '—';
-  if (dateFab) { const d = new Date(dateFab); d.setDate(d.getDate() + cure); dateDispo = d.toISOString().split('T')[0]; }
+  if (dateFab) dateDispo = finDeCure(dateFab, cure);
   document.getElementById('fab-apercu-unites').textContent = nbUnites + ' unité(s)';
   document.getElementById('fab-apercu-dispo').textContent  = dateDispo;
   document.getElementById('fab-apercu').classList.remove('cache');
@@ -468,22 +468,24 @@ async function calculerApercuLot() {
     : '—';
 }
 
+// Le jour où un lot est prêt : la date de fabrication (aaaa-mm-jj) + les jours de cure.
+// Compté de jour en jour, sans heure : le changement d'heure de mars faisait perdre une journée.
+function finDeCure(dateFab, cure) {
+  const [a, m, j] = String(dateFab).slice(0, 10).split('-').map(Number);
+  return dateIso(new Date(a, m - 1, j + (parseInt(cure) || 0)));
+}
+
 async function modifierLot(lot_id) {
   const lot = _lotsData.find(l => l.lot_id === lot_id);
   if (!lot) return;
   const pro = donneesProduits.find(p => p.pro_id === lot.pro_id);
   const cure = pro ? (pro.cure || 0) : 0;
-  const d = new Date(lot.date_fabrication);
-  d.setDate(d.getDate() + cure);
-  const dateDispo = d.toISOString().split('T')[0];
   const nbUnites = parseInt(document.getElementById(`fab-edit-unites-${lot_id}`).value) || 0;
   const dateFab  = document.getElementById(`fab-edit-date-${lot_id}`).value;
   if (!dateFab) { afficherMsg('fabrication', 'Date de fabrication requise.', 'erreur'); return; }
   if (nbUnites < 0) { afficherMsg('fabrication', 'Nombre d\'unités invalide.', 'erreur'); return; }
   afficherChargement();
-  const d2 = new Date(dateFab);
-  d2.setDate(d2.getDate() + cure);
-  const dateDispo2 = d2.toISOString().split('T')[0];
+  const dateDispo2 = finDeCure(dateFab, cure);
   const res = await appelAPIPost('updateLot', { lot_id, nb_unites: nbUnites, date_fabrication: dateFab, date_disponibilite: dateDispo2 });
   if (res && res.success) {
     cacherChargement();
@@ -529,9 +531,7 @@ async function sauvegarderLot() {
   if (nbUnites <= 0) { cacherChargement(); afficherMsg('fabrication', '❌ Le nombre de savons doit être positif.'); return; }
   if (!dateFab) { cacherChargement(); afficherMsg('fabrication', '❌ Date de fabrication requise.'); return; }
 
-  const d = new Date(dateFab);
-  d.setDate(d.getDate() + cure);
-  const dateDispo = d.toISOString().split('T')[0];
+  const dateDispo = finDeCure(dateFab, cure);
   if (!listesDropdown.stock || !listesDropdown.stock.length) {
     const resSto = await appelAPI('getStock');
     listesDropdown.stock = (resSto && resSto.success) ? resSto.items : [];

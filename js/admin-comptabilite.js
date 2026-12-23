@@ -688,7 +688,7 @@ function brCalculer(annee, debut, fin) {
 // Changer l'année remet la période au complet de l'exercice
 function brChangerAnnee() {
   const annee = document.getElementById('br-annee').value;
-  const aujourdhui = new Date().toISOString().slice(0, 10);
+  const aujourdhui = dateIso(new Date());
   const finExercice = annee + '-12-31';
   document.getElementById('br-debut').value = annee + '-01-01';
   document.getElementById('br-fin').value =
@@ -812,7 +812,7 @@ function glRendreChoix() {
 
 function glChangerAnnee() {
   const annee = document.getElementById('gl-annee').value;
-  const aujourdhui = new Date().toISOString().slice(0, 10);
+  const aujourdhui = dateIso(new Date());
   document.getElementById('gl-debut').value = annee + '-01-01';
   document.getElementById('gl-fin').value =
     (String(aujourdhui).slice(0, 4) === String(annee)) ? aujourdhui : (annee + '-12-31');

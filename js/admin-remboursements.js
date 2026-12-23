@@ -449,8 +449,7 @@ function filtrerRemboursements() {
 
     let okProduit = true;
     if (produit) {
-      okProduit = (r.lignes || []).some(l => (l.nom || '').toLowerCase().includes(produit) || (l.description || '').toLowerCase().includes(produit));
-      if (!r.lignes) okProduit = true;
+      okProduit = (r.lignes || []).some(l => ((donneesProduits.find(p => p.pro_id === l.pro_id)?.nom || '') + ' ' + (l.description || '')).toLowerCase().includes(produit));
     }
 
     let okDate = true;
