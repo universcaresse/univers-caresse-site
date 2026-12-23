@@ -437,18 +437,18 @@ function efRendreLigneSaisie() {
         '<option value="">— Catégorie fourn. —</option>' + optsCatFourn +
         '<option value="__nouveau__">+ Nouvelle catégorie…</option>' +
       '</select>' +
-      '<select class="controle" id="ef-nom-fourn" onchange="efOnChangeNomFourn()" style="margin-top:4px">' +
+      '<select class="controle u-marge-haut-4" id="ef-nom-fourn" onchange="efOnChangeNomFourn()">' +
         '<option value="">— Nom fourn. —</option>' +
       '</select>';
   } else {
-    colFournHtml = '<span class="texte-secondaire" style="font-size:0.8rem;color:#999;display:block;text-align:center">—</span>';
+    colFournHtml = '<span class="texte-secondaire u-texte-82 u-mot-gris u-bloc u-centre">—</span>';
   }
 
   var colUCHtml =
     '<select class="controle" id="ef-cat-uc" onchange="efOnChangeCatUC()">' +
       '<option value="">— Cat. UC —</option>' + optsCatUC +
     '</select>' +
-    '<select class="controle" id="ef-nom-uc" onchange="efOnChangeNomUC()" style="margin-top:4px">' +
+    '<select class="controle u-marge-haut-4" id="ef-nom-uc" onchange="efOnChangeNomUC()">' +
       '<option value="">— Nom UC —</option>' +
     '</select>';
 
@@ -793,9 +793,9 @@ function efRendreLignesSauvegardees() {
       '<td>' + formaterPrix(l.prixUnitaire) + '</td>' +
       '<td>' + formaterPrix(l.prixTotal) + '</td>' +
       '<td>' +
-        '<div style="display:flex;flex-direction:column;gap:4px;align-items:center">' +
-          '<button class="boutons boutons-petit" onclick="efEditerLigne(' + idx + ')" style="width:100%">✏️</button>' +
-          '<button class="boutons boutons-petit boutons-rouge" onclick="efSupprimerLigne(' + idx + ')" style="width:100%">✕</button>' +
+        '<div class="rangee u-colonne u-ecart-4">' +
+          '<button class="boutons boutons-petit u-pleine-largeur" onclick="efEditerLigne(' + idx + ')">✏️</button>' +
+          '<button class="boutons boutons-petit boutons-rouge u-pleine-largeur" onclick="efSupprimerLigne(' + idx + ')">✕</button>' +
         '</div>' +
       '</td>';
     if (ligneSaisie) tbody.insertBefore(tr, ligneSaisie);

@@ -14,7 +14,7 @@ var jgModeleEnCours = null; // modele_id quand la saisie vient d'un modèle
 // ═══════════════════════════════════════
 async function chargerJournalGeneral() {
   const loading = document.getElementById('loading-journal-general');
-  if (loading) loading.style.display = '';
+  if (loading) loading.classList.remove('cache');
 
   const [resPlan, resJournal, resModeles] = await Promise.all([
     appelAPI('getPlanComptable'),
@@ -32,7 +32,7 @@ async function chargerJournalGeneral() {
   document.getElementById('jg-libelle').value = '';
   jgReinitialiserLignes();
 
-  if (loading) loading.style.display = 'none';
+  if (loading) loading.classList.add('cache');
 
   jgAfficherModeles((resModeles && resModeles.success) ? (resModeles.items || []) : []);
 
@@ -82,10 +82,10 @@ function jgLigneHtml(compte, cote, montant) {
   const vDebit  = (cote === 'debit')  ? m : '';
   const vCredit = (cote === 'credit') ? m : '';
   return ''
-    + '<div class="jg-ligne" style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap">'
-    +   '<select class="controle jg-compte" style="flex:1;min-width:170px" onchange="jgRecalculerBalance()">' + jgOptionsComptes(compte || '') + '</select>'
-    +   '<input type="text" inputmode="decimal" data-argent class="controle jg-debit" style="max-width:120px" placeholder="Débit" value="' + vDebit + '" oninput="jgSaisieMontant(this, \'debit\')">'
-    +   '<input type="text" inputmode="decimal" data-argent class="controle jg-credit" style="max-width:120px" placeholder="Crédit" value="' + vCredit + '" oninput="jgSaisieMontant(this, \'credit\')">'
+    + '<div class="jg-ligne rangee u-marge-bas-8 u-replie">'
+    +   '<select class="controle jg-compte col-texte" onchange="jgRecalculerBalance()">' + jgOptionsComptes(compte || '') + '</select>'
+    +   '<input type="text" inputmode="decimal" data-argent class="controle jg-debit champ-montant" placeholder="Débit" value="' + vDebit + '" oninput="jgSaisieMontant(this, \'debit\')">'
+    +   '<input type="text" inputmode="decimal" data-argent class="controle jg-credit champ-montant" placeholder="Crédit" value="' + vCredit + '" oninput="jgSaisieMontant(this, \'credit\')">'
     +   '<button class="boutons boutons-petit boutons-rouge" onclick="jgSupprimerLigne(this)" title="Retirer la ligne">✕</button>'
     + '</div>';
 }
@@ -147,7 +147,8 @@ function jgRecalculerBalance() {
     if (balance)            txt += '  ·  ✅ balancé';
     else if (totalDebit || totalCredit) txt += '  ·  écart ' + formaterPrix(Math.abs(ecart));
     zone.textContent = txt;
-    zone.style.color = balance ? 'var(--primaire)' : 'var(--rouge)';
+    zone.classList.toggle('u-mot-vert', !!balance);
+    zone.classList.toggle('u-mot-rouge', !balance);
   }
 
   const btn = document.getElementById('jg-enregistrer');
@@ -222,7 +223,7 @@ function jgAfficherJournal(ecritures) {
       const montant = l.debit > 0
         ? '<span>Débit ' + formaterPrix(l.debit) + '</span>'
         : '<span>Crédit ' + formaterPrix(l.credit) + '</span>';
-      return '<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:0.9rem">'
+      return '<div class="ligne-montant">'
         + '<span>' + echapperHtml(jgNomCompte(l.compte)) + '</span>' + montant + '</div>';
     }).join('');
 
@@ -231,8 +232,8 @@ function jgAfficherJournal(ecritures) {
       : '';
 
     return ''
-      + '<div style="border-bottom:1px solid var(--sable);padding:12px 0">'
-      +   '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px">'
+      + '<div class="u-ligne-bas u-creux-haut-12 u-creux-droite-0 u-creux-bas-12 u-creux-gauche-0">'
+      +   '<div class="rangee u-ecartes u-ecart-12 u-marge-bas-6">'
       +     '<div><strong>J-' + echapperHtml(e.no_ecriture) + '</strong> · ' + echapperHtml(e.date) + ' · ' + echapperHtml(e.libelle)
       +       (e.beneficiaire ? ' <span class="texte-secondaire">— ' + echapperHtml(e.beneficiaire) + '</span>' : '') + '</div>'
       +     bouton
@@ -262,12 +263,12 @@ function jgDateCourte(d) {
 // rang : sert à remonter ce qui presse en haut de la liste
 function jgStatutModele(m) {
   if (m.rythme === 'sur-demande' || !m.prochaine_date) {
-    return { texte: 'sur demande', couleur: 'var(--grise)', rang: 3 };
+    return { texte: 'sur demande', couleur: 'u-mot-gris', rang: 3 };
   }
   const auj = jgAujourdhui();
-  if (m.prochaine_date <  auj) return { texte: 'en retard depuis le ' + jgDateCourte(m.prochaine_date), couleur: 'var(--rouge)', rang: 0 };
-  if (m.prochaine_date === auj) return { texte: 'à faire aujourd\'hui', couleur: 'var(--rouge)', rang: 1 };
-  return { texte: 'à venir le ' + jgDateCourte(m.prochaine_date), couleur: 'var(--grise)', rang: 2 };
+  if (m.prochaine_date <  auj) return { texte: 'en retard depuis le ' + jgDateCourte(m.prochaine_date), couleur: 'u-mot-rouge', rang: 0 };
+  if (m.prochaine_date === auj) return { texte: 'à faire aujourd\'hui', couleur: 'u-mot-rouge', rang: 1 };
+  return { texte: 'à venir le ' + jgDateCourte(m.prochaine_date), couleur: 'u-mot-gris', rang: 2 };
 }
 
 function jgAfficherModeles(items) {
@@ -288,12 +289,12 @@ function jgAfficherModeles(items) {
   zone.innerHTML = tries.map(m => {
     const s = jgStatutModele(m);
     return ''
-      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sable);flex-wrap:wrap">'
+      + '<div class="ligne-liste">'
       +   '<div>'
       +     '<div><strong>' + echapperHtml(m.nom) + '</strong> <span class="texte-secondaire">· ' + jgRythmeLabel(m.rythme) + '</span></div>'
-      +     '<div style="font-size:0.85rem;color:' + s.couleur + '">' + s.texte + '</div>'
+      +     '<div class="u-texte-85 ' + s.couleur + '">' + s.texte + '</div>'
       +   '</div>'
-      +   '<div style="display:flex;gap:6px">'
+      +   '<div class="u-flex u-ecart-6">'
       +     '<button class="boutons boutons-petit" onclick="jgUtiliserModele(\'' + echapperHtml(m.modele_id) + '\')">Utiliser</button>'
       +     '<button class="boutons boutons-petit boutons-rouge" onclick="jgSupprimerModele(\'' + echapperHtml(m.modele_id) + '\')" title="Supprimer le modèle">✕</button>'
       +   '</div>'
@@ -448,10 +449,10 @@ function jgAfficherDepots(items) {
       ? '<span class="texte-secondaire">déjà inscrit</span>'
       : '<button class="boutons boutons-petit" onclick="jgInscrireDepot(\'' + echapperHtml(d.payout_id) + '\',\'' + echapperHtml(d.date) + '\')">Inscrire l\'écriture</button>';
     return ''
-      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sable);flex-wrap:wrap">'
+      + '<div class="ligne-liste">'
       +   '<div>'
       +     '<div><strong>' + echapperHtml(jgDateCourte(d.date)) + '</strong> — net déposé ' + formaterPrix(d.net) + '</div>'
-      +     '<div class="texte-secondaire" style="font-size:0.85rem">brut ' + formaterPrix(d.brut) + ' · frais ' + formaterPrix(d.frais)
+      +     '<div class="texte-secondaire u-texte-85">brut ' + formaterPrix(d.brut) + ' · frais ' + formaterPrix(d.frais)
       +       ' · ' + d.nb + ' transaction' + (d.nb > 1 ? 's' : '') + '</div>'
       +   '</div>'
       +   action
@@ -497,7 +498,7 @@ function jgAfficherFraisExpedition(items) {
     return;
   }
   zone.innerHTML = items.map(f => ''
-    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sable);flex-wrap:wrap">'
+    + '<div class="ligne-liste">'
     +   '<div><strong>' + echapperHtml(f.cmd_id) + '</strong>'
     +     (f.client ? ' <span class="texte-secondaire">— ' + echapperHtml(f.client) + '</span>' : '') + '</div>'
     +   '<button class="boutons boutons-petit" onclick="jgInscrireFraisExpedition(\'' + echapperHtml(f.cmd_id) + '\')">Inscrire le frais</button>'
@@ -542,10 +543,10 @@ function jgAfficherRemboursementsEtiquette(items) {
     return;
   }
   zone.innerHTML = items.map(r => ''
-    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sable);flex-wrap:wrap">'
+    + '<div class="ligne-liste">'
     +   '<div><strong>' + echapperHtml(r.cmd_id) + '</strong>'
     +     (r.client ? ' <span class="texte-secondaire">— ' + echapperHtml(r.client) + '</span>' : '')
-    +     '<div class="texte-secondaire" style="font-size:0.85rem">billet nº ' + echapperHtml(r.billet) + '</div></div>'
+    +     '<div class="texte-secondaire u-texte-85">billet nº ' + echapperHtml(r.billet) + '</div></div>'
     +   '<button class="boutons boutons-petit" onclick="jgConfirmerRemboursementEtiquette(\'' + echapperHtml(r.cmd_id) + '\')">Crédit reçu</button>'
     + '</div>').join('');
 }

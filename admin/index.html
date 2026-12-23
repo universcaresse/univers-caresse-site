@@ -563,10 +563,10 @@
                   <button type="button" class="boutons boutons-vert" onclick="ouvrirMediatheque('ff-photo-noel-url', 'ff-photo-noel-preview', 'Famille Noël')">Médiathèque</button>
                 </div>
                 <div class="champ">
-                  <div id="ff-couleur-apercu" class="visuel-hex" style="border:1px solid var(--sable)"></div>
-                  <div style="display:flex;align-items:center;gap:6px">
-                    <span style="font-size:1.1rem;color:var(--grise)">#</span>
-                    <input type="text" class="controle" id="ff-couleur-visible" maxlength="6" placeholder="6 caractères" oninput="apercuCouleurUC(this, 'ff-couleur-apercu', 'ff-couleur')" style="font-family:monospace;letter-spacing:0.05em;text-transform:uppercase">
+                  <div id="ff-couleur-apercu" class="visuel-hex u-ligne"></div>
+                  <div class="rangee">
+                    <span class="u-texte-110 u-mot-gris">#</span>
+                    <input type="text" class="controle code-couleur" id="ff-couleur-visible" maxlength="6" placeholder="6 caractères" oninput="apercuCouleurUC(this, 'ff-couleur-apercu', 'ff-couleur')">
                   </div>
                   <input type="hidden" id="ff-couleur">
                 </div>
@@ -704,10 +704,10 @@
             <input type="hidden" id="freg-photo-noel-url">
           </div>
           <div class="champ">
-            <div id="freg-couleur-apercu" class="visuel-hex" style="border:1px solid var(--sable)"></div>
-            <div style="display:flex;align-items:center;gap:6px">
-              <span style="font-size:1.1rem;color:var(--grise)">#</span>
-              <input type="text" class="controle" id="freg-couleur-visible" maxlength="6" placeholder="6 caractères" oninput="apercuCouleurUC(this, 'freg-couleur-apercu', 'freg-couleur')" style="font-family:monospace;letter-spacing:0.05em;text-transform:uppercase">
+            <div id="freg-couleur-apercu" class="visuel-hex u-ligne"></div>
+            <div class="rangee">
+              <span class="u-texte-110 u-mot-gris">#</span>
+              <input type="text" class="controle code-couleur" id="freg-couleur-visible" maxlength="6" placeholder="6 caractères" oninput="apercuCouleurUC(this, 'freg-couleur-apercu', 'freg-couleur')">
             </div>
             <input type="hidden" id="freg-couleur">
           </div>
@@ -737,7 +737,7 @@
 		  
 		  
 		  
-         <div id="freg-bloc-auto" style="display:contents">
+         <div id="freg-bloc-auto" class="u-contenu">
           <div class="champ">
             <label class="libelle">Catégorie UC</label>
             <select class="controle" id="freg-cat" onchange="onCatRegroupementChange()">
@@ -1049,14 +1049,14 @@
               <div class="form-groupe">
                 <label class="libelle">Cure (jours)</label>
                 <input type="text" inputmode="numeric" class="controle" id="fr-cure">
-                <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:0.85rem;color:var(--grise);cursor:pointer">
+                <label class="rangee u-marge-haut-6 u-texte-85 u-mot-gris u-cliquable">
                   <input type="checkbox" id="fr-cure-na" onchange="appliquerCureNA()"> Pas applicable
                 </label>
               </div>
               <div class="form-groupe">
                 <label class="libelle">Surgras (%)</label>
                 <input type="text" class="controle" id="fr-surgras">
-                <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:0.85rem;color:var(--grise);cursor:pointer">
+                <label class="rangee u-marge-haut-6 u-texte-85 u-mot-gris u-cliquable">
                   <input type="checkbox" id="fr-surgras-na" onchange="appliquerSurgrasNA()"> Pas applicable
                 </label>
               </div>
@@ -1098,25 +1098,25 @@
                 <input type="text" class="controle" id="fr-mots-cles">
               </div>
             </div>
-           <div style="display:grid;grid-template-columns:200px 200px 200px;gap:20px;margin-top:8px;justify-content:start">
+           <div class="grille-photos">
               <div class="form-groupe">
                 <label class="libelle">Photo principale</label>
-                <div id="fr-image-preview" style="margin-bottom:8px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--grise);font-size:0.85rem">Aucune photo</div>
+                <div id="fr-image-preview" class="photo-vide">Aucune photo</div>
                 <button type="button" class="boutons" onclick="ouvrirMediatheque('fr-image-url', 'fr-image-preview', 'Recette')">médiathèque</button>
                 <input type="hidden" id="fr-image-url">
               </div>
               <div class="form-groupe">
                 <label class="libelle">Photo saisonnière</label>
-                <div id="fr-image-preview-noel" style="margin-bottom:8px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--grise);font-size:0.85rem">Aucune photo</div>
+                <div id="fr-image-preview-noel" class="photo-vide">Aucune photo</div>
                 <button type="button" class="boutons" onclick="ouvrirMediatheque('fr-image-url-noel', 'fr-image-preview-noel', 'Recette Noël')">médiathèque</button>
                 <input type="hidden" id="fr-image-url-noel">
               </div>
               <div class="form-groupe">
                 <label class="libelle">Couleur HEX</label>
-                <div id="fr-couleur-apercu" style="width:120px;height:120px;border:1px solid var(--sable);margin-bottom:8px"></div>
-                <div style="display:flex;align-items:center;gap:6px">
-                  <span style="font-size:1.1rem;color:var(--grise)">#</span>
-                  <input type="text" class="controle" id="fr-couleur-visible" maxlength="6" placeholder="6 caractères" oninput="apercuCouleurRecette(this)" style="font-family:monospace;letter-spacing:0.05em;text-transform:uppercase">
+                <div id="fr-couleur-apercu" class="carre-couleur"></div>
+                <div class="rangee">
+                  <span class="u-texte-110 u-mot-gris">#</span>
+                  <input type="text" class="controle code-couleur" id="fr-couleur-visible" maxlength="6" placeholder="6 caractères" oninput="apercuCouleurRecette(this)">
                 </div>
               </div>
             </div>
@@ -1176,9 +1176,9 @@
         <div id="msg-ef" class="msg-zone"></div>
 
         <!-- Bandeau reprise facture en cours -->
-        <div id="ef-bandeau-reprise" class="facture-active-banner cache" style="margin-bottom:16px">
+        <div id="ef-bandeau-reprise" class="facture-active-banner cache u-marge-bas-16">
           <div>
-            <div class="facture-active-titre" style="color:var(--grise-foncee)">Facture en cours</div>
+            <div class="facture-active-titre u-mot-fonce">Facture en cours</div>
             <div class="facture-active-info" id="ef-bandeau-reprise-texte"></div>
           </div>
           <div class="form-actions">
@@ -1193,14 +1193,14 @@
             <span class="titre">Informations de la facture</span>
           </div>
           <div class="form-body">
-            <div style="display:grid; grid-template-columns:2fr 1.5fr 80px 1.6fr 100px auto; gap:12px 16px; align-items:end;">
+            <div class="grille-facture">
 
               <div class="form-groupe">
                 <label class="libelle">Fournisseur</label>
                 <select id="ef-fournisseur" class="controle" onchange="efOnChangeFournisseur()">
                   <option value="">— Choisir —</option>
                 </select>
-                <input type="text" id="ef-fournisseur-nouveau" class="controle cache" placeholder="Nouveau fournisseur" autocomplete="off" style="margin-top:6px">
+                <input type="text" id="ef-fournisseur-nouveau" class="controle cache u-marge-haut-6" placeholder="Nouveau fournisseur" autocomplete="off">
               </div>
 
               <div class="form-groupe">
@@ -1251,10 +1251,10 @@
         <div id="ef-zone-items" class="cache">
 
           <!-- Bannière -->
-          <div id="ef-banniere" class="facture-active-banner" style="margin-bottom:16px">
+          <div id="ef-banniere" class="facture-active-banner u-marge-bas-16">
             <div>
-              <div class="facture-active-titre" style="color:var(--grise-foncee)">
-                Facture <span id="ef-banniere-numero" style="color:var(--primaire)"></span>
+              <div class="facture-active-titre u-mot-fonce">
+                Facture <span id="ef-banniere-numero" class="u-mot-vert"></span>
               </div>
               <div class="facture-active-info"><span id="ef-banniere-fournisseur"></span></div>
             </div>
@@ -1267,28 +1267,28 @@
 
           <!-- Tableau des items -->
           <div class="tableau-wrap">
-           <table class="tableau-admin" id="ef-tableau" style="table-layout:fixed;width:100%;">
+           <table class="tableau-admin tableau-fixe" id="ef-tableau">
               <thead>
                 <tr>
-					<th style="width:22%">Fournisseur</th>
-					<th style="width:22%">UC</th>
-					<th style="width:13%">Format</th>
-					<th style="width:11%">Qté</th>
-					<th style="width:12%">Prix unit.</th>
-					<th style="width:10%">Total</th>
-					<th style="width:10%"></th>
+					<th class="col-22">Fournisseur</th>
+					<th class="col-22">UC</th>
+					<th class="col-12">Format</th>
+					<th class="col-12">Qté</th>
+					<th class="col-12">Prix unit.</th>
+					<th class="col-12">Total</th>
+					<th class="col-12"></th>
                 </tr>
               </thead>
               <tbody id="ef-tbody"></tbody>
             </table>
           </div>
 
-          <div id="msg-ef-items" class="msg-zone" style="margin-top:8px"></div>
+          <div id="msg-ef-items" class="msg-zone u-marge-haut-8"></div>
 
           <!-- Totaux + Finaliser — une ligne -->
-          <div class="form-panel visible" style="margin-top:24px">
+          <div class="form-panel visible u-marge-haut-24">
             <div class="form-body">
-              <div style="display:grid; grid-template-columns:repeat(7, 1fr) auto; gap:12px 16px; align-items:end;">
+              <div class="grille-totaux">
 
                 <div class="form-groupe">
                   <label class="libelle">Sous-total</label>
@@ -1338,7 +1338,7 @@
                 </div>
 
               </div>
-              <div id="msg-ef-final" class="msg-zone" style="margin-top:8px"></div>
+              <div id="msg-ef-final" class="msg-zone u-marge-haut-8"></div>
             </div>
           </div>
 
@@ -1439,7 +1439,7 @@
       <div class="form-groupe">
         <label class="libelle">Compte à l'achat</label>
         <select class="controle" id="modal-ef-nouvelle-cat-uc-compte" disabled></select>
-        <label class="libelle" style="cursor:pointer" onclick="efAllerPlanComptable()">Le compte n'existe pas? Ajoutez-le au plan comptable →</label>
+        <label class="libelle u-cliquable" onclick="efAllerPlanComptable()">Le compte n'existe pas? Ajoutez-le au plan comptable →</label>
       </div>
       <div class="form-groupe">
         <label class="libelle">Densité (g/ml)</label>
@@ -1450,7 +1450,7 @@
         <input type="text" inputmode="decimal" class="controle" id="modal-ef-nouvelle-cat-uc-marge" placeholder="Ex: 2" autocomplete="off">
       </div>
       <div class="form-groupe">
-        <label class="libelle" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="modal-ef-nouvelle-cat-uc-inci">INCI requis</label>
+        <label class="libelle rangee"><input type="checkbox" id="modal-ef-nouvelle-cat-uc-inci">INCI requis</label>
       </div>
       
     </div>
@@ -1645,7 +1645,7 @@
         </div>
         <div class="chargement" id="loading-inventaire"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
         <div id="contenu-inventaire"></div>
-        <div class="vide" id="vide-inventaire" style="display:none">
+        <div class="vide cache" id="vide-inventaire">
           <div class="vide-titre">Aucun stock disponible</div>
           <div class="vide-desc">Les stocks se calculent à partir des factures finalisées</div>
         </div>
@@ -1666,7 +1666,7 @@
         <div class="chargement" id="loading-fabrication"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
         <div id="contenu-fabrication"></div>
 
-        <div class="form-actions" style="margin-top:24px">
+        <div class="form-actions u-marge-haut-24">
           <button class="boutons boutons-contour" onclick="afficherSection('inventaire-production', null)">Voir inventaire</button>
         </div>
 
@@ -1835,7 +1835,7 @@
             </div>
             <div class="form-body">
               <div id="ven-panier-liste"></div>
-              <div class="form-grille" style="margin-top:16px">
+              <div class="form-grille u-marge-haut-16">
                 <div class="form-groupe col-plein">
                   <input type="text" class="controle" id="ven-sous-total" placeholder="Sous-total" readonly>
                 </div>
@@ -1864,11 +1864,11 @@
                   <option value="">Choix d'un propmotion si désiré</option>
                 </select>
               </div>
-              <div class="form-groupe" id="ven-rabais-libre-zone" style="display:none;margin-top:12px">
+              <div class="form-groupe cache u-marge-haut-12" id="ven-rabais-libre-zone">
                 <label class="libelle" id="ven-rabais-libre-label">Rabais</label>
                 <input type="text" inputmode="decimal" class="controle" data-argent id="ven-rabais-libre" placeholder="" oninput="venCalculerTotal()">
               </div>
-              <div id="ven-promo-info" style="display:none;margin-top:12px;padding:12px;background:var(--primaire-06);border-left:3px solid var(--primaire);font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--grise-foncee)"></div>
+              <div id="ven-promo-info" class="avis avis-vert u-marge-haut-12 cache"></div>
             </div>
           </div>
 
@@ -1972,8 +1972,8 @@
         <button class="boutons boutons-petit boutons-contour" onclick="remChangerVente()">Changer de vente</button>
       </div>
       <div class="form-body">
-        <div id="rem-vente-info" class="texte-secondaire" style="margin-bottom:12px"></div>
-        <button class="boutons boutons-pleine-largeur" onclick="remRembourserTout()" style="margin-bottom:12px">Rembourser tout</button>
+        <div id="rem-vente-info" class="texte-secondaire u-marge-bas-12"></div>
+        <button class="boutons boutons-pleine-largeur u-marge-bas-12" onclick="remRembourserTout()">Rembourser tout</button>
         <div id="rem-articles-liste"></div>
       </div>
     </div>
@@ -2001,7 +2001,7 @@
             <button class="boutons boutons-pleine-largeur" onclick="remAjouterLibre()">+ Ajouter ce montant</button>
           </div>
         </div>
-        <div id="rem-libre-liste" style="margin-top:12px"></div>
+        <div id="rem-libre-liste" class="u-marge-haut-12"></div>
       </div>
     </div>
 
@@ -2187,7 +2187,7 @@
       </div>
       <div class="form-body">
         <div id="cmd-panier-liste"></div>
-        <div class="form-grille" style="margin-top:16px">
+        <div class="form-grille u-marge-haut-16">
           <div class="form-groupe col-plein">
             <input type="text" class="controle" id="cmd-total-prevu" placeholder="Total prévu" readonly>
           </div>
@@ -2256,10 +2256,10 @@
     </div>
 
     <div class="form-panel visible">
-      <div class="form-panel-header" style="cursor:pointer" onclick="cmdCompleterToggleClient()">
+      <div class="form-panel-header u-cliquable" onclick="cmdCompleterToggleClient()">
         <span class="titre">Coordonnées du client (à corriger au besoin) <span id="completer-client-chevron">▸</span></span>
       </div>
-      <div class="form-body" id="completer-client-body" style="display:none">
+      <div class="form-body cache" id="completer-client-body">
         <div class="form-grille">
           <div class="form-groupe col-plein">
             <label class="libelle">Prénom</label>
@@ -2286,7 +2286,7 @@
         <span class="titre">Frais de livraison</span>
       </div>
       <div class="form-body">
-        <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer">
+        <label class="rangee u-marge-bas-10 u-cliquable">
           <input type="checkbox" id="completer-livraison-perso" onchange="cmdLivraisonPerso()">
           <span>Je livre moi-même — 2,75 $</span>
         </label>
@@ -2308,7 +2308,7 @@
             <option value="">— Aucune —</option>
           </select>
         </div>
-        <div class="form-groupe" id="completer-rabais-libre-zone" style="display:none;margin-top:12px">
+        <div class="form-groupe cache u-marge-haut-12" id="completer-rabais-libre-zone">
           <label class="libelle" id="completer-rabais-libre-label">Rabais</label>
           <input type="text" inputmode="decimal" class="controle" data-argent id="completer-rabais-libre" placeholder="">
         </div>
@@ -2414,9 +2414,9 @@
   </div>
   <div class="msg-zone" id="msg-plan-comptable"></div>
   <div id="alarme-comptable"></div>
-  <div style="margin:10px 0">
+  <div class="u-marge-haut-10 u-marge-droite-0 u-marge-bas-10 u-marge-gauche-0">
     <button class="boutons boutons-petit boutons-contour" onclick="pcVoirRattrapage()">Voir les écritures manquantes</button>
-    <div id="rattrapage-resultat" style="margin-top:10px"></div>
+    <div id="rattrapage-resultat" class="u-marge-haut-10"></div>
   </div>
   <div class="chargement" id="loading-plan-comptable"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
   <div id="contenu-plan-comptable"></div>
@@ -2475,14 +2475,14 @@
           <input type="text" class="controle" id="jg-libelle" placeholder="Ex. transfert, frais, etc">
         </div>
       </div>
-      <div id="jg-lignes" style="margin-top:8px"></div>
+      <div id="jg-lignes" class="u-marge-haut-8"></div>
       <button class="boutons boutons-petit boutons-contour" onclick="jgAjouterLigne()">+ Ajouter un compte</button>
-      <div id="jg-balance" style="margin:14px 0;font-weight:600"></div>
+      <div id="jg-balance" class="u-marge-haut-14 u-marge-droite-0 u-marge-bas-14 u-marge-gauche-0 u-poids-600"></div>
       <div class="form-actions">
         <button class="boutons" id="jg-enregistrer" onclick="jgEnregistrer()">Enregistrer l'écriture</button>
         <button class="boutons boutons-contour" onclick="jgOuvrirSaveModele()">Sauvegarder comme modèle</button>
       </div>
-      <div id="jg-modele-save" class="cache" style="margin-top:12px;border-top:1px solid var(--sable);padding-top:12px"></div>
+      <div id="jg-modele-save" class="cache u-marge-haut-12 u-ligne-haut u-creux-haut-12"></div>
     </div>
   </div>
 
@@ -2940,10 +2940,10 @@
         <div class="red-section-label">HERO</div>
         <div class="bonne-section">
           <p class="hero-eyebrow red-editable" data-key="accueil_eyebrow" data-label="Accroche hero" onclick="redCliquer(this)"></p>
-          <div class="boutons" style="margin-top:12px;cursor:default;display:inline-flex">
+          <div class="boutons u-marge-haut-12 u-non-cliquable u-flex-ligne">
             <span class="red-editable" data-key="accueil_cta" data-label="Texte du bouton CTA" onclick="redCliquer(this);event.stopPropagation()"></span>
           </div>
-          <div class="hero-stats" style="margin-top:16px">
+          <div class="hero-stats u-marge-haut-16">
             <div class="hero-stat"><div class="hero-stat-num">—</div><div class="hero-stat-label">Collections</div></div>
             <div class="hero-stat"><div class="hero-stat-num">—</div><div class="hero-stat-label">Produits</div></div>
             <div class="hero-stat">
@@ -3367,7 +3367,7 @@
     <!-- DROITE — PANNEAU -->
     <div id="red-panneau" class="red-panneau">
       <div class="red-panneau-vide">
-        <div style="font-size:2rem;margin-bottom:12px">←</div>
+        <div class="u-texte-200 u-marge-bas-12">←</div>
         Cliquez sur un élément<br>dans l'aperçu pour le modifier
       </div>
     </div>
@@ -3391,9 +3391,9 @@
   <div class="msg-zone" id="msg-references"></div>
   <div class="chargement cache" id="loading-references"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
   <div id="contenu-references" class="cache">
-    <div style="display:flex;gap:0;align-items:flex-start">
-      <div id="ref-liste" style="min-width:220px;border-right:1px solid var(--sable);padding-right:16px;margin-right:24px"></div>
-      <div id="ref-detail" style="flex:1"></div>
+    <div class="u-flex u-haut">
+      <div id="ref-liste" class="ref-liste"></div>
+      <div id="ref-detail" class="u-large"></div>
     </div>
   </div>
 </div>
@@ -3415,7 +3415,7 @@
 		
 		<div class="msg-zone" id="msg-mediatheque"></div>
 			<div class="bandeau_filtre">
-			<div id="med-filtres-boutons" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+			<div id="med-filtres-boutons" class="u-flex u-replie u-ecart-8"></div>
 			<span class="texte-secondaire" id="med-compteur"></span>
 </div>
   <div class="chargement cache" id="med-chargement"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
@@ -3738,7 +3738,7 @@
         </div>
 		
  <div class="voile" id="modal-facture-vente">
-  <div class="modale" style="max-width:600px">
+  <div class="modale modale-moyenne">
     <div class="modale-entete">
       <div>
         <div class="titre" id="modal-fv-numero"></div>
@@ -3748,9 +3748,9 @@
     <div class="modale-corps" id="modal-fv-contenu"></div>
     <div class="modale-corps">
       <div class="form-actions-vertical" id="fv-boutons">
-  <div id="fv-spinner" class="cache" style="text-align:center;padding:16px">
+  <div id="fv-spinner" class="cache u-centre u-creux-16">
     <span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>
-    <div style="margin-top:8px;font-size:0.85rem;color:var(--grise)">Ouverture de Square…</div>
+    <div class="u-marge-haut-8 u-texte-85 u-mot-gris">Ouverture de Square…</div>
   </div>
   
 <div id="fv-boutons-paiement" class="fv-boutons-paiement">
@@ -3784,7 +3784,7 @@
 </div>
 
 <div class="voile" id="modal-mode-paiement-cmd">
-  <div class="modale" style="max-width:400px">
+  <div class="modale modale-etroite">
     <div class="modale-entete">
       <div class="titre">Comment la cliente a-t-elle payé?</div>
     </div>
@@ -3800,7 +3800,7 @@
 </div>
 
 <div class="voile" id="modal-apercu-proposition">
-  <div class="modale" style="max-width:600px">
+  <div class="modale modale-moyenne">
     <div class="modale-entete">
       <div class="titre">Aperçu de la proposition</div>
       <button class="boutons-fermer" onclick="fermerApercuProposition()">✕</button>
@@ -3816,12 +3816,12 @@
 </div>
 
 <div class="voile" id="modal-square-confirmation">
-  <div class="modale" style="max-width:400px">
+  <div class="modale modale-etroite">
     <div class="modale-entete">
       <div class="titre">Paiement Square complété?</div>
     </div>
     <div class="modale-corps">
-      <p style="text-align:center;font-family:'DM Sans',sans-serif;color:var(--grise);margin-bottom:20px">Confirmer manuellement le résultat du paiement Square</p>
+      <p class="u-centre u-mot-gris u-marge-bas-20">Confirmer manuellement le résultat du paiement Square</p>
       <div class="form-actions-vertical">
         <button class="boutons boutons-pleine-largeur fv-btn-comptant" onclick="confirmerPaiementSquareManuel('oui')">OUI — paiement reçu</button>
         <button class="boutons boutons-pleine-largeur boutons-rouge" onclick="confirmerPaiementSquareManuel('non')">NON — annuler</button>
@@ -3831,7 +3831,7 @@
 </div>
 
 <div class="voile" id="modal-apres-vente">
-  <div class="modale" style="max-width:400px">
+  <div class="modale modale-etroite">
     <div class="modale-entete">
       <div class="titre">Vente enregistrée ✅</div>
     </div>
@@ -3865,7 +3865,7 @@
       <div class="modale-entete">
         <div class="titre" id="modal-confirm-message"></div>
       </div>
-      <div class="modale-corps" style="display:flex;gap:12px;justify-content:flex-end;padding:16px">
+      <div class="modale-corps u-flex u-ecart-12 u-fin u-creux-16">
         <button class="boutons boutons-petit boutons-contour" onclick="fermerModalConfirm()">Annuler</button>
         <button class="boutons boutons-petit boutons-rouge" id="modal-confirm-btn">Confirmer</button>
       </div>
@@ -3903,8 +3903,8 @@
         <label class="libelle">Photos (1 ou 2)</label>
         <input type="file" class="controle" id="ajout-fichiers" accept="image/*" multiple onchange="ajoutApercu()">
       </div>
-      <div id="ajout-previews" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px"></div>
-      <div class="form-groupe" style="margin-top:16px">
+      <div id="ajout-previews" class="u-flex u-ecart-16 u-replie u-marge-haut-12"></div>
+      <div class="form-groupe u-marge-haut-16">
         <label class="libelle">Dossier</label>
         <select class="controle" id="ajout-dossier" onchange="peuplerSousDossiersAjout()">
           <option value="01Saponica">01Saponica</option>
@@ -3921,13 +3921,13 @@
           <option value="12pourUnivers">12pourUnivers</option>
         </select>
       </div>
-      <div class="form-groupe" style="margin-top:16px">
+      <div class="form-groupe u-marge-haut-16">
         <label class="libelle">Sous-dossier (optionnel)</label>
         <select class="controle" id="ajout-sous-dossier" onchange="ajoutSousDossierChange()">
           <option value="">Aucun</option>
           <option value="__nouveau__">+ Nouveau sous-dossier…</option>
         </select>
-        <input type="text" class="controle cache" id="ajout-sous-dossier-nouveau" placeholder="Nom du nouveau sous-dossier" style="margin-top:8px">
+        <input type="text" class="controle cache u-marge-haut-8" id="ajout-sous-dossier-nouveau" placeholder="Nom du nouveau sous-dossier">
       </div>
     </div>
     <div class="modale-corps">
@@ -3946,9 +3946,9 @@
       <button class="boutons-fermer" onclick="fermerModalMediatheque()" title="Fermer">✕</button>
     </div>
     <div class="modale-corps">
-      <div class="filtres-bar" style="flex-direction:column;align-items:stretch;gap:8px">
-        <div id="med-modal-filtres-n2" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
-        <div id="med-modal-filtres-n3" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      <div class="filtres-bar u-colonne u-etire u-ecart-8">
+        <div id="med-modal-filtres-n2" class="u-flex u-replie u-ecart-8"></div>
+        <div id="med-modal-filtres-n3" class="u-flex u-replie u-ecart-8"></div>
         <input type="text" class="controle filtre-recherche" id="mediatheque-filtre-nom" oninput="filtrerMediatheque()" placeholder="Rechercher par nom">
       </div>
       <div id="mediatheque-grille" class="mediatheque-grille"></div>
@@ -3999,7 +3999,7 @@
         <label class="libelle" id="modal-ref-saisie-label">Nom</label>
         <input type="text" class="controle" id="modal-ref-saisie-valeur" placeholder="">
       </div>
-      <div class="form-groupe" id="modal-ref-saisie-lien-groupe" style="display:none">
+      <div class="form-groupe cache" id="modal-ref-saisie-lien-groupe">
         <label class="libelle">Lien</label>
         <input type="text" class="controle" id="modal-ref-saisie-lien" placeholder="https://...">
       </div>

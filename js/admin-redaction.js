@@ -51,7 +51,7 @@ function redAfficherSections(id) {
   if (section) section.classList.remove('cache');
 
   const eduNav = document.getElementById('red-edu-nav');
-  if (eduNav) eduNav.style.display = (id === 'educatif') ? 'flex' : 'none';
+  montrer(eduNav, id === 'educatif');
   if (id === 'educatif') redAfficherEduSection(1);
 
   document.getElementById('red-apercu').scrollTop = 0;
@@ -88,25 +88,25 @@ function redCliquer(el) {
   if (type === 'photo') {
     const url = redContenu[redCleActive] || '';
     body = `
-      <div id="red-photo-apercu" style="min-height:80px;background:var(--sable);display:flex;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden;">
-        ${url ? `<img src="${url}" style="max-width:100%;max-height:180px;object-fit:cover;">` : '<span style="color:var(--grise);font-size:0.8rem">Aucune photo</span>'}
+      <div id="red-photo-apercu" class="red-photo">
+        ${url ? `<img src="${url}" class="red-photo-image">` : '<span class="u-mot-gris u-texte-82">Aucune photo</span>'}
       </div>
-      <input type="text" class="controle" id="red-champ" value="${url}" oninput="redMettreAJour()" placeholder="URL de la photo" style="margin-bottom:8px">
-      <button class="boutons boutons-gris" style="width:100%;margin-top:4px" onclick="redOuvrirMediatheque()">Choisir dans la médiathèque</button>`;
+      <input type="text" class="controle u-marge-bas-8" id="red-champ" value="${url}" oninput="redMettreAJour()" placeholder="URL de la photo">
+      <button class="boutons boutons-gris u-pleine-largeur u-marge-haut-4" onclick="redOuvrirMediatheque()">Choisir dans la médiathèque</button>`;
   } else if (type === 'textarea') {
-    body = `<textarea class="controle" id="red-champ" rows="7" oninput="redMettreAJour()" style="width:100%">${val}</textarea>`;
+    body = `<textarea class="controle u-pleine-largeur" id="red-champ" rows="7" oninput="redMettreAJour()">${val}</textarea>`;
   } else {
     const safeVal = String(val).replace(/"/g, '&quot;');
     body = `
-      ${isPct ? '<div class="libelle" style="margin-bottom:6px">Valeur en % — ex: 5 pour 5%</div>' : ''}
-      <input type="text"${isPct ? ' inputmode="decimal"' : ''} class="controle" id="red-champ" value="${safeVal}" oninput="redMettreAJour()" style="width:100%">`;
+      ${isPct ? '<div class="libelle u-marge-bas-6">Valeur en % — ex: 5 pour 5%</div>' : ''}
+      <input type="text"${isPct ? ' inputmode="decimal"' : ''} class="controle u-pleine-largeur" id="red-champ" value="${safeVal}" oninput="redMettreAJour()">`;
   }
 
   const panneau = document.getElementById('red-panneau');
   panneau.innerHTML = `
     <div class="red-panneau-header">
       <div class="red-panneau-label">${label}</div>
-      <button style="background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--grise);line-height:1" onclick="redFermerPanneau()">✕</button>
+      <button class="boutons-fermer" onclick="redFermerPanneau()">✕</button>
     </div>
     <div class="red-panneau-body">${body}</div>`;
   panneau.classList.add('ouvert');
@@ -135,8 +135,8 @@ function redMettreAJour() {
     if (img) img.src = val;
     const apercu = document.getElementById('red-photo-apercu');
     if (apercu) apercu.innerHTML = val
-      ? `<img src="${val}" style="max-width:100%;max-height:180px;object-fit:cover;">`
-      : '<span style="color:var(--grise);font-size:0.8rem">Aucune photo</span>';
+      ? `<img src="${val}" class="red-photo-image">`
+      : '<span class="u-mot-gris u-texte-82">Aucune photo</span>';
   } else {
     redContenu[redCleActive] = val;
     document.querySelectorAll(`#red-apercu [data-key="${redCleActive}"]`).forEach(e => {
@@ -150,7 +150,7 @@ function redFermerPanneau() {
   const panneau = document.getElementById('red-panneau');
   if (panneau) {
     panneau.classList.remove('ouvert');
-    panneau.innerHTML = `<div class="red-panneau-vide"><div style="font-size:2rem;margin-bottom:12px">←</div>Cliquez sur un élément<br>dans l'aperçu pour le modifier</div>`;
+    panneau.innerHTML = `<div class="red-panneau-vide"><div class="u-texte-200 u-marge-bas-12">←</div>Cliquez sur un élément<br>dans l'aperçu pour le modifier</div>`;
   }
   document.querySelectorAll('.red-editable, .red-editable-photo').forEach(e => e.classList.remove('red-actif'));
   redCleActive = null;
@@ -177,8 +177,8 @@ function redOuvrirMediatheque() {
         if (champInput) champInput.value = url;
         const apercuPanel = document.getElementById('red-photo-apercu');
         if (apercuPanel) apercuPanel.innerHTML = url
-          ? `<img src="${url}" style="max-width:100%;max-height:180px;object-fit:cover;">`
-          : '<span style="color:var(--grise);font-size:0.8rem">Aucune photo</span>';
+          ? `<img src="${url}" class="red-photo-image">`
+          : '<span class="u-mot-gris u-texte-82">Aucune photo</span>';
         // Mise à jour aperçu preview
         const elActif = document.querySelector('#red-apercu .red-actif');
         if (elActif) {

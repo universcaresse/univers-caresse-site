@@ -7,7 +7,7 @@
 async function chargerPlanComptable() {
   const loading = document.getElementById('loading-plan-comptable');
   const contenu = document.getElementById('contenu-plan-comptable');
-  if (loading) loading.style.display = '';
+  if (loading) loading.classList.remove('cache');
   if (contenu) contenu.innerHTML = '';
 
   const [res, resCats, resConfig, resCoh] = await Promise.all([
@@ -16,7 +16,7 @@ async function chargerPlanComptable() {
     appelAPI('getConfig'),
     appelAPI('verifierCoherenceComptable')
   ]);
-  if (loading) loading.style.display = 'none';
+  if (loading) loading.classList.add('cache');
 
   if (!res || !res.success) {
     afficherMsg('plan-comptable', 'Erreur : ' + ((res && res.message) || 'chargement impossible'), 'erreur');
@@ -38,9 +38,9 @@ function pcRendreAlarme(anomalies) {
   if (!zone) return;
   if (!anomalies || !anomalies.length) { zone.innerHTML = ''; return; }
 
-  let html = '<div style="border:1px solid var(--rouge);border-radius:6px;padding:12px 14px;margin:10px 0;background:rgba(200,60,60,0.06)">'
-    + '<div style="font-weight:600;color:var(--rouge);margin-bottom:8px">⚠️ ' + anomalies.length + ' anomalie' + (anomalies.length > 1 ? 's' : '') + ' de cohérence à vérifier</div>'
-    + '<ul style="margin:0;padding-left:20px;font-size:0.9rem;line-height:1.6">';
+  let html = '<div class="avis avis-rouge">'
+    + '<div class="u-poids-600 u-mot-rouge u-marge-bas-8">⚠️ ' + anomalies.length + ' anomalie' + (anomalies.length > 1 ? 's' : '') + ' de cohérence à vérifier</div>'
+    + '<ul class="liste-points">';
   anomalies.forEach(a => {
     if (a.type === 'sans-ecriture') {
       html += '<li>' + echapperHtml(a.famille) + ' <strong>' + echapperHtml(a.id) + '</strong> — finalisé <strong>sans écriture</strong></li>';
@@ -48,7 +48,7 @@ function pcRendreAlarme(anomalies) {
       html += '<li>Écriture <strong>' + echapperHtml(a.id) + '</strong> (' + echapperHtml(a.famille) + ') — <strong>sans sa pièce</strong></li>';
     }
   });
-  html += '</ul><div style="margin-top:8px;font-size:0.82rem;color:var(--grise)">Rien ne se répare tout seul — à corriger à la main.</div></div>';
+  html += '</ul><div class="u-marge-haut-8 u-texte-82 u-mot-gris">Rien ne se répare tout seul — à corriger à la main.</div></div>';
   zone.innerHTML = html;
 }
 
@@ -75,28 +75,28 @@ async function pcVoirRattrapage() {
     return;
   }
 
-  let html = '<div style="border:1px solid var(--sable);border-radius:6px;padding:12px 14px">'
-    + '<div style="font-weight:600;margin-bottom:8px">Ce qui manque au journal</div>'
-    + '<ul style="margin:0 0 10px 0;padding-left:20px;line-height:1.7">'
+  let html = '<div class="carte-admin">'
+    + '<div class="u-poids-600 u-marge-bas-8">Ce qui manque au journal</div>'
+    + '<ul class="liste-points">'
     + '<li><strong>' + res.nb_ventes + '</strong> vente' + (res.nb_ventes > 1 ? 's' : '') + ' — ' + formaterPrix(res.total_ventes) + '</li>'
     + '<li><strong>' + res.nb_remboursements + '</strong> remboursement' + (res.nb_remboursements > 1 ? 's' : '') + ' — ' + formaterPrix(res.total_remboursements) + '</li>'
     + '</ul>';
 
   if (res.sans_cout) {
-    html += '<div style="color:var(--rouge);font-size:0.9rem;margin-bottom:8px">⚠️ ' + res.sans_cout +
+    html += '<div class="u-mot-rouge u-texte-90 u-marge-bas-8">⚠️ ' + res.sans_cout +
       ' vente' + (res.sans_cout > 1 ? 's' : '') + ' sans coût connu (le lot n\'a pas de coût). Le revenu serait inscrit, mais pas le coût — finis tes achats et tes lots avant.</div>';
   }
 
   if (res.problemes && res.problemes.length) {
-    html += '<div style="font-size:0.9rem;margin-bottom:8px"><strong>' + res.problemes.length +
-      '</strong> que je refuse de deviner, à régler à la main :<ul style="margin:4px 0 0 0;padding-left:20px">';
+    html += '<div class="u-texte-90 u-marge-bas-8"><strong>' + res.problemes.length +
+      '</strong> que je refuse de deviner, à régler à la main :<ul class="liste-points">';
     res.problemes.slice(0, 10).forEach(p => {
       html += '<li>' + echapperHtml(p.reference) + ' — ' + echapperHtml(p.raison) + '</li>';
     });
     html += '</ul></div>';
   }
 
-  html += '<div class="texte-secondaire" style="font-size:0.85rem;margin-bottom:10px">'
+  html += '<div class="texte-secondaire u-texte-85 u-marge-bas-10">'
     + 'Chaque écriture sera inscrite à <strong>sa date d\'origine</strong>. Celles qui existent déjà sont sautées — aucun doublon possible.</div>'
     + '<button class="boutons boutons-petit" onclick="pcLancerRattrapage()">Inscrire ces ' + total + ' écritures</button>'
     + '</div>';
@@ -598,11 +598,11 @@ var brDonnees = null;
 async function chargerBilanResultats() {
   const loading = document.getElementById('loading-bilan-resultats');
   const contenu = document.getElementById('contenu-bilan-resultats');
-  if (loading) loading.style.display = '';
+  if (loading) loading.classList.remove('cache');
   if (contenu) contenu.innerHTML = '';
 
   const res = await appelAPI('getBilanResultats');
-  if (loading) loading.style.display = 'none';
+  if (loading) loading.classList.add('cache');
 
   if (!res || !res.success) {
     afficherMsg('bilan-resultats', 'Erreur : ' + ((res && res.message) || 'chargement impossible'), 'erreur');
@@ -764,11 +764,11 @@ var glDonnees = null;
 async function chargerGrandLivre() {
   const loading = document.getElementById('loading-grand-livre');
   const contenu = document.getElementById('contenu-grand-livre');
-  if (loading) loading.style.display = '';
+  if (loading) loading.classList.remove('cache');
   if (contenu) contenu.innerHTML = '';
 
   const res = await appelAPI('getBilanResultats');
-  if (loading) loading.style.display = 'none';
+  if (loading) loading.classList.add('cache');
 
   if (!res || !res.success) {
     afficherMsg('grand-livre', 'Erreur : ' + ((res && res.message) || 'chargement impossible'), 'erreur');
@@ -852,21 +852,21 @@ function glAfficher() {
     const auCredit = net < 0 ? -net : 0;
     totDebit += auDebit; totCredit += auCredit;
     lignesBal +=
-      '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--sable);font-size:0.9rem">' +
-        '<span style="width:60px;flex:none" class="texte-secondaire">' + echapperHtml(String(c.numero)) + '</span>' +
-        '<span style="flex:1;min-width:120px">' + echapperHtml(c.nom || '') + '</span>' +
-        '<span style="width:100px;text-align:right;flex:none">' + (auDebit  ? formaterPrix(auDebit)  : '') + '</span>' +
-        '<span style="width:100px;text-align:right;flex:none">' + (auCredit ? formaterPrix(auCredit) : '') + '</span>' +
+      '<div class="ligne-registre">' +
+        '<span class="texte-secondaire col-numero">' + echapperHtml(String(c.numero)) + '</span>' +
+        '<span class="col-texte">' + echapperHtml(c.nom || '') + '</span>' +
+        '<span class="col-montant">' + (auDebit  ? formaterPrix(auDebit)  : '') + '</span>' +
+        '<span class="col-montant">' + (auCredit ? formaterPrix(auCredit) : '') + '</span>' +
       '</div>';
   });
 
   const equilibre = Math.abs(totDebit - totCredit) < 0.005;
   let html = `<div class="titre separateur-haut">Balance de vérification au ${fin}</div>` +
-    '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:2px solid var(--primaire);font-weight:600;font-size:0.85rem">' +
-      '<span style="width:60px;flex:none">Nº</span>' +
-      '<span style="flex:1;min-width:120px">Compte</span>' +
-      '<span style="width:100px;text-align:right;flex:none">Débit</span>' +
-      '<span style="width:100px;text-align:right;flex:none">Crédit</span>' +
+    '<div class="ligne-registre ligne-registre-entete">' +
+      '<span class="col-numero">Nº</span>' +
+      '<span class="col-texte">Compte</span>' +
+      '<span class="col-montant">Débit</span>' +
+      '<span class="col-montant">Crédit</span>' +
     '</div>' + lignesBal +
     '<div class="lignetotal"><span class="lignetotal-libelle grand">Total</span><span>' +
       formaterPrix(totDebit) + ' / ' + formaterPrix(totCredit) + ' ' + (equilibre ? '✅' : '⚠️') +
@@ -890,12 +890,12 @@ function glAfficher() {
 
     let solde = ouverture, corps = '';
     corps +=
-      '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--sable);font-size:0.88rem;font-style:italic">' +
-        '<span style="width:52px;flex:none"></span>' +
-        '<span style="width:86px;flex:none">' + echapperHtml(finPrec) + '</span>' +
-        '<span style="flex:1;min-width:110px">Solde reporté</span>' +
-        '<span style="width:80px;flex:none"></span><span style="width:80px;flex:none"></span>' +
-        '<span style="width:92px;text-align:right;flex:none;font-weight:600">' + formaterPrix(ouverture) + '</span>' +
+      '<div class="ligne-registre u-italique">' +
+        '<span class="col-numero"></span>' +
+        '<span class="col-date">' + echapperHtml(finPrec) + '</span>' +
+        '<span class="col-texte">Solde reporté</span>' +
+        '<span class="col-montant"></span><span class="col-montant"></span>' +
+        '<span class="col-montant u-poids-600">' + formaterPrix(ouverture) + '</span>' +
       '</div>';
 
     mouvements.forEach(e => {
@@ -903,17 +903,17 @@ function glAfficher() {
       const desc = echapperHtml(e.libelle || '') +
         (e.beneficiaire ? ' <span class="texte-secondaire">— ' + echapperHtml(e.beneficiaire) + '</span>' : '');
       corps +=
-        '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--sable);font-size:0.88rem">' +
-          '<span style="width:52px;flex:none" class="texte-secondaire">J-' + echapperHtml(e.no_ecriture || '') + '</span>' +
-          '<span style="width:86px;flex:none">' + echapperHtml(e.date) + '</span>' +
-          '<span style="flex:1;min-width:110px">' + desc + '</span>' +
-          '<span style="width:80px;text-align:right;flex:none">' + (e.debit  ? formaterPrix(e.debit)  : '') + '</span>' +
-          '<span style="width:80px;text-align:right;flex:none">' + (e.credit ? formaterPrix(e.credit) : '') + '</span>' +
-          '<span style="width:92px;text-align:right;flex:none;font-weight:600">' + formaterPrix(solde) + '</span>' +
+        '<div class="ligne-registre">' +
+          '<span class="texte-secondaire col-numero">J-' + echapperHtml(e.no_ecriture || '') + '</span>' +
+          '<span class="col-date">' + echapperHtml(e.date) + '</span>' +
+          '<span class="col-texte">' + desc + '</span>' +
+          '<span class="col-montant">' + (e.debit  ? formaterPrix(e.debit)  : '') + '</span>' +
+          '<span class="col-montant">' + (e.credit ? formaterPrix(e.credit) : '') + '</span>' +
+          '<span class="col-montant u-poids-600">' + formaterPrix(solde) + '</span>' +
         '</div>';
     });
 
-    html += '<div class="bloc" style="margin-bottom:18px">' +
+    html += '<div class="bloc u-marge-bas-20">' +
       '<div class="section-label">' + echapperHtml(String(c.numero) + ' — ' + (c.nom || '')) + '</div>' +
       corps +
       '<div class="lignetotal"><span class="lignetotal-libelle moyen">Solde au ' + echapperHtml(fin) + '</span><span>' + formaterPrix(solde) + '</span></div>' +
@@ -935,7 +935,10 @@ function imprimerDocumentComptable(zoneId, titre, sousTitre, cleMessage) {
     return;
   }
 
-  const styles =
+  // Les colonnes et les lignes sont celles de l'écran : on reprend les règles de la feuille commune.
+  const feuille = Array.from(document.styleSheets).find(s => /generique\.css/.test(s.href || ''));
+  const communes = feuille ? Array.from(feuille.cssRules).filter(r => /^(:root|\.ligne-|\.col-|\.u-)/.test(r.selectorText || '')).map(r => r.cssText).join('') : '';
+  const styles = communes +
     ':root{--sable:#d8d2c8;--primaire:#8b8680;--grise:#8b8680;--rouge:#c44536}' +
     'body{font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;color:#000;margin:16mm 12mm}' +
     'h1{font-size:15pt;margin:0 0 2mm}' +
@@ -1018,13 +1021,13 @@ function brVoirCompte(numero, mode) {
 
   if (mode === 'bilan') {
     corps +=
-      '<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--sable);font-size:0.9rem;font-style:italic">' +
-        '<span style="width:52px;flex:none"></span>' +
-        '<span style="width:86px;flex:none">' + echapperHtml(finPrecedente) + '</span>' +
-        '<span style="flex:1;min-width:120px">Solde reporté</span>' +
-        '<span style="width:84px;flex:none"></span>' +
-        '<span style="width:84px;flex:none"></span>' +
-        '<span style="width:92px;text-align:right;flex:none;font-weight:600">' + formaterPrix(ouverture) + '</span>' +
+      '<div class="ligne-registre u-italique">' +
+        '<span class="col-numero"></span>' +
+        '<span class="col-date">' + echapperHtml(finPrecedente) + '</span>' +
+        '<span class="col-texte">Solde reporté</span>' +
+        '<span class="col-date"></span>' +
+        '<span class="col-date"></span>' +
+        '<span class="col-montant u-poids-600">' + formaterPrix(ouverture) + '</span>' +
       '</div>';
   }
 
@@ -1034,28 +1037,28 @@ function brVoirCompte(numero, mode) {
       (e.beneficiaire ? ' <span class="texte-secondaire">— ' + echapperHtml(e.beneficiaire) + '</span>' : '') +
       (e.notes ? ' <span class="texte-secondaire">(' + echapperHtml(e.notes) + ')</span>' : '');
     corps +=
-      '<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--sable);font-size:0.9rem">' +
-        '<span style="width:52px;flex:none" class="texte-secondaire">J-' + echapperHtml(e.no_ecriture || '') + '</span>' +
-        '<span style="width:86px;flex:none">' + echapperHtml(e.date) + '</span>' +
-        '<span style="flex:1;min-width:120px">' + desc + '</span>' +
-        '<span style="width:84px;text-align:right;flex:none">' + (e.debit  ? formaterPrix(e.debit)  : '') + '</span>' +
-        '<span style="width:84px;text-align:right;flex:none">' + (e.credit ? formaterPrix(e.credit) : '') + '</span>' +
-        '<span style="width:92px;text-align:right;flex:none;font-weight:600">' + formaterPrix(solde) + '</span>' +
+      '<div class="ligne-registre">' +
+        '<span class="texte-secondaire col-numero">J-' + echapperHtml(e.no_ecriture || '') + '</span>' +
+        '<span class="col-date">' + echapperHtml(e.date) + '</span>' +
+        '<span class="col-texte">' + desc + '</span>' +
+        '<span class="col-montant">' + (e.debit  ? formaterPrix(e.debit)  : '') + '</span>' +
+        '<span class="col-montant">' + (e.credit ? formaterPrix(e.credit) : '') + '</span>' +
+        '<span class="col-montant u-poids-600">' + formaterPrix(solde) + '</span>' +
       '</div>';
   });
 
   if (!lignes.length) {
-    corps += '<div class="texte-secondaire" style="padding-top:8px">Aucune transaction dans cette période.</div>';
+    corps += '<div class="texte-secondaire u-creux-haut-8">Aucune transaction dans cette période.</div>';
   }
 
   const entete = (lignes.length || mode === 'bilan')
-    ? '<div style="display:flex;gap:10px;padding:6px 0;border-bottom:2px solid var(--primaire);font-weight:600;font-size:0.85rem">' +
-        '<span style="width:52px;flex:none">Nº</span>' +
-        '<span style="width:86px;flex:none">Date</span>' +
-        '<span style="flex:1;min-width:120px">Description</span>' +
-        '<span style="width:84px;text-align:right;flex:none">Débit</span>' +
-        '<span style="width:84px;text-align:right;flex:none">Crédit</span>' +
-        '<span style="width:92px;text-align:right;flex:none">Solde</span>' +
+    ? '<div class="ligne-registre ligne-registre-entete">' +
+        '<span class="col-numero">Nº</span>' +
+        '<span class="col-date">Date</span>' +
+        '<span class="col-texte">Description</span>' +
+        '<span class="col-montant">Débit</span>' +
+        '<span class="col-montant">Crédit</span>' +
+        '<span class="col-montant">Solde</span>' +
       '</div>'
     : '';
 
@@ -1075,7 +1078,7 @@ function brVoirCompte(numero, mode) {
         '<button type="button" class="boutons-fermer" id="detail-compte-fermer">✕</button>' +
       '</div>' +
       '<div class="modale-corps">' +
-        '<div class="texte-secondaire" style="margin-bottom:10px">' + echapperHtml(periodeTexte) +
+        '<div class="texte-secondaire u-marge-bas-10">' + echapperHtml(periodeTexte) +
           ' · ' + lignes.length + ' transaction' + (lignes.length > 1 ? 's' : '') + '</div>' +
         entete + corps +
       '</div>' +

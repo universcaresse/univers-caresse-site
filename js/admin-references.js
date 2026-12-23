@@ -71,12 +71,12 @@ function refRendreListe() {
   if (!liste) return;
 
   if (!refDonnees.length) {
-    liste.innerHTML = '<div class="vide-desc" style="padding:16px">Aucune référence</div>';
+    liste.innerHTML = '<div class="vide-desc u-creux-16">Aucune référence</div>';
     return;
   }
 
   liste.innerHTML = refDonnees.map(r =>
-    '<div class="item' + (r.ref_id === refActifId ? ' item-actif' : '') + '" onclick="refSelectionner(\'' + r.ref_id + '\')" style="cursor:pointer;margin-bottom:4px">' +
+    '<div class="u-cliquable u-marge-bas-4 item' + (r.ref_id === refActifId ? ' item-actif' : '') + '" onclick="refSelectionner(\'' + r.ref_id + '\')">' +
       '<div><span class="item-nom">' + (r.nom || '—') + '</span>' +
       (r.lien ? '<div class="item-description">' + r.lien + '</div>' : '') +
       '</div>' +
@@ -98,16 +98,16 @@ function refRendreDetail(ref) {
   if (!zone) return;
 
   if (!ref) {
-    zone.innerHTML = '<div class="vide-desc" style="padding:24px">Sélectionnez une référence ou ajoutez-en une.</div>';
+    zone.innerHTML = '<div class="vide-desc u-creux-24">Sélectionnez une référence ou ajoutez-en une.</div>';
     return;
   }
 
   const etapesHtml = (ref.etapes || []).map((e, i) => {
     const ei = i;
     return '<div class="rangeeitem" data-index="' + ei + '">' +
-      '<span class="rangeeitem-meta" style="min-width:24px">' + (ei + 1) + '</span>' +
+      '<span class="rangeeitem-meta ref-icone">' + (ei + 1) + '</span>' +
       '<div class="rangeeitem-info"><div class="rangeeitem-titre">' + e + '</div></div>' +
-      '<div style="display:flex;gap:6px">' +
+      '<div class="u-flex u-ecart-6">' +
         '<button class="boutons boutons-contour boutons-petit" onclick="refMonterEtape(' + ei + ')" ' + (ei === 0 ? 'disabled' : '') + '>↑</button>' +
         '<button class="boutons boutons-contour boutons-petit" onclick="refDescendreEtape(' + ei + ')" ' + (ei === (ref.etapes.length - 1) ? 'disabled' : '') + '>↓</button>' +
         '<button class="boutons boutons-contour boutons-petit" onclick="refModifierEtape(' + ei + ')">Modifier</button>' +
@@ -117,7 +117,7 @@ function refRendreDetail(ref) {
   }).join('');
 
   zone.innerHTML =
-    '<div class="bandeau" style="margin-bottom:12px">' +
+    '<div class="bandeau u-marge-bas-12">' +
       '<div class="entete">' +
         '<span class="titre" id="ref-detail-nom">' + (ref.nom || '—') + '</span>' +
         (ref.lien ? '<a href="' + ref.lien + '" target="_blank" class="slogan">' + ref.lien + '</a>' : '<span class="slogan">Aucun lien</span>') +
@@ -130,7 +130,7 @@ function refRendreDetail(ref) {
     '</div>' +
     '<div class="section-label">Étapes</div>' +
     '<div id="ref-etapes-liste">' + (etapesHtml || '<div class="vide-desc">Aucune étape</div>') + '</div>' +
-    '<div style="margin-top:12px">' +
+    '<div class="u-marge-haut-12">' +
       '<button class="boutons boutons-contour" onclick="refAjouterEtape()">+ Ajouter une étape</button>' +
     '</div>';
 }
@@ -206,11 +206,11 @@ function refDescendreEtape(index) {
 // ─── AJOUTER UN OUTIL ───
 
 function refAjouterOutil() {
-  document.getElementById('modal-ref-saisie-lien-groupe').style.display = '';
+  document.getElementById('modal-ref-saisie-lien-groupe').classList.remove('cache');
   refOuvrirModalSaisie('Nouvel outil', 'Nom de l\'outil', '', val => {
     const lien = document.getElementById('modal-ref-saisie-lien').value.trim();
     document.getElementById('modal-ref-saisie-lien').value = '';
-    document.getElementById('modal-ref-saisie-lien-groupe').style.display = 'none';
+    document.getElementById('modal-ref-saisie-lien-groupe').classList.add('cache');
     const ref_id = 'REF-' + Date.now();
     const nouvel = { ref_id, nom: val, lien, etapes: [] };
     refDonnees.push(nouvel);

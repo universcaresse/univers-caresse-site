@@ -38,7 +38,7 @@ function afficherGammes() {
       const couleurs = couleurCollection(gam.nom, gam.couleur_hex);
       html += `
         <div class="carte" onclick="ouvrirFicheGamme2('${gam.gam_id}')">
-          <div class="carte-bg" style="background:linear-gradient(145deg,${couleurs[0]},${couleurs[1]});"></div>
+          <div class="carte-bg fond-donne" style="--fond:linear-gradient(145deg,${couleurs[0]},${couleurs[1]})"></div>
           <div class="carte-overlay"></div>
           <div class="carte-contenu">
             <span class="carte-titre">${(gam.nom || '').toUpperCase()}</span>
@@ -62,7 +62,7 @@ function ouvrirFicheGamme2(gam_id) {
   let wrapHtml = '';
   if (gam.photo_url)      wrapHtml += `<img src="${gam.photo_url}" class="visuel-photo">`;
   if (gam.photo_noel_url) wrapHtml += `<img src="${gam.photo_noel_url}" class="visuel-photo">`;
-  if (gam.couleur_hex)    wrapHtml += `<div class="visuel-hex" style="background:${gam.couleur_hex}"></div>`;
+  if (gam.couleur_hex)    wrapHtml += `<div class="visuel-hex fond-donne" style="--fond:${gam.couleur_hex}"></div>`;
   const ficheExtras = document.getElementById('fiche-gamme-extras');
   if (ficheExtras) ficheExtras.innerHTML = wrapHtml ? `<div class="visuel">${wrapHtml}</div>` : '';
 
@@ -205,7 +205,7 @@ function majApercuRangGamme() {
   const position = parseInt(selPos.value) || 0;
   const col = donneesCollections.find(c => c.col_id === document.getElementById('fg-collection').value);
   const couleurs = couleurCollection(col ? col.nom : '', col ? col.couleur_hex : '');
-  apercu.style.background = `linear-gradient(145deg, ${couleurs[0]}, ${couleurs[1]})`;
+  poserFond(apercu, `linear-gradient(145deg, ${couleurs[0]}, ${couleurs[1]})`);
   apercu.innerHTML = `<span class="visuel-rang">${position + 1}</span>`;
 }
 

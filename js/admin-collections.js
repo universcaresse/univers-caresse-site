@@ -39,7 +39,7 @@ function afficherCollections() {
     // Gammes de cette collection
     html += `
       <div class="carte" onclick="ouvrirFicheCollection('${col.col_id}')">
-        <div class="carte-bg" style="background:linear-gradient(145deg,${couleurs[0]},${couleurs[1]});"></div>
+        <div class="carte-bg fond-donne" style="--fond:linear-gradient(145deg,${couleurs[0]},${couleurs[1]})"></div>
         <div class="carte-overlay"></div>
         <div class="carte-contenu">
           <span class="carte-titre">${(col.nom || '').toUpperCase()}</span>
@@ -67,14 +67,14 @@ const gammesHtml = gammes.map(gam => `
 
   const fiche = document.getElementById('fiche-collection');
   document.getElementById('fiche-collection-titre').textContent  = (col.nom || '').toUpperCase();
-  document.getElementById('fiche-collection-bandeau').style.background = '';
+  poserFond(document.getElementById('fiche-collection-bandeau'), '');
   document.getElementById('fiche-collection-slogan').textContent = col.slogan || '';
   document.getElementById('fiche-collection-desc').textContent   = col.description || '';
 
   let wrapHtml = '';
   if (col.photo_url)       wrapHtml += `<img src="${col.photo_url}" class="visuel-photo">`;
   if (col.photo_noel_url)  wrapHtml += `<img src="${col.photo_noel_url}" class="visuel-photo">`;
- if (col.couleur_hex)     wrapHtml += `<div class="visuel-hex" style="background:${col.couleur_hex}"><span class="visuel-rang">${col.rang || ''}</span></div>`;
+ if (col.couleur_hex)     wrapHtml += `<div class="visuel-hex fond-donne" style="--fond:${col.couleur_hex}"><span class="visuel-rang">${col.rang || ''}</span></div>`;
   const ficheExtras = document.getElementById('fiche-collection-extras');
   if (ficheExtras) ficheExtras.innerHTML = wrapHtml ? `<div class="visuel">${wrapHtml}</div>` : '';
 
@@ -124,7 +124,7 @@ function ouvrirFormCollection() {
     const e = document.getElementById(id); if (e) e.innerHTML = '';
   });
   ['fc-couleur-apercu'].forEach(id => {
-    const e = document.getElementById(id); if (e) e.style.background = '';
+    const e = document.getElementById(id); if (e) poserFond(e, '');
   });
   document.getElementById('contenu-collections').classList.add('cache');
   document.getElementById('btn-nouvelle-collection').classList.add('cache');
@@ -174,7 +174,7 @@ async function modifierCollection(col_id) {
   const rangApercu = document.getElementById('fc-rang-apercu');
   if (rangApercu) {
     const couleurs = couleurCollection(col.nom, col.couleur_hex);
-    rangApercu.style.background = `linear-gradient(145deg,${couleurs[0]},${couleurs[1]})`;
+    poserFond(rangApercu, `linear-gradient(145deg,${couleurs[0]},${couleurs[1]})`);
     rangApercu.innerHTML = `<span class="visuel-rang">${col.rang || ''}</span>`;
   }
    document.getElementById('contenu-collections').classList.add('cache');
@@ -266,6 +266,6 @@ function apercuCouleurCollection(input) {
   const apercuId = input?.id === 'fc-couleur-hex' ? 'fc-couleur-apercu' : 'fc-couleur-apercu-ligne';
   const apercu  = document.getElementById(apercuId);
   if (!apercu) return;
-  apercu.style.background = /^#[0-9a-fA-F]{6}$/.test(val) ? val : 'var(--sable)';
+  poserFond(apercu, /^#[0-9a-fA-F]{6}$/.test(val) ? val : 'var(--sable)');
 }
 

@@ -273,10 +273,10 @@ function verifierRetourPaiement() {
 async function afficherFacturePublique(numeroF, jetonF) {
   const voile = document.createElement('div');
   voile.id = 'facture-publique';
-  voile.style.cssText = 'position:fixed;inset:0;background:#f9f7f4;z-index:9999;display:flex;flex-direction:column';
-  voile.innerHTML = '<div style="padding:10px;text-align:center;background:#fff;border-bottom:1px solid #e0d4c0">' +
+  voile.className = 'facture-publique';
+  voile.innerHTML = '<div class="facture-publique-barre">' +
     '<button type="button" class="boutons" onclick="document.getElementById(\'facture-iframe\').contentWindow.print()">Imprimer</button></div>' +
-    '<iframe id="facture-iframe" style="flex:1;border:0;width:100%"></iframe>';
+    '<iframe id="facture-iframe" class="facture-publique-page"></iframe>';
   document.body.appendChild(voile);
   const iframe = document.getElementById('facture-iframe');
   iframe.srcdoc = '<p style="font-family:Arial;padding:24px">Chargement…</p>';
@@ -544,8 +544,8 @@ function rechercheDescendreVers(el) {
 
 function ligneRecherche(nom, action, classe) {
   const contenu = action ? nom + ' <span class="crochet"> ✓</span>' : nom;
-  const clic = action ? ' onclick="' + action + '" style="cursor:pointer"' : '';
-  return '<div class="' + (classe || 'valeur') + '"' + clic + '>' + contenu + '</div>';
+  const clic = action ? ' onclick="' + action + '"' : '';
+  return '<div class="' + (classe || 'valeur') + (action ? ' u-cliquable' : '') + '"' + clic + '>' + contenu + '</div>';
 }
 
 function produitDansUnivers(p, fra) {
@@ -684,6 +684,14 @@ function formaterPrix(montant) {
   return parseFloat(montant).toFixed(2).replace('.', ',') + ' $';
 }
 
+// Montrer ou cacher un élément (une seule façon : la classe « cache »)
+function montrer(el, oui) { if (el) el.classList.toggle('cache', !oui); }
+// Poser une couleur ou un dégradé qui vient des données ('' = revenir au fond normal)
+function poserFond(el, valeur) {
+  if (!el) return;
+  el.classList.toggle('fond-donne', !!valeur);
+  el.style.setProperty('--fond', valeur || '');
+}
 function echapperHtml(texte) {
   if (texte === null || texte === undefined) return '';
   return String(texte)
@@ -885,7 +893,7 @@ function construireCatalogue() {
         return `
           <div class="ligne-groupe" data-gamme="${gam_id}">
             ${gamme ? `<div class="ligne-groupe-entete">
-              ${photoGamme ? `<div class="bloc-gamme-photo"><img src="${photoGamme}" alt="${gamme}" onerror="this.parentElement.style.display='none'"></div>` : ''}
+              ${photoGamme ? `<div class="bloc-gamme-photo"><img src="${photoGamme}" alt="${gamme}" onerror="this.parentElement.classList.add('cache')"></div>` : ''}
               <div class="ligne-groupe-entete-texte">
                 <div class="ligne-groupe-nom">${gamme.toUpperCase()}</div>
                 ${prods[0]?.desc_gamme ? `<p class="ligne-groupe-desc">${prods[0].desc_gamme}</p>` : ''}
@@ -914,7 +922,7 @@ function construireCatalogue() {
         <div class="collection-entete-visuel">
           <div class="collection-entete-bg" style="--col-hex: ${info.couleur_hex || couleurs[0]};">
             ${info.photo_url
-              ? `<img src="${info.photo_url}" alt="${nom}" onerror="this.style.display='none'">`
+              ? `<img src="${info.photo_url}" alt="${nom}" onerror="this.classList.add('cache')">`
               : `<span class="entete-visuel-placeholder">Photo ambiance<br>à venir</span>`}
           </div>
         </div>
@@ -942,7 +950,7 @@ function carteProduit(p) {
     ? `<div class="carte-formats">${formats.map(f => `<div class="carte-format-tag"><span class="carte-format-prix">${parseFloat(f.prix_vente).toFixed(2).replace('.', ',')} $</span><span class="carte-format-sep"></span><span class="carte-format-poids">${f.unite === 'unite' ? 'à l’unité' : `${f.poids} ${f.unite}`}</span></div>`).join('')}</div>`
     : '';
   const photoUrl = (window.modeSaisonnier && p.image_noel_url) ? p.image_noel_url : p.image_url;
-  const image    = photoUrl ? `<img src="${photoUrl}" alt="${p.nom}" onerror="this.style.display='none'">` : '';
+  const image    = photoUrl ? `<img src="${photoUrl}" alt="${p.nom}" onerror="this.classList.add('cache')">` : '';
   const couleur  = p.couleur_hex || '#c44536';
   return `
     <div class="carte-produit" data-produit="${btoa(unescape(encodeURIComponent(JSON.stringify(p))))}" data-pro-id="${p.pro_id}" onclick="ouvrirModalFromCard(this)" style="--col-hex: ${couleur};">
@@ -950,7 +958,7 @@ function carteProduit(p) {
         <div class="carte-couleur">
           ${image}
           ${photoUrl ? `<div class="recette-couleur-overlay"></div>` : ''}
-          ${!photoUrl ? `<div class="carte-photo-placeholder" style="display:flex;align-items:center;justify-content:center;height:100%;background-image:url(https://res.cloudinary.com/dfasrauyy/image/upload/v1778893350/plume_lmp6vs.svg);background-repeat:no-repeat;background-position:center;background-size:100px"><span style="font-size:0.8rem;letter-spacing:0.1em;opacity:0.5">Photo à venir</span></div>` : ''}
+          ${!photoUrl ? `<div class="carte-photo-placeholder photo-plume"><span class="photo-plume-mot">Photo à venir</span></div>` : ''}
           <div class="carte-couleur-dot"></div>
         </div>
       </div>
@@ -1111,7 +1119,7 @@ function afficherPageRegroupements(fraIdActif) {
         </div>
         <div class="collection-entete-visuel">
           <div class="collection-entete-bg" style="--col-hex: ${couleurs[0]};">
-            ${fra.photo_url ? `<img src="${fra.photo_url}" alt="${fra.nom}" onerror="this.style.display='none'">` : ''}
+            ${fra.photo_url ? `<img src="${fra.photo_url}" alt="${fra.nom}" onerror="this.classList.add('cache')">` : ''}
           </div>
         </div>
       </div>
@@ -1170,11 +1178,9 @@ function ouvrirModal(produit) {
   const photoModal = (window.modeSaisonnier && produit.image_noel_url) ? produit.image_noel_url : produit.image_url;
   if (photoModal) {
     photo.classList.remove('cache');
-    photo.style.background = '';
-    photo.style.flex = '';
     hex.classList.remove('cache');
-    hex.style.flex = '';
-    hex.style.background = `linear-gradient(145deg, ${couleur}dd, ${couleur}88)`;
+    hex.classList.remove('u-large');
+    poserFond(hex, `linear-gradient(145deg, ${couleur}dd, ${couleur}88)`);
     const img = document.createElement('img');
     img.src = photoModal;
     img.onerror = () => img.remove();
@@ -1182,8 +1188,8 @@ function ouvrirModal(produit) {
   } else {
     photo.classList.add('cache');
     hex.classList.remove('cache');
-    hex.style.background = `linear-gradient(145deg, ${couleur}dd, ${couleur}88)`;
-    hex.style.flex = '1';
+    poserFond(hex, `linear-gradient(145deg, ${couleur}dd, ${couleur}88)`);
+    hex.classList.add('u-large');
   }
 
   // Formats V2 — tableau p.formats {poids, unite, prix_vente}
@@ -1194,7 +1200,9 @@ function ouvrirModal(produit) {
   const prixFormatEl = document.getElementById('modal-prix-format');
   if (prixFormatEl) {
     prixFormatEl.innerHTML = prixFormat;
-    prixFormatEl.style.color = couleurTexteContraste(couleur) === 'carte-infos-fonce' ? 'rgba(0,0,0,0.85)' : 'white';
+    const fonce = couleurTexteContraste(couleur) === 'carte-infos-fonce';
+    prixFormatEl.classList.toggle('u-mot-fonce', fonce);
+    prixFormatEl.classList.toggle('u-mot-blanc', !fonce);
   }
 
   // INCI : ingredients = [{ing_id, nom_ingredient, inci, cat_id}], déjà triés par le serveur de la plus grande quantité
@@ -1229,12 +1237,12 @@ function ouvrirModal(produit) {
   if (typeof demandeInjecterCasesModal === 'function') demandeInjecterCasesModal(produit);
 
   document.getElementById('modal-produit').classList.add('ouvert');
-  document.body.style.overflow = 'hidden';
+  document.body.classList.add('page-figee');
 }
 
 function fermerModal() {
   document.getElementById('modal-produit').classList.remove('ouvert');
-  document.body.style.overflow = '';
+  document.body.classList.remove('page-figee');
 }
 
 function fermerModalProduit(e) {

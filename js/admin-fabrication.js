@@ -107,15 +107,15 @@ function afficherPanneauAProduire(cmdEntetes, cmdLignes, lotsDispo, cibleId, pan
       '<td>' + echapperHtml(b.format_poids + ' ' + b.format_unite) + '</td>' +
       '<td>' + b.commande + '</td>' +
       '<td>' + dispo + '</td>' +
-      '<td style="color:' + (manque > 0 ? 'var(--rouge)' : 'var(--primaire)') + ';font-weight:500">' + (manque > 0 ? manque + ' à produire' : '✅ OK') + '</td>' +
+      '<td class="u-poids-500 ' + (manque > 0 ? 'u-mot-rouge' : 'u-mot-vert') + '">' + (manque > 0 ? manque + ' à produire' : '✅ OK') + '</td>' +
     '</tr>';
   });
 
-  panneau.innerHTML = '<div class="carte-admin" style="margin-bottom:16px">' +
+  panneau.innerHTML = '<div class="carte-admin u-marge-bas-16">' +
     '<div class="carte-admin-entete">À PRODUIRE <span class="texte-secondaire">' + cmdActives.length + ' commande' + (cmdActives.length > 1 ? 's' : '') + ' en cours</span></div>' +
     (totalManque > 0
       ? '<table class="tableau-admin"><thead><tr><th>Produit</th><th>Format</th><th>Commandé</th><th>Disponible</th><th>Statut</th></tr></thead><tbody>' + lignesHTML + '</tbody></table>'
-      : '<div class="texte-secondaire" style="padding:12px 0">Tout le stock est suffisant pour les commandes en cours ✅</div>'
+      : '<div class="texte-secondaire u-creux-haut-12 u-creux-droite-0 u-creux-bas-12 u-creux-gauche-0">Tout le stock est suffisant pour les commandes en cours ✅</div>'
     ) +
   '</div>';
 }
@@ -227,7 +227,7 @@ function afficherTableauFabrication(lots, cibleId, blocs) {
     let h = `<div class="carte-admin">
       <div class="carte-admin-entete">${titre} <span class="texte-secondaire">${total} produit${total !== 1 ? 's' : ''}</span></div>`;
     if (liste.length === 0) {
-      h += `<div class="texte-secondaire" style="padding:12px 0">Aucun lot</div>`;
+      h += `<div class="texte-secondaire u-creux-haut-12 u-creux-droite-0 u-creux-bas-12 u-creux-gauche-0">Aucun lot</div>`;
     } else {
       const groupes = grouperParCollection(liste);
       let collectionCourante = null;
@@ -235,16 +235,16 @@ function afficherTableauFabrication(lots, cibleId, blocs) {
         if (g.collection !== collectionCourante) {
           if (collectionCourante !== null) h += `</div>`;
           collectionCourante = g.collection;
-          h += `<div class="form-panel visible" style="margin:8px 0">
-          <div class="form-panel-header" onclick="fabToggleCollection(this)" style="cursor:pointer">
+          h += `<div class="form-panel visible u-marge-haut-8 u-marge-droite-0 u-marge-bas-8 u-marge-gauche-0">
+          <div class="form-panel-header u-cliquable" onclick="fabToggleCollection(this)">
             <div class="titre">${g.collection.toUpperCase()}</div>
           </div>
         </div>`;
           h += `<div class="fab-collection-body cache">`;
         }
         const totalGroupe = g.lots.reduce((s, l) => s + (l.nb_unites - (l.nb_unites_vendu || 0)), 0);
-        h += `<div class="form-panel visible" style="margin:8px 0">
-          <div class="form-panel-header" onclick="fabToggleAccordeon(this)" style="cursor:pointer">
+        h += `<div class="form-panel visible u-marge-haut-8 u-marge-droite-0 u-marge-bas-8 u-marge-gauche-0">
+          <div class="form-panel-header u-cliquable" onclick="fabToggleAccordeon(this)">
             <div class="titre-2">${g.gamme}</div>
             <span class="texte-secondaire">${totalGroupe} unité${totalGroupe !== 1 ? 's' : ''}</span>
           </div>

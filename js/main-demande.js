@@ -136,7 +136,7 @@ function demandeInjecterCasesModal(produit) {
   if (ancien) ancien.remove();
 
   const prixFormatEl = document.getElementById('modal-prix-format');
-  if (prixFormatEl) prixFormatEl.style.display = 'none';
+  if (prixFormatEl) prixFormatEl.classList.add('cache');
 
   const formats = Array.isArray(produit.formats) && produit.formats.length
     ? [...produit.formats].sort((a, b) => parseFloat(a.poids) - parseFloat(b.poids))
@@ -340,14 +340,14 @@ function demandeOuvrirModalListe() {
   const contBtn = overlay.querySelector('[data-action="continuer"]');
   if (contBtn) contBtn.textContent = (modif && modif.cmd) ? 'S.V.P mettre à jour la liste' : 'Continuer';
   overlay.classList.add('ouvert');
-  document.body.style.overflow = 'hidden';
+  document.body.classList.add('page-figee');
 }
 
 function demandeFermerModalListe() {
   const overlay = document.getElementById('demande-modal');
   if (!overlay) return;
   overlay.classList.remove('ouvert');
-  document.body.style.overflow = '';
+  document.body.classList.remove('page-figee');
 }
 
 function demandeRendreListe() {

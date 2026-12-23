@@ -184,13 +184,14 @@ function appliquerCouleursHex() {
   document.querySelectorAll('input.controle:not(#fr-couleur-visible)').forEach(input => {
     const val = (input.value || '').trim();
     if (/^#[0-9a-fA-F]{6}$/.test(val)) {
-      input.style.background = val;
+      poserFond(input, val);
       const r = parseInt(val.slice(1,3),16), g = parseInt(val.slice(3,5),16), b = parseInt(val.slice(5,7),16);
       const luminance = (0.299*r + 0.587*g + 0.114*b) / 255;
-      input.style.color = luminance > 0.5 ? '#333' : '#fff';
+      input.classList.toggle('u-mot-fonce', luminance > 0.5);
+      input.classList.toggle('u-mot-blanc', luminance <= 0.5);
     } else {
-      input.style.background = '';
-      input.style.color = '';
+      poserFond(input, '');
+      input.classList.remove('u-mot-fonce', 'u-mot-blanc');
     }
   });
 }

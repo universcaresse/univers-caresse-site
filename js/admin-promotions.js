@@ -56,8 +56,8 @@ function fermerFormPromotion() {
 
 function fpMettreAJourChamps() {
   const type = document.getElementById('fp-type').value;
-  document.getElementById('fp-groupe-famille').style.display = type === 'ensemble_famille' ? '' : 'none';
-  document.getElementById('fp-groupe-qte').style.display = (type === 'qte_produit' || type === 'qte_panier') ? '' : 'none';
+  montrer(document.getElementById('fp-groupe-famille'), type === 'ensemble_famille');
+  montrer(document.getElementById('fp-groupe-qte'), type === 'qte_produit' || type === 'qte_panier');
 }
 
 function modifierPromotion(promo_id) {

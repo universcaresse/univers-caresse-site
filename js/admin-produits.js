@@ -251,7 +251,6 @@ async function afficherProduits(conserverFiltre) {
         if (famData.nom) {
           var titreFam = document.createElement('div');
           titreFam.className = 'recette-famille-titre';
-          titreFam.style.cssText = 'font-size:0.85rem;letter-spacing:0.08em;color:var(--grise);margin:14px 0 6px;text-transform:uppercase;font-weight:500';
           titreFam.textContent = famData.nom;
           secGam.appendChild(titreFam);
         }
@@ -292,8 +291,8 @@ async function afficherProduits(conserverFiltre) {
               '<div class="statut-sur-photo">' + etiquetteStatut(pro.statut, badgeStatut) + '</div>' +
               '<div class="carte-couleur">' +
                 (pro.image_url
-                  ? '<img src="' + pro.image_url + '" alt="' + pro.nom + '" onerror="this.style.display=\'none\'">'
-                  : '<div class="carte-photo-placeholder" style="display:flex;align-items:center;justify-content:center;height:100%;background-image:url(https://res.cloudinary.com/dfasrauyy/image/upload/v1778893350/plume_lmp6vs.svg);background-repeat:no-repeat;background-position:center;background-size:100px"><span style="font-size:0.8rem;letter-spacing:0.1em;opacity:0.5">Photo à venir</span></div>') +
+                  ? '<img src="' + pro.image_url + '" alt="' + pro.nom + '" onerror="this.classList.add(\'cache\')">'
+                  : '<div class="carte-photo-placeholder photo-plume"><span class="photo-plume-mot">Photo à venir</span></div>') +
                 '<div class="recette-couleur-overlay"></div>' +
                 '<div class="carte-couleur-dot"></div>' +
               '</div>' +
@@ -348,8 +347,7 @@ function injecterBoutonActualiser() {
   if (!btnNouveau || !btnNouveau.parentNode) return;
   var btn = document.createElement('button');
   btn.id = 'btn-actualiser-produits';
-  btn.className = 'boutons boutons-contour';
-  btn.style.marginRight = '8px';
+  btn.className = 'boutons boutons-contour u-marge-droite-8';
   btn.textContent = '↺ Actualiser';
   btn.onclick = actualiserProduits;
   btnNouveau.parentNode.insertBefore(btn, btnNouveau);
@@ -544,7 +542,7 @@ function ouvrirFicheProduit(pro_id) {
     if ((!inciObj || !inciObj.inci) && catRequiertInci(inciObj ? inciObj.cat_id : '')) nbSansInci++;
   });
   var avertissementInciHtml = nbSansInci > 0
-    ? '<div class="avertissement-inci" style="background:#fff4e6;border-left:4px solid var(--secondaire);padding:14px 18px;margin:0 0 20px;border-radius:4px;color:var(--grise-foncee);font-size:0.9rem">' +
+    ? '<div class="avertissement-inci avis">' +
       '⚠ Cette recette a <strong>' + nbSansInci + ' ingrédient' + (nbSansInci > 1 ? 's' : '') + ' sans code INCI</strong>. Cliquez sur l\'ingrédient concerné pour le compléter.' +
       '</div>'
     : '';
@@ -557,9 +555,9 @@ function ouvrirFicheProduit(pro_id) {
         var s2 = stock.find(function(st) { return st.ing_id === i.ing_id; });
         var prixParG = (s2 && s2.prix_par_g_reel) || 0;
         var coutIng = prixParG > 0 ? formaterPrix(i.quantite_g * prixParG) : '⚠';
-        var clickAttr = sansInci ? ' onclick="allerVersInciDepuisProduit(\'' + (i.ing_id || '') + '\')" style="cursor:pointer"' : '';
+        var clickAttr = sansInci ? ' onclick="allerVersInciDepuisProduit(\'' + (i.ing_id || '') + '\')"' : '';
         var inciFormate = inciCode ? inciCode.toLowerCase().replace(/^([a-zà-ÿ])/, function(c) { return c.toUpperCase(); }) : '';
-        return '<div class="fiche-ingredient"' + clickAttr + '>' +
+        return '<div class="fiche-ingredient' + (sansInci ? ' u-cliquable' : '') + '"' + clickAttr + '>' +
           '<span class="fiche-ing-nom' + (sansInci ? ' fiche-label-manquant' : '') + '">' + (sansInci ? '⚠ ' : '') + i.nom_ingredient + '</span>' +
           '<span class="fiche-ing-inci">' + inciFormate + '</span>' +
           '<span class="fiche-ing-qte">' + i.quantite_g + ' g</span>' +
@@ -580,7 +578,7 @@ function ouvrirFicheProduit(pro_id) {
     '<div class="fiche-visuel">' +
       (pro.image_url ? '<img src="' + pro.image_url + '" class="fiche-visuel-photo">' : '') +
       (pro.image_noel_url ? '<img src="' + pro.image_noel_url + '" class="fiche-visuel-photo">' : '') +
-      '<div class="fiche-visuel-hex" style="background:' + (pro.couleur_hex || 'var(--sable)') + '"></div>' +
+      '<div class="fiche-visuel-hex fond-donne" style="--fond:' + (pro.couleur_hex || 'var(--sable)') + '"></div>' +
     '</div>' +
     '<div class="fiche-grille">' +
       '<div class="fiche-champ"><span class="fiche-label">Collection</span><span class="fiche-valeur">' + ((col && col.nom) || '—') + '</span></div>' +
@@ -665,30 +663,30 @@ function construireTableauFormats(formats, embItems, stock, coutIngsTotal, CAT_C
     var marge = (f.prix_vente && coutTotal > 0)
       ? ((f.prix_vente - coutTotal) / f.prix_vente * 100).toFixed(1) + ' %' : '—';
     var margeNum = (f.prix_vente && coutTotal > 0) ? (f.prix_vente - coutTotal) / f.prix_vente * 100 : null;
-    var margeCouleur = margeNum === null ? '' : margeNum >= 50 ? 'color:var(--primaire)' : margeNum >= 30 ? 'color:var(--secondaire)' : 'color:var(--rouge)';
-    return '<tr style="border-bottom:1px solid var(--sable)">' +
-      '<td style="padding:14px 8px;font-weight:500">' + formaterFormat(f.poids, f.unite) + '</td>' +
-      '<td style="padding:14px 8px;text-align:right;color:var(--grise)">' + (nbUnites || '—') + '</td>' +
-      '<td style="padding:14px 8px;text-align:right">' + (coutIngParUnite > 0 ? formaterPrix(coutIngParUnite) : '—') + '</td>' +
-      '<td style="padding:14px 8px;text-align:right">' + (coutContenant > 0 ? formaterPrix(coutContenant) : '—') + '</td>' +
-      '<td style="padding:14px 8px;text-align:right">' + (coutEmballage > 0 ? formaterPrix(coutEmballage) : '—') + '</td>' +
-      '<td style="padding:14px 8px;text-align:right;font-weight:500">' + (coutLot > 0 ? formaterPrix(coutLot) : '—') + '</td>' +
-      '<td style="padding:14px 8px;text-align:right">' + (coutTotal > 0 ? formaterPrix(coutTotal) : '—') + '</td>' +
-      '<td style="padding:14px 8px;text-align:right;color:var(--primaire);font-weight:500">' + (f.prix_vente ? formaterPrix(f.prix_vente) : '—') + '</td>' +
-      '<td style="padding:14px 8px;text-align:right;font-weight:500;' + margeCouleur + '">' + marge + '</td>' +
+    var margeCouleur = margeNum === null ? '' : margeNum >= 50 ? 'u-mot-vert' : margeNum >= 30 ? 'u-mot-jaune' : 'u-mot-rouge';
+    return '<tr class="u-ligne-bas">' +
+      '<td class="u-poids-500">' + formaterFormat(f.poids, f.unite) + '</td>' +
+      '<td class="u-droite u-mot-gris">' + (nbUnites || '—') + '</td>' +
+      '<td class="u-droite">' + (coutIngParUnite > 0 ? formaterPrix(coutIngParUnite) : '—') + '</td>' +
+      '<td class="u-droite">' + (coutContenant > 0 ? formaterPrix(coutContenant) : '—') + '</td>' +
+      '<td class="u-droite">' + (coutEmballage > 0 ? formaterPrix(coutEmballage) : '—') + '</td>' +
+      '<td class="u-droite u-poids-500">' + (coutLot > 0 ? formaterPrix(coutLot) : '—') + '</td>' +
+      '<td class="u-droite">' + (coutTotal > 0 ? formaterPrix(coutTotal) : '—') + '</td>' +
+      '<td class="u-droite u-mot-vert u-poids-500">' + (f.prix_vente ? formaterPrix(f.prix_vente) : '—') + '</td>' +
+      '<td class="u-droite u-poids-500 ' + margeCouleur + '">' + marge + '</td>' +
     '</tr>';
   }).join('');
-  return '<table style="width:100%;border-collapse:collapse;margin-top:8px"><thead>' +
-    '<tr style="border-bottom:2px solid var(--sable)">' +
-    '<th style="text-align:left;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">FORMAT</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">NB UNITÉS</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">COÛT ING.</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">CONTENANT</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">EMBALLAGE</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">COÛT TOTAL</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">COÛT/UNITÉ</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">PRIX VENTE</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">MARGE</th>' +
+  return '<table class="u-marge-haut-8"><thead>' +
+    '<tr>' +
+    '<th>FORMAT</th>' +
+    '<th class="u-droite">NB UNITÉS</th>' +
+    '<th class="u-droite">COÛT ING.</th>' +
+    '<th class="u-droite">CONTENANT</th>' +
+    '<th class="u-droite">EMBALLAGE</th>' +
+    '<th class="u-droite">COÛT TOTAL</th>' +
+    '<th class="u-droite">COÛT/UNITÉ</th>' +
+    '<th class="u-droite">PRIX VENTE</th>' +
+    '<th class="u-droite">MARGE</th>' +
     '</tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
@@ -1345,8 +1343,8 @@ async function changerStatutProduit(pro_id, statut, messageOk) {
 // ─── MÉDIATHÈQUE ───
 function ajusterHauteurTextarea(el) {
   if (!el) return;
-  el.style.height = 'auto';
-  el.style.height = el.scrollHeight + 'px';
+  el.style.setProperty('height', 'auto');
+  el.style.setProperty('height', el.scrollHeight + 'px');
 }
 
 // ─── INGRÉDIENTS DU FORMULAIRE ───
@@ -1719,13 +1717,13 @@ function rafraichirListeFormatsRecette() {
         '<button class="boutons boutons-petit boutons-rouge" onclick="supprimerFormatRecette(' + i + ')">✕</button>' +
       '</div>' +
       '<div class="form-body">' +
-      '<div class="ingredient-rangee" style="margin-bottom:4px">' +
-  '<span class="libelle" style="flex:1">Contenu net</span>' +
-  '<span class="libelle" style="flex:1">Unité</span>' +
-  '<span class="libelle" style="flex:1">Nb unités produites</span>' +
-  '<span class="libelle" style="flex:1">Prix de vente ($)</span>' +
-  '<span class="libelle" style="flex:1">Poids pour livraison</span>' +
-  '<span style="width:32px"></span>' +
+      '<div class="ingredient-rangee u-marge-bas-4">' +
+  '<span class="libelle u-large">Contenu net</span>' +
+  '<span class="libelle u-large">Unité</span>' +
+  '<span class="libelle u-large">Nb unités produites</span>' +
+  '<span class="libelle u-large">Prix de vente ($)</span>' +
+  '<span class="libelle u-large">Poids pour livraison</span>' +
+  '<span class="case-ordre"></span>' +
 '</div>' +
 '<div class="ingredient-rangee">' +
   '<input type="text" inputmode="decimal" class="controle" value="' + (f.poids || '') + '" placeholder="Contenu net" onchange="formatsRecette[' + i + '].poids=this.value.trim() ? String(nombreSaisi(this.value)) : \'\'">' +
@@ -1754,7 +1752,7 @@ function apercuCouleurRecette(input) {
   input.value = val;
   var hexComplet = /^[0-9a-fA-F]{6}$/.test(val) ? '#' + val : '';
   var apercu = document.getElementById('fr-couleur-apercu');
-  if (apercu) apercu.style.background = hexComplet || 'var(--sable)';
+  if (apercu) poserFond(apercu, hexComplet || 'var(--sable)');
   var elHex = document.getElementById('fr-couleur');
   if (elHex) elHex.value = hexComplet;
 }
@@ -2017,19 +2015,19 @@ function creerModalExportPdf() {
   modal.className = 'voile';
   modal.id = 'modal-export-pdf';
   var champsHtml = CHAMPS_PDF_DISPONIBLES.map(function(c) {
-    return '<label style="display:block;padding:6px 0;cursor:pointer">' +
-      '<input type="checkbox" id="pdf-champ-' + c.id + '" checked style="margin-right:8px"> ' + c.label +
+    return '<label class="u-bloc u-creux-haut-6 u-creux-droite-0 u-creux-bas-6 u-creux-gauche-0 u-cliquable">' +
+      '<input type="checkbox" id="pdf-champ-' + c.id + '" checked class="u-marge-droite-8"> ' + c.label +
     '</label>';
   }).join('');
   modal.innerHTML =
-    '<div class="modale" style="max-width:500px">' +
+    '<div class="modale modale-moyenne">' +
       '<div class="modale-entete">' +
         '<div class="titre">Exporter fiche recette (PDF)</div>' +
         '<button class="boutons-fermer" onclick="fermerModalExportPdf()" title="Fermer">✕</button>' +
       '</div>' +
       '<div class="modale-corps">' +
-        '<p style="font-size:0.85rem;color:var(--grise);margin-bottom:12px">Cochez les champs à inclure dans le PDF :</p>' +
-        '<div style="max-height:400px;overflow-y:auto;border:1px solid var(--sable);padding:12px;border-radius:4px">' + champsHtml + '</div>' +
+        '<p class="u-texte-85 u-mot-gris u-marge-bas-12">Cochez les champs à inclure dans le PDF :</p>' +
+        '<div class="liste-defilante">' + champsHtml + '</div>' +
       '</div>' +
       '<div class="modale-corps">' +
         '<div class="form-actions">' +

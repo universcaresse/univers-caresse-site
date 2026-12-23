@@ -264,24 +264,24 @@ function remAfficherArticles() {
     const epuise    = a.disponible <= 0;
     const sousTotal = (parseInt(a.qte_rendue) || 0) * (a.prix_rembourse || 0);
     return ''
-      + '<div class="ven-panier-item" style="display:block;padding:10px 0;border-bottom:1px solid var(--sable)">'
+      + '<div class="ven-panier-item u-bloc u-creux-haut-10 u-creux-droite-0 u-creux-bas-10 u-creux-gauche-0 u-ligne-bas">'
       +   '<div class="ven-panier-nom">' + echapperHtml(a.nom) + ' — ' + echapperHtml(a.format_poids) + ' ' + echapperHtml(a.format_unite) + '</div>'
-      +   '<div class="texte-secondaire" style="margin:4px 0">Vendu ' + a.quantite_vendue + ' · déjà remboursé ' + a.quantite_remboursee + ' · disponible ' + a.disponible + '</div>'
+      +   '<div class="texte-secondaire u-marge-haut-4 u-marge-droite-0 u-marge-bas-4 u-marge-gauche-0">Vendu ' + a.quantite_vendue + ' · déjà remboursé ' + a.quantite_remboursee + ' · disponible ' + a.disponible + '</div>'
       +   (epuise
           ? '<div class="texte-secondaire">Rien à rembourser sur cet article.</div>'
-          : '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+          : '<div class="rangee u-replie">'
             +   '<div class="ven-qte-ligne">'
             +     '<button class="boutons boutons-petit" onclick="remQteArticle(' + i + ',-1)">−</button>'
-            +     '<input type="number" class="controle" style="max-width:70px;text-align:center" id="rem-art-qte-' + i + '" min="0" max="' + a.disponible + '" value="' + a.qte_rendue + '" inputmode="numeric" oninput="remSetQteArticle(' + i + ',this.value)">'
+            +     '<input type="number" class="controle champ-quantite" id="rem-art-qte-' + i + '" min="0" max="' + a.disponible + '" value="' + a.qte_rendue + '" inputmode="numeric" oninput="remSetQteArticle(' + i + ',this.value)">'
             +     '<button class="boutons boutons-petit" onclick="remQteArticle(' + i + ',1)">+</button>'
             +   '</div>'
             +   '<label class="texte-secondaire" for="rem-art-prix-' + i + '">Prix payé</label>'
-            +   '<input type="text" inputmode="decimal" data-argent class="controle" style="max-width:90px" id="rem-art-prix-' + i + '" value="' + a.prix_rembourse.toFixed(2).replace('.', ',') + '" oninput="remSetPrixArticle(' + i + ',this.value)">'
-            +   '<select class="controle" style="max-width:200px" id="rem-art-dest-' + i + '" onchange="remSetDestArticle(' + i + ',this.value)">'
+            +   '<input type="text" inputmode="decimal" data-argent class="controle champ-quantite" id="rem-art-prix-' + i + '" value="' + a.prix_rembourse.toFixed(2).replace('.', ',') + '" oninput="remSetPrixArticle(' + i + ',this.value)">'
+            +   '<select class="controle champ-moyen" id="rem-art-dest-' + i + '" onchange="remSetDestArticle(' + i + ',this.value)">'
             +     '<option value="inventaire"' + (a.destination === 'inventaire' ? ' selected' : '') + '>Retour en inventaire</option>'
             +     '<option value="perte"' + (a.destination === 'perte' ? ' selected' : '') + '>Perte</option>'
             +   '</select>'
-            +   '<span style="margin-left:auto;font-weight:600" id="rem-art-st-' + i + '">' + formaterPrix(sousTotal) + '</span>'
+            +   '<span class="u-pousse u-poids-600" id="rem-art-st-' + i + '">' + formaterPrix(sousTotal) + '</span>'
             + '</div>')
       + '</div>';
   }).join('');
@@ -498,7 +498,7 @@ function afficherTableauRemboursements(items) {
       <td>${r.date}</td>
       <td>${echapperHtml(r.client) || '—'}</td>
       <td>${r.mode_paiement || '—'}</td>
-      <td style="color:var(--rouge)">${formaterPrix(r.total)}</td>
+      <td class="u-mot-rouge">${formaterPrix(r.total)}</td>
       <td>${etiquetteStatut(r.statut)}</td>
     </tr>`;
   });
@@ -527,9 +527,9 @@ async function voirDetailRemboursement(rem_id) {
   (res.items || []).forEach(l => {
     if (l.type === 'produit') {
       const nom = donneesProduits.find(p => p.pro_id === l.pro_id)?.nom || l.pro_id;
-      lignesHtml += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--sable)"><span>${echapperHtml(nom)} (${echapperHtml(l.format_poids)} ${echapperHtml(l.format_unite)}) × ${l.quantite}</span><span>${formaterPrix(l.prix_unitaire * l.quantite)}</span></div>`;
+      lignesHtml += `<div class="ligne-montant u-ligne-bas"><span>${echapperHtml(nom)} (${echapperHtml(l.format_poids)} ${echapperHtml(l.format_unite)}) × ${l.quantite}</span><span>${formaterPrix(l.prix_unitaire * l.quantite)}</span></div>`;
     } else {
-      lignesHtml += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--sable)"><span>${echapperHtml(l.description)}</span><span>${formaterPrix(l.montant)}</span></div>`;
+      lignesHtml += `<div class="ligne-montant u-ligne-bas"><span>${echapperHtml(l.description)}</span><span>${formaterPrix(l.montant)}</span></div>`;
     }
   });
 
@@ -545,11 +545,11 @@ async function voirDetailRemboursement(rem_id) {
         '<button type="button" class="boutons-fermer" id="detail-remb-fermer">✕</button>' +
       '</div>' +
       '<div class="modale-corps">' +
-        '<div style="margin-bottom:12px;font-size:0.9rem;color:var(--grise)">Date : ' + echapperHtml(r.date) + '<br>Client : ' + echapperHtml(r.client || '—') + '</div>' +
+        '<div class="u-marge-bas-12 u-texte-90 u-mot-gris">Date : ' + echapperHtml(r.date) + '<br>Client : ' + echapperHtml(r.client || '—') + '</div>' +
         '<div class="libelle">Lignes</div>' +
         lignesHtml +
-        '<div style="display:flex;justify-content:space-between;padding:8px 0;margin-top:6px;border-top:2px solid var(--primaire);font-weight:600"><span>Total</span><span>' + formaterPrix(r.total) + '</span></div>' +
-        '<div style="margin-top:8px;font-size:0.9rem;color:var(--grise)">Mode : ' + echapperHtml(r.mode_paiement || '—') + '<br>' + etiquetteStatut(r.statut) + '</div>' +
+        '<div class="ligne-montant ligne-montant-total"><span>Total</span><span>' + formaterPrix(r.total) + '</span></div>' +
+        '<div class="u-marge-haut-8 u-texte-90 u-mot-gris">Mode : ' + echapperHtml(r.mode_paiement || '—') + '<br>' + etiquetteStatut(r.statut) + '</div>' +
       '</div>' +
     '</div>';
   document.body.appendChild(overlay);

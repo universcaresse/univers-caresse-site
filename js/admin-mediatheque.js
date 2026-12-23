@@ -84,7 +84,7 @@ function medFiltrer() {
   if (!zoneN3) {
     zoneN3 = document.createElement('div');
     zoneN3.id = 'med-filtres-n3';
-    zoneN3.style.marginTop = '8px';
+    zoneN3.className = 'u-marge-haut-8';
     document.getElementById('med-filtres-boutons').after(zoneN3);
   }
   if (_medNiveau2) {
@@ -118,12 +118,11 @@ function medFiltrer() {
     const catAffichee = echapperHtml(i.categorie.replace(/^images\//i, ''));
     return `
     <div class="carte" onclick="medOuvrirPhoto(${idx})">
-      <button onclick="event.stopPropagation(); medSupprimerPhoto(${idx})" title="Supprimer"
-        style="position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:none;background:rgba(0,0,0,0.55);color:white;font-size:14px;line-height:1;cursor:pointer;z-index:2;">✕</button>
-      <div class="carte-bg" style="background:#888"></div>
-      <div style="position:absolute;bottom:0;left:0;right:0;height:45%;background:linear-gradient(to top, rgba(0,0,0,0.75), transparent);"></div>
-      <img src="${echapperHtml(i.url)}" alt="${echapperHtml(i.nom)}" onerror="this.style.display='none'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
-      <div class="carte-contenu" style="background:rgba(0,0,0,0.5);width:100%;padding:8px 12px;border-radius:0 0 8px 8px;">
+      <button onclick="event.stopPropagation(); medSupprimerPhoto(${idx})" title="Supprimer" class="med-supprimer">✕</button>
+      <div class="carte-bg med-fond"></div>
+      <div class="med-voile"></div>
+      <img src="${echapperHtml(i.url)}" alt="${echapperHtml(i.nom)}" onerror="this.classList.add('cache')" class="med-photo">
+      <div class="carte-contenu med-nom">
         <span class="carte-titre">${catAffichee}</span>
         <span class="carte-slogan">${echapperHtml(i.nom)}</span>
       </div>
@@ -247,10 +246,10 @@ function filtrerMediatheque() {
     const catAffichee = echapperHtml(i.categorie.replace(/^images\//i, ''));
     return `
     <div class="carte" onclick="selectionnerPhotoMediatheque(${idx})">
-      <div class="carte-bg" style="background:#888"></div>
-      <div style="position:absolute;bottom:0;left:0;right:0;height:45%;background:linear-gradient(to top, rgba(0,0,0,0.75), transparent);"></div>
-      <img src="${echapperHtml(i.url)}" alt="${echapperHtml(i.nom)}" onerror="this.style.display='none'" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;">
-      <div class="carte-contenu" style="background:rgba(0,0,0,0.5);width:100%;padding:8px 12px;border-radius:0 0 8px 8px;">
+      <div class="carte-bg med-fond"></div>
+      <div class="med-voile"></div>
+      <img src="${echapperHtml(i.url)}" alt="${echapperHtml(i.nom)}" onerror="this.classList.add('cache')" class="med-photo">
+      <div class="carte-contenu med-nom">
         <span class="carte-titre">${catAffichee}</span>
         <span class="carte-slogan">${echapperHtml(i.nom)}</span>
       </div>
@@ -348,9 +347,9 @@ function ajoutApercu() {
 
         // Aperçu + champ nom
         const div = document.createElement('div');
-        div.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:180px';
+        div.className = 'med-carte';
         div.innerHTML = `
-          <img src="${canvas2.toDataURL('image/jpeg', 0.85)}" style="width:180px;height:180px;object-fit:cover;border-radius:8px">
+          <img src="${canvas2.toDataURL('image/jpeg', 0.85)}" class="med-apercu">
           <input type="text" class="controle" value="${echapperHtml(_ajoutPhotos[idx].nom)}"
             oninput="_ajoutPhotos[${idx}].nom=this.value" placeholder="Nom de la photo">
         `;
@@ -397,8 +396,8 @@ function medOuvrirPhoto(idx) {
   const photo = _medGrille[idx];
   if (!photo) return;
   const overlay = document.createElement('div');
-  overlay.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.75);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:pointer;';
-  overlay.innerHTML = `<img src="${echapperHtml(photo.url)}" alt="${echapperHtml(photo.nom)}" style="max-width:90%;max-height:90%;object-fit:contain;">`;
+  overlay.className = 'med-plein-ecran';
+  overlay.innerHTML = `<img src="${echapperHtml(photo.url)}" alt="${echapperHtml(photo.nom)}" class="med-grande">`;
   overlay.onclick = () => overlay.remove();
   document.body.appendChild(overlay);
 }

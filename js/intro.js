@@ -46,11 +46,11 @@ var logo = overlay.querySelector(".uc-intro-logo");
     var deltaX = (arrivee.left + arrivee.width / 2) - (depart.left + depart.width / 2);
     var deltaY = (arrivee.top + arrivee.height / 2) - (depart.top + depart.height / 2);
 
-    cible.style.opacity = "1";
-    cible.style.transform = "none";
+    cible.style.setProperty("opacity", "1");
+    cible.style.setProperty("transform", "none");
 
     logo.classList.add("uc-voyage");
-    logo.style.transform = "translate(" + deltaX + "px, " + deltaY + "px) scale(" + echelle + ")";
+    logo.style.setProperty("transform", "translate(" + deltaX + "px, " + deltaY + "px) scale(" + echelle + ")");
 
     setTimeout(fermerIntro, 2400);
   }

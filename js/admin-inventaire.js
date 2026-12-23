@@ -54,7 +54,7 @@ async function chargerInventaire() {
     });
     html += `
       <div class="form-panel visible">
-        <div class="form-panel-header" onclick="inciToggleAccordeon(this)" style="cursor:pointer">
+        <div class="form-panel-header u-cliquable" onclick="inciToggleAccordeon(this)">
           <div class="titre">${nomCat}</div>
           <span class="texte-secondaire">${parCat[cat].length} ingrédient(s)</span>
         </div>
@@ -113,7 +113,7 @@ let html  = '';
     });
     html += `
       <div class="form-panel visible">
-        <div class="form-panel-header" onclick="inciToggleAccordeon(this)" style="cursor:pointer">
+        <div class="form-panel-header u-cliquable" onclick="inciToggleAccordeon(this)">
           <div class="titre">${nomCat}</div>
           <span class="texte-secondaire">${parCat[cat].length} ingrédient(s)</span>
         </div>

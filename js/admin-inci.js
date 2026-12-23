@@ -84,9 +84,9 @@ const filtreStatut = document.querySelector('[data-filtre-statut].actif')?.datas
     bloc.className = 'form-panel visible';
     bloc.dataset.cat = cat;
     bloc.innerHTML = `
-      <div class="form-panel-header" onclick="inciToggleAccordeon(this)" style="cursor:pointer">
+      <div class="form-panel-header u-cliquable" onclick="inciToggleAccordeon(this)">
         <div class="titre">${cat}</div>
-        <div style="display:flex;gap:8px;align-items:center">
+        <div class="rangee">
           ${nbSansInci > 0 ? `<span class="statut">${nbSansInci} 🔴</span>` : ''}
           ${nbSansPrix > 0 ? `<span class="statut">${nbSansPrix} 💲</span>` : ''}
           <span class="statut statut-regle">${nbInci} ✅</span>

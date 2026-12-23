@@ -117,7 +117,6 @@ function ouvrirFormVente() {
   document.getElementById('contenu-ventes').classList.add('cache');
   document.getElementById('filtres-ventes').classList.add('cache');
   document.getElementById('form-vente').classList.remove('cache');
-  document.getElementById('form-vente').style.display = 'block';
   document.querySelector('#section-ventes .page-entete')?.classList.add('cache');
   window.scrollTo(0, 0);
   document.querySelector('.admin-contenu')?.scrollTo(0, 0);
@@ -367,9 +366,9 @@ function venReinitialiserPromo() {
   const champ = document.getElementById('ven-rabais-libre');
   if (champ) champ.value = '';
   const zone = document.getElementById('ven-rabais-libre-zone');
-  if (zone) zone.style.display = 'none';
+  if (zone) zone.classList.add('cache');
   const info = document.getElementById('ven-promo-info');
-  if (info) info.style.display = 'none';
+  if (info) info.classList.add('cache');
   venCalculerTotal();
 }
 
@@ -420,7 +419,7 @@ function venMettreAJourPromos() {
     o.value = JSON.stringify({ kind: 'programmee', promo_id: p.promo_id, statut });
     const prefix = statut === 'applicable' ? '✅ ' : `🔜 (manque ${manque}) `;
     o.textContent = prefix + p.nom;
-    if (statut === 'presque') o.style.color = 'var(--secondaire)';
+    if (statut === 'presque') o.className = 'u-mot-jaune';
     sel.appendChild(o);
   });
 
@@ -453,8 +452,8 @@ function venAppliquerPromotion() {
   const label  = document.getElementById('ven-rabais-libre-label');
 
   if (!sel.value) {
-    if (info) info.style.display = 'none';
-    if (zone) zone.style.display = 'none';
+    if (info) info.classList.add('cache');
+    if (zone) zone.classList.add('cache');
     venCalculerTotal();
     return;
   }
@@ -463,22 +462,20 @@ function venAppliquerPromotion() {
 
   // Promo programmée
   if (data.kind === 'programmee') {
-    if (zone) zone.style.display = 'none';
+    if (zone) zone.classList.add('cache');
     const p = donneesPromotions.find(x => x.promo_id === data.promo_id);
-    if (!p) { if (info) info.style.display = 'none'; venCalculerTotal(); return; }
+    if (!p) { if (info) info.classList.add('cache'); venCalculerTotal(); return; }
     if (data.statut === 'presque') {
       if (info) {
-        info.style.display = 'block';
-        info.style.borderLeftColor = 'var(--secondaire)';
-        info.style.background = 'var(--secondaire-08)';
+        info.classList.remove('cache');
+        info.classList.remove('avis-vert');
         info.textContent = '🔜 Pas encore applicable — encouragez le client à compléter sa commande !';
       }
     } else {
       const rabais = venCalculerRabais();
       if (info) {
-        info.style.display = 'block';
-        info.style.borderLeftColor = 'var(--primaire)';
-        info.style.background = 'var(--primaire-06)';
+        info.classList.remove('cache');
+        info.classList.add('avis-vert');
         info.textContent = `✅ Rabais appliqué : -${formaterPrix(rabais)}`;
       }
     }
@@ -488,20 +485,20 @@ function venAppliquerPromotion() {
 
   // Montant libre
   if (data.kind === 'montant') {
-    if (zone) zone.style.display = 'block';
+    if (zone) zone.classList.remove('cache');
     if (label) label.textContent = 'Rabais ($)';
     if (champ) champ.placeholder = 'Ex: 5,00';
-    if (info) info.style.display = 'none';
+    if (info) info.classList.add('cache');
     venCalculerTotal();
     return;
   }
 
   // Pourcentage libre
   if (data.kind === 'pourcentage') {
-    if (zone) zone.style.display = 'block';
+    if (zone) zone.classList.remove('cache');
     if (label) label.textContent = 'Rabais (%)';
     if (champ) champ.placeholder = 'Ex: 10';
-    if (info) info.style.display = 'none';
+    if (info) info.classList.add('cache');
     venCalculerTotal();
     return;
   }
@@ -611,55 +608,55 @@ function ouvrirApercuFacture() {
   const nomPromo  = venGetNomPromo();
 
   let html = `
-    <div style="font-family:'DM Sans',sans-serif;color:var(--grise-foncee)">
+    <div>
       `;
 
   if (client || courriel || telephone) {
-    html += `<div style="margin-bottom:16px;font-size:0.85rem;color:var(--grise)">`;
+    html += `<div class="u-marge-bas-16 u-texte-85 u-mot-gris">`;
     if (client)    html += `<div>${echapperHtml(client)}</div>`;
     if (courriel)  html += `<div>${echapperHtml(courriel)}</div>`;
     if (telephone) html += `<div>${echapperHtml(telephone)}</div>`;
     html += `</div>`;
   }
 
-  html += `<table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:0.85rem">
+  html += `<table class="u-marge-bas-16">
     <thead>
-      <tr style="border-bottom:2px solid var(--sable)">
-        <th style="text-align:left;padding:8px 0;color:var(--grise);font-weight:500;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase">Produit</th>
-        <th style="text-align:right;padding:8px 0;color:var(--grise);font-weight:500;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase">Total</th>
+      <tr>
+        <th>Produit</th>
+        <th class="u-droite">Total</th>
       </tr>
     </thead>
     <tbody>`;
 
   venPanier.forEach(l => {
     const nomGamme = venGetNomGamme(l.pro_id);
-    html += `<tr style="border-bottom:1px solid var(--sable)">
-      <td style="padding:10px 0">
-        ${nomGamme ? `<div style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--secondaire);margin-bottom:2px">${nomGamme}</div>` : ''}
+    html += `<tr class="u-ligne-bas">
+      <td class="u-creux-haut-10 u-creux-droite-0 u-creux-bas-10 u-creux-gauche-0">
+        ${nomGamme ? `<div class="accroche">${nomGamme}</div>` : ''}
         <div>${l.nom} — ${l.poids} ${l.unite}</div>
-        <div style="display:flex;gap:16px;margin-top:4px;color:var(--grise);font-size:0.8rem">
+        <div class="u-flex u-ecart-16 u-marge-haut-4 u-mot-gris u-texte-82">
           <span>Qté : ${l.quantite}</span>
           <span>${formaterPrix(l.prix_unitaire)} / unité</span>
         </div>
       </td>
-      <td style="padding:10px 0;text-align:right">${formaterPrix(l.prix_unitaire * l.quantite)}</td>
+      <td class="u-droite">${formaterPrix(l.prix_unitaire * l.quantite)}</td>
     </tr>`;
   });
 
   html += `</tbody></table>
-    <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;font-size:0.85rem;padding-left:30%">
-      <div style="display:flex;justify-content:space-between;width:280px"><span style="color:var(--grise)">Sous-total</span><span>${formaterPrix(sousTotal)}</span></div>`;
+    <div class="fv-totaux">
+      <div class="ligne-montant"><span class="u-mot-gris">Sous-total</span><span>${formaterPrix(sousTotal)}</span></div>`;
 
   if (rabais > 0) {
-    html += `<div style="display:flex;justify-content:space-between;width:280px;color:var(--primaire)"><span>${echapperHtml(nomPromo || 'Rabais')}</span><span>-${formaterPrix(rabais)}</span></div>`;
+    html += `<div class="ligne-montant u-mot-vert"><span>${echapperHtml(nomPromo || 'Rabais')}</span><span>-${formaterPrix(rabais)}</span></div>`;
   }
   if (livraison > 0) {
-    html += `<div style="display:flex;justify-content:space-between;width:280px"><span style="color:var(--grise)">Livraison</span><span>${formaterPrix(livraison)}</span></div>`;
+    html += `<div class="ligne-montant"><span class="u-mot-gris">Livraison</span><span>${formaterPrix(livraison)}</span></div>`;
   }
 
-  html += `<div style="display:flex;justify-content:space-between;width:280px;font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--primaire);border-top:1px solid var(--sable);padding-top:8px;margin-top:4px"><span>Total</span><span>${formaterPrix(total)}</span></div>
+  html += `<div class="ligne-montant fv-total"><span>Total</span><span>${formaterPrix(total)}</span></div>
     </div>
-    <div style="text-align:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--sable);font-family:'Playfair Display',serif;font-style:italic;color:var(--grise);font-size:0.9rem">Merci pour votre achat !</div>
+    <div class="fv-merci">Merci pour votre achat !</div>
   </div>`;
 
   document.getElementById('modal-fv-contenu').innerHTML = html;
@@ -673,11 +670,11 @@ function ouvrirApercuFacture() {
 
   // Boutons selon le contexte
   const btnSquare = document.getElementById('btn-payer-square');
-  if (btnSquare) btnSquare.style.display = '';
+  if (btnSquare) btnSquare.classList.remove('cache');
 
   if (!venModeReprise) {
-    document.getElementById('fv-boutons-paiement').style.display   = '';
-    document.getElementById('fv-boutons-impression').style.display = '';
+    document.getElementById('fv-boutons-paiement').classList.remove('cache');
+    document.getElementById('fv-boutons-impression').classList.remove('cache');
   }
 
   cacherChargement();
@@ -729,8 +726,8 @@ async function confirmerPaiementSquareManuel(reponse) {
 
 
 function venCacherSpinnerSquare() {
-  document.getElementById('fv-boutons-paiement').style.display   = '';
-  document.getElementById('fv-boutons-impression').style.display = '';
+  document.getElementById('fv-boutons-paiement').classList.remove('cache');
+  document.getElementById('fv-boutons-impression').classList.remove('cache');
 }
 
 // ═══════════════════════════════════════
@@ -1002,11 +999,11 @@ async function envoyerFactureCourriel(venIdRecu) {
     venEnvoiCourrielEnCours = false;
     const apresVenteOuvert = document.getElementById('modal-apres-vente').classList.contains('ouvert');
     if (apresVenteOuvert) {
-      document.getElementById('apv-courriel').style.border = '2px solid var(--rouge)';
+      document.getElementById('apv-courriel').classList.add('saisie-refusee');
       document.getElementById('apv-courriel').placeholder = 'Courriel requis';
       document.getElementById('apv-courriel').focus();
     } else if (ficheOuverte && champFvCourriel) {
-      champFvCourriel.style.border = '2px solid var(--rouge)';
+      champFvCourriel.classList.add('saisie-refusee');
       champFvCourriel.placeholder = 'Courriel requis pour envoyer';
       champFvCourriel.focus();
       return;
@@ -1015,7 +1012,7 @@ async function envoyerFactureCourriel(venIdRecu) {
     }
     return;
   }
-  document.getElementById('apv-courriel').style.border = '';
+  document.getElementById('apv-courriel').classList.remove('saisie-refusee');
   const btnFvC = document.getElementById('btn-fv-courriel');
   if (btnFvC) { btnFvC.disabled = true; btnFvC.dataset.texteOriginal = btnFvC.innerHTML; btnFvC.innerHTML = '<span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>'; }
   afficherChargement();
@@ -1075,14 +1072,14 @@ async function envoyerFactureTexto(venIdRecu) {
   const telephone = (ficheOuverte && champFv ? champFv.value : '') || champApv.value || document.getElementById('ven-telephone').value;
   if (!telephone) {
     const champVisible = (ficheOuverte && champFv) ? champFv : champApv;
-    champVisible.style.border = '2px solid var(--rouge)';
+    champVisible.classList.add('saisie-refusee');
     champVisible.placeholder = 'Téléphone requis pour envoyer par texto';
     champVisible.focus();
     return;
   }
   if (ficheOuverte && champFv && champFv.value) champApv.value = champFv.value;
-  if (champApv) champApv.style.border = '';
-  if (champFv)  champFv.style.border  = '';
+  if (champApv) champApv.classList.remove('saisie-refusee');
+  if (champFv)  champFv.classList.remove('saisie-refusee');
   const btnFvT = document.getElementById('btn-fv-texto');
   if (btnFvT) { btnFvT.disabled = true; btnFvT.dataset.texteOriginal = btnFvT.innerHTML; btnFvT.innerHTML = '<span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>'; }
   afficherChargement();
@@ -1288,11 +1285,11 @@ async function voirDetailVente(ven_id) {
     btn.onclick = () => confirmerPaiementSquare(ven_id);
     btnDiv.innerHTML = '';
     btnDiv.appendChild(btn);
-    btnDiv.style.display = '';
-    document.getElementById('fv-boutons-impression').style.display = 'none';
+    btnDiv.classList.remove('cache');
+    document.getElementById('fv-boutons-impression').classList.add('cache');
   } else {
-    document.getElementById('fv-boutons-paiement').style.display   = (estFinalisee && !estAPayer) ? 'none' : '';
-    document.getElementById('fv-boutons-impression').style.display = '';
+    montrer(document.getElementById('fv-boutons-paiement'), !estFinalisee || estAPayer);
+    document.getElementById('fv-boutons-impression').classList.remove('cache');
   }
 }
 

@@ -12,7 +12,7 @@ function afficherRegroupements() {
   donneesRegroupements.forEach(fra => {
     const couleurs = couleurCollection(fra.nom, fra.couleur_hex);
     html += `<div class="carte" onclick="ouvrirFicheRegroupement('${fra.fra_id}')">
-     <div class="carte-bg" style="background:linear-gradient(145deg,${couleurs[0]},${couleurs[1]});"></div>
+     <div class="carte-bg fond-donne" style="--fond:linear-gradient(145deg,${couleurs[0]},${couleurs[1]})"></div>
       <div class="carte-overlay"></div>
       <div class="carte-contenu">
         <span class="carte-titre">${(fra.nom || '').toUpperCase()}</span>
@@ -34,8 +34,8 @@ function ouvrirFicheRegroupement(fra_id) {
   const estManuel = fra.mode === 'manuel';
   ['fiche-regroupement-categorie','fiche-regroupement-ingredient','fiche-regroupement-cat-exclues','fiche-regroupement-col-exclues','fiche-regroupement-gam-exclues'].forEach(id => {
     const el = document.getElementById(id);
-    if (el && el.previousElementSibling) el.previousElementSibling.style.display = estManuel ? 'none' : '';
-    if (el) el.style.display = estManuel ? 'none' : '';
+    if (el) montrer(el.previousElementSibling, !estManuel);
+    montrer(el, !estManuel);
   });
   document.getElementById('fiche-regroupement-categorie').textContent  = (listesDropdown.categoriesMap || {})[fra.cat_id] || '—';
   const ing = (listesDropdown.fullData || []).find(d => d.ing_id === fra.ing_id);
@@ -77,7 +77,7 @@ function ouvrirFicheRegroupement(fra_id) {
   if (fra.photo_url)      wrapHtml += `<img src="${fra.photo_url}" class="visuel-photo">`;
   if (fra.photo_noel_url) wrapHtml += `<img src="${fra.photo_noel_url}" class="visuel-photo">`;
   const couleursFra = couleurCollection(fra.nom, fra.couleur_hex);
-  wrapHtml += `<div class="visuel-hex" style="background:linear-gradient(145deg,${couleursFra[0]},${couleursFra[1]})"><span class="visuel-rang">${fra.rang || ''}</span></div>`;
+  wrapHtml += `<div class="visuel-hex fond-donne" style="--fond:linear-gradient(145deg,${couleursFra[0]},${couleursFra[1]})"><span class="visuel-rang">${fra.rang || ''}</span></div>`;
 
   const ficheExtras = document.getElementById('fiche-regroupement-extras');
   if (ficheExtras) ficheExtras.innerHTML = wrapHtml ? `<div class="visuel">${wrapHtml}</div>` : '';
@@ -154,11 +154,7 @@ function onChangeModeRegroupement() {
   var mode = (document.getElementById('freg-mode') || {}).value || 'auto';
   var blocAuto = document.getElementById('freg-bloc-auto');
   if (!blocAuto) return;
-  if (mode === 'manuel') {
-    blocAuto.style.display = 'none';
-  } else {
-    blocAuto.style.display = 'contents';
-  }
+  montrer(blocAuto, mode !== 'manuel');
 }
 
 // ─── COULEUR HEX (carré d'aperçu + champ 6 caractères) — partagé univers/familles ───
@@ -169,7 +165,7 @@ function apercuCouleurUC(input, idApercu, idCache) {
   input.value = val;
   var hexComplet = /^[0-9a-fA-F]{6}$/.test(val) ? '#' + val : '';
   var apercu = document.getElementById(idApercu);
-  if (apercu) apercu.style.background = hexComplet || 'var(--sable)';
+  poserFond(apercu, hexComplet || 'var(--sable)');
   var elHex = document.getElementById(idCache);
   if (elHex) elHex.value = hexComplet;
 }
@@ -264,7 +260,7 @@ function majApercuRangRegroupement() {
   const position = parseInt(document.getElementById('freg-position')?.value) || 0;
   const nom = document.getElementById('freg-nom')?.value || '';
   const couleurs = couleurCollection(nom, '');
-  apercu.style.background = `linear-gradient(145deg,${couleurs[0]},${couleurs[1]})`;
+  poserFond(apercu, `linear-gradient(145deg,${couleurs[0]},${couleurs[1]})`);
   apercu.innerHTML = `<span class="visuel-rang">${position + 1}</span>`;
 }
 

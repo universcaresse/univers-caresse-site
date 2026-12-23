@@ -529,7 +529,7 @@ function afficherTableauCommandes(items) {
     const lignes = liste.map(c => {
       const couleur = calculerPastilleStock(c.cmd_id);
       const pastille = couleur
-        ? `<span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${couleur}"></span>`
+        ? `<span class="pastille" style="--fond:${couleur}"></span>`
         : '';
       return `<tr class="cliquable" onclick="voirDetailCommande('${c.cmd_id}')">
         <td>${(c.cmd_id || '').replace('CMD-', '')}</td>
@@ -538,11 +538,11 @@ function afficherTableauCommandes(items) {
         <td>${formaterPrix(c.total_prevu)}</td>
         <td>${formaterPrix(commandeEstPayee(c) ? 0 : c.solde)}</td>
         <td>${etiquetteStatut(c.statut)}</td>
-        <td style="text-align:center">${pastille}</td>
+        <td class="u-centre">${pastille}</td>
       </tr>`;
     }).join('');
-    return `<div class="carte-admin" style="margin-bottom:16px">
-      <div class="carte-admin-entete" onclick="cmdToggleAccordeon(this)" style="cursor:pointer">${titre} <span class="texte-secondaire">${liste.length} commande${liste.length > 1 ? 's' : ''}</span></div>
+    return `<div class="carte-admin u-marge-bas-16">
+      <div class="carte-admin-entete u-cliquable" onclick="cmdToggleAccordeon(this)">${titre} <span class="texte-secondaire">${liste.length} commande${liste.length > 1 ? 's' : ''}</span></div>
       <div class="tableau-wrap cache">
         <table class="tableau-admin">
           <thead><tr><th>Nº</th><th>Date</th><th>Client</th><th>Total prévu</th><th>Solde</th><th>Statut</th><th></th></tr></thead>
@@ -558,9 +558,9 @@ function afficherTableauCommandes(items) {
     // Le bouton de dépôt vit DANS le bloc, sous la liste : on voit les colis avant de cliquer.
     let action = '';
     if (b.statuts.includes('Étiquette prête')) {
-      action = `<div style="padding:14px 0 4px"><button class="boutons" onclick="deposerColis()">📮 J'ai déposé mes colis</button></div>`;
+      action = `<div class="u-creux-haut-14 u-creux-droite-0 u-creux-bas-4 u-creux-gauche-0"><button class="boutons" onclick="deposerColis()">📮 J'ai déposé mes colis</button></div>`;
     } else if (b.statuts.includes('Terminée')) {
-      action = `<div style="padding:14px 0 4px"><button class="boutons boutons-contour" onclick="suivreColis()">Suivi des colis postaux</button></div>`;
+      action = `<div class="u-creux-haut-14 u-creux-droite-0 u-creux-bas-4 u-creux-gauche-0"><button class="boutons boutons-contour" onclick="suivreColis()">Suivi des colis postaux</button></div>`;
     }
     html += rendreBloc(b.titre, items.filter(c => b.statuts.includes(c.statut)), action);
   });
@@ -612,36 +612,36 @@ async function voirDetailCommande(cmd_id) {
   document.getElementById('fiche-commande-titre').textContent = 'Commande' + c.cmd_id.replace('CMD-', '-');
 
   let html = `
-    <div style="margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--sable);font-size:0.92rem">
-      Date : <strong>${c.date}</strong>${c.ven_id_lien ? ` &nbsp;—&nbsp; Facture : <a href="#" onclick="event.preventDefault();voirDetailVente('${c.ven_id_lien}')" style="color:var(--primaire);text-decoration:underline">${c.ven_id_lien}</a>` : ''}
+    <div class="u-marge-bas-14 u-creux-bas-10 u-ligne-bas u-texte-90">
+      Date : <strong>${c.date}</strong>${c.ven_id_lien ? ` &nbsp;—&nbsp; Facture : <a href="#" onclick="event.preventDefault();voirDetailVente('${c.ven_id_lien}')" class="u-mot-vert u-souligne">${c.ven_id_lien}</a>` : ''}
     </div>
-    <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
-      <div style="flex:1 1 260px;min-width:260px">
-    <div style="margin-bottom:16px">
+    <div class="u-flex u-replie u-ecart-28 u-haut">
+      <div class="u-demi">
+    <div class="u-marge-bas-16">
       <div class="libelle">Client</div>
       <div>${echapperHtml(c.client) || '—'}</div>
       ${c.courriel ? `<div class="texte-secondaire">${echapperHtml(c.courriel)}</div>` : ''}
       ${c.telephone ? `<div class="texte-secondaire">${echapperHtml(c.telephone)}</div>` : ''}
-      ${c.code_postal ? `<div class="texte-secondaire"><a href="https://www.google.com/maps/dir/${encodeURIComponent(ORIGINE_POSTALE)}/${encodeURIComponent(c.code_postal)}" target="_blank" rel="noopener" style="color:var(--primaire);text-decoration:underline" title="Distance depuis ${echapperHtml(ORIGINE_POSTALE)}">${echapperHtml(c.code_postal)}</a></div>` : ''}
+      ${c.code_postal ? `<div class="texte-secondaire"><a href="https://www.google.com/maps/dir/${encodeURIComponent(ORIGINE_POSTALE)}/${encodeURIComponent(c.code_postal)}" target="_blank" rel="noopener" class="u-mot-vert u-souligne" title="Distance depuis ${echapperHtml(ORIGINE_POSTALE)}">${echapperHtml(c.code_postal)}</a></div>` : ''}
       ${(c.rue || c.ville || c.province) ? `<div class="texte-secondaire">${echapperHtml([c.rue, c.ville, c.province].filter(Boolean).join(', '))}</div>` : ''}
-      <button class="boutons boutons-contour boutons-petit" style="margin-top:6px" onclick="modifierAdresseCommande('${c.cmd_id}')">Modifier l'adresse</button>
+      <button class="boutons boutons-contour boutons-petit u-marge-haut-6" onclick="modifierAdresseCommande('${c.cmd_id}')">Modifier l'adresse</button>
     </div>
-    ${c.notes ? `<div style="margin-bottom:16px">
+    ${c.notes ? `<div class="u-marge-bas-16">
       <div class="libelle">Notes</div>
       <div>${echapperHtml(c.notes)}</div>
     </div>` : ''}
-    <div style="margin-bottom:16px">
+    <div class="u-marge-bas-16">
       <div class="libelle">Statut</div>
       <div>${etiquetteStatut(c.statut)}</div>
-      ${c.probleme_paiement ? `<div style="margin-top:4px;font-weight:500;color:${c.probleme_paiement.indexOf('Payé en partie') === 0 ? 'var(--secondaire)' : 'var(--rouge)'}">⚠ ${echapperHtml(c.probleme_paiement)}</div>` : ''}
+      ${c.probleme_paiement ? `<div class="u-marge-haut-4 u-poids-500 ${c.probleme_paiement.indexOf('Payé en partie') === 0 ? 'u-mot-jaune' : 'u-mot-rouge'}">⚠ ${echapperHtml(c.probleme_paiement)}</div>` : ''}
     </div>
-    ${c.no_tracage ? `<div style="margin-bottom:16px">
+    ${c.no_tracage ? `<div class="u-marge-bas-16">
       <div class="libelle">Livraison</div>
       ${c.livraison_date
-        ? `<div style="font-weight:600;color:var(--primaire)">✅ Livré le ${echapperHtml(String(c.livraison_date))}</div>`
+        ? `<div class="u-poids-600 u-mot-vert">✅ Livré le ${echapperHtml(String(c.livraison_date))}</div>`
         : `<div>${echapperHtml(c.livraison_etat || 'Pas encore vérifié')}</div>`}
-      <div class="texte-secondaire" style="font-size:0.85rem">Suivi ${echapperHtml(String(c.no_tracage))}</div>
-      <a href="https://www.canadapost-postescanada.ca/track-reperage/fr#/details/${encodeURIComponent(String(c.no_tracage))}" target="_blank" style="color:var(--primaire);text-decoration:underline;font-size:0.85rem">Voir chez Poste Canada</a>
+      <div class="texte-secondaire u-texte-85">Suivi ${echapperHtml(String(c.no_tracage))}</div>
+      <a href="https://www.canadapost-postescanada.ca/track-reperage/fr#/details/${encodeURIComponent(String(c.no_tracage))}" target="_blank" class="u-mot-vert u-souligne u-texte-85">Voir chez Poste Canada</a>
     </div>` : ''}
     <div class="separateur-haut">
       <div class="libelle">Items commandés</div>`;
@@ -650,24 +650,24 @@ async function voirDetailCommande(cmd_id) {
     const dispo = l.stock_dispo || 0;
     let stockCouleur, stockTexte;
     if (dispo >= l.quantite) {
-      stockCouleur = 'var(--primaire)';
+      stockCouleur = 'u-mot-vert';
       stockTexte = 'Stock prêt : ' + dispo;
     } else if (dispo > 0) {
-      stockCouleur = 'var(--secondaire)';
+      stockCouleur = 'u-mot-jaune';
       stockTexte = 'Stock prêt : ' + dispo + ' (pas assez)';
     } else {
-      stockCouleur = 'var(--rouge)';
+      stockCouleur = 'u-mot-rouge';
       stockTexte = 'Aucun stock prêt';
     }
     const proLigne = (typeof donneesProduits !== 'undefined') ? donneesProduits.find(p => String(p.pro_id) === String(l.pro_id)) : null;
     const colLigne = proLigne ? donneesCollections.find(c2 => String(c2.col_id) === String(proLigne.col_id)) : null;
     const gamLigne = proLigne ? donneesGammes.find(g2 => String(g2.gam_id) === String(proLigne.gam_id)) : null;
     const situation = [colLigne?.nom, gamLigne?.nom].filter(Boolean).join(' · ');
-    html += `<div style="padding:8px 0;border-bottom:1px solid var(--sable)">
+    html += `<div class="u-creux-haut-8 u-creux-droite-0 u-creux-bas-8 u-creux-gauche-0 u-ligne-bas">
       <div>${echapperHtml(l.nom)} — ${echapperHtml(l.format_poids)} ${echapperHtml(l.format_unite)}</div>
       ${situation ? `<div class="texte-secondaire">${situation}</div>` : ''}
       <div class="texte-secondaire">Qté : ${l.quantite} × ${formaterPrix(l.prix_unitaire)} = ${formaterPrix(l.prix_unitaire * l.quantite)}</div>
-      <div style="color:${stockCouleur};font-size:0.78rem;font-weight:500;margin-top:2px">${stockTexte}</div>
+      <div class="u-texte-78 u-poids-500 u-marge-haut-2 ${stockCouleur}">${stockTexte}</div>
     </div>`;
   });
 
@@ -684,15 +684,15 @@ async function voirDetailCommande(cmd_id) {
 
   html += `</div>
       </div>
-      <div style="flex:1 1 260px;min-width:260px">
-        <div class="libelle" style="margin-bottom:6px">Facturation</div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Total des articles</span><span>${formaterPrix(totalArticles)}</span></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Frais de livraison</span><span>${formaterPrix(livraisonNum)}</span></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Escomptes</span><span>${rabaisNum > 0 ? '-' + formaterPrix(rabaisNum) : formaterPrix(0)}</span></div>
-        <div style="display:flex;justify-content:space-between;padding:6px 0;margin-top:2px;border-top:1px solid var(--sable);font-weight:600"><span>Total</span><span>${formaterPrix(totalCommande)}</span></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0;margin-top:6px"><span>Acompte versé</span><span>${formaterPrix(c.acompte)}</span></div>
-        <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Paiement reçu</span><span>${formaterPrix(estPayee ? totalCommande : c.acompte)}</span></div>
-        <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--sable);color:var(--primaire);font-weight:600"><span>Solde à payer</span><span>${formaterPrix(estPayee ? 0 : Math.max(0, totalCommande - (parseFloat(c.acompte) || 0)))}</span></div>
+      <div class="u-demi">
+        <div class="libelle u-marge-bas-6">Facturation</div>
+        <div class="ligne-montant"><span>Total des articles</span><span>${formaterPrix(totalArticles)}</span></div>
+        <div class="ligne-montant"><span>Frais de livraison</span><span>${formaterPrix(livraisonNum)}</span></div>
+        <div class="ligne-montant"><span>Escomptes</span><span>${rabaisNum > 0 ? '-' + formaterPrix(rabaisNum) : formaterPrix(0)}</span></div>
+        <div class="ligne-montant ligne-montant-total"><span>Total</span><span>${formaterPrix(totalCommande)}</span></div>
+        <div class="ligne-montant"><span>Acompte versé</span><span>${formaterPrix(c.acompte)}</span></div>
+        <div class="ligne-montant"><span>Paiement reçu</span><span>${formaterPrix(estPayee ? totalCommande : c.acompte)}</span></div>
+        <div class="ligne-montant ligne-montant-total u-mot-vert"><span>Solde à payer</span><span>${formaterPrix(estPayee ? 0 : Math.max(0, totalCommande - (parseFloat(c.acompte) || 0)))}</span></div>
       </div>
     </div>`;
 
@@ -723,9 +723,9 @@ async function voirDetailCommande(cmd_id) {
     actionsHTML += `<button class="boutons boutons-contour" id="btn-choix-personne-${c.cmd_id}" onclick="livrerEnPersonne('${c.cmd_id}')">Livrée en personne</button>`;
     actionsHTML += `<button class="boutons boutons-contour" id="btn-choix-deja-${c.cmd_id}" onclick="dejaLivree('${c.cmd_id}')">Déjà livrée</button>`;
     actionsHTML += `<div id="bloc-poste-${c.cmd_id}" class="cache">`;
-    actionsHTML += `<div style="background:#fff4e6;border:1px solid #f0c98b;border-radius:6px;padding:10px 12px;margin-bottom:10px;font-size:0.85rem;color:#7a5a2a">⚠️ Attention, générer l'étiquette achète l'envoi chez Poste Canada et facture votre compte.</div>`;
+    actionsHTML += `<div class="avis">⚠️ Attention, générer l'étiquette achète l'envoi chez Poste Canada et facture votre compte.</div>`;
     actionsHTML += `<div class="libelle">Poids du colis (g, boîte incluse)</div>`;
-    actionsHTML += `<input id="etiq-poids-${c.cmd_id}" type="text" inputmode="decimal" value="${c.poids_colis || ''}" placeholder="ex. 250" style="width:100%;padding:10px;border:1px solid var(--primaire);border-radius:6px;margin-bottom:10px">`;
+    actionsHTML += `<input id="etiq-poids-${c.cmd_id}" type="text" inputmode="decimal" value="${c.poids_colis || ''}" placeholder="ex. 250" class="controle u-marge-bas-10">`;
     actionsHTML += `<button class="boutons" onclick="genererEtiquette('${c.cmd_id}')">Générer l'étiquette</button>`;
     actionsHTML += `</div>`;
   }
@@ -1023,7 +1023,7 @@ function ouvrirFormCompleter(cmd_id) {
       if (!rv || !rv.success || !rv.lignes || !rv.lignes.length) return;
       const zoneRecap = document.getElementById('form-completer-recap');
       if (!zoneRecap || cmdCompleterIdEnCours !== cmd_id) return;
-      let blocV = '<div style="margin-top:12px;padding:10px;border:1px dashed var(--secondaire);border-radius:6px"><div class="libelle">Version originale (avant la modification du client)</div>';
+      let blocV = '<div class="avis u-marge-haut-12"><div class="libelle">Version originale (avant la modification du client)</div>';
       rv.lignes.forEach(function (l) {
         const pro = donneesProduits.find(p => p.pro_id === l.pro_id);
         blocV += '<div class="texte-secondaire">' + echapperHtml(pro ? pro.nom : l.pro_id) + ' — ' + echapperHtml(l.format_poids) + ' ' + echapperHtml(l.format_unite) + ' × ' + echapperHtml(l.quantite) + '</div>';
@@ -1032,7 +1032,7 @@ function ouvrirFormCompleter(cmd_id) {
       zoneRecap.insertAdjacentHTML('beforeend', blocV);
     });
   }
-  let recap = '<div style="margin-bottom:12px"><strong>' + (echapperHtml(c.client) || '—') + '</strong>';
+  let recap = '<div class="u-marge-bas-12"><strong>' + (echapperHtml(c.client) || '—') + '</strong>';
   if (c.courriel)  recap += '<br><span class="texte-secondaire">' + echapperHtml(c.courriel) + '</span>';
   if (c.telephone) recap += '<br><span class="texte-secondaire">' + echapperHtml(c.telephone) + '</span>';
   recap += '</div><div class="libelle">Items</div>';
@@ -1058,27 +1058,27 @@ function ouvrirFormCompleter(cmd_id) {
 
     const cle = l.pro_id + '|' + l.format_poids + '|' + l.format_unite;
 
-    recap += '<div style="padding:8px 0;border-bottom:1px solid #f2e4cf" data-cle="' + echapperHtml(cle) + '">';
-    recap += '<div style="display:flex;align-items:center;gap:8px">';
-    recap += '<span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:' + couleur + ';flex-shrink:0"></span>';
+    recap += '<div class="u-creux-haut-8 u-creux-droite-0 u-creux-bas-8 u-creux-gauche-0 u-ligne-bas" data-cle="' + echapperHtml(cle) + '">';
+    recap += '<div class="rangee">';
+    recap += '<span class="pastille" style="--fond:' + couleur + '"></span>';
     recap += '<span>' + echapperHtml(nom) + ' — ' + echapperHtml(l.format_poids) + ' ' + echapperHtml(l.format_unite) + ' × ' + echapperHtml(l.quantite) + ' = ' + formaterPrix(l.prix_unitaire * l.quantite) + '</span>';
     recap += '</div>';
 
     if (statut !== 'pret') {
-      recap += '<div style="margin-top:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">';
-      recap += '<select class="controle" style="width:auto;font-size:0.85rem" data-cle="' + echapperHtml(cle) + '" onchange="cmdCompleterChangerType(this);cmdCompleterMajPoids()">';
+      recap += '<div class="rangee u-marge-haut-6 u-replie">';
+      recap += '<select class="controle u-largeur-auto u-texte-85" data-cle="' + echapperHtml(cle) + '" onchange="cmdCompleterChangerType(this);cmdCompleterMajPoids()">';
       recap += '<option value="temporaire-cure">Lot en cure</option>';
       recap += '<option value="temporaire-fab" selected>Pas encore fabriqué</option>';
       recap += '<option value="temporaire-partiel">Quantité partielle</option>';
       recap += '<option value="definitif">Définitif</option>';
       recap += '</select>';
-      recap += '<input type="date" class="controle" style="width:auto;font-size:0.85rem" data-cle-date="' + echapperHtml(cle) + '" value="' + dateAutoStr + '">';
+      recap += '<input type="date" class="controle u-largeur-auto u-texte-85" data-cle-date="' + echapperHtml(cle) + '" value="' + dateAutoStr + '">';
       recap += '</div>';
     }
     recap += '</div>';
   });
 
-  recap += '<div style="margin-top:8px;font-weight:500">Total prévu : ' + formaterPrix(c.total_prevu) + '</div>';
+  recap += '<div class="u-marge-haut-8 u-poids-500">Total prévu : ' + formaterPrix(c.total_prevu) + '</div>';
   document.getElementById('form-completer-recap').innerHTML = recap;
 
   document.getElementById('completer-prenom').value    = c.prenom || '';
@@ -1095,7 +1095,7 @@ function ouvrirFormCompleter(cmd_id) {
   const champRabaisCmd = document.getElementById('completer-rabais-libre');
   if (champRabaisCmd) champRabaisCmd.value = '';
   const clientBody = document.getElementById('completer-client-body');
-  if (clientBody) clientBody.style.display = 'none';
+  if (clientBody) clientBody.classList.add('cache');
   const clientChevron = document.getElementById('completer-client-chevron');
   if (clientChevron) clientChevron.textContent = '▸';
   cmdCompleterMajPromos();
@@ -1103,9 +1103,8 @@ function ouvrirFormCompleter(cmd_id) {
     const btnSq = document.createElement('button');
     btnSq.id = 'btn-generer-square';
     btnSq.type = 'button';
-    btnSq.className = 'boutons boutons-contour';
+    btnSq.className = 'boutons boutons-contour u-marge-haut-8';
     btnSq.textContent = 'Générer le lien Square';
-    btnSq.style.marginTop = '8px';
     btnSq.onclick = genererLienSquare;
     document.getElementById('completer-square').insertAdjacentElement('afterend', btnSq);
   }
@@ -1116,7 +1115,7 @@ function ouvrirFormCompleter(cmd_id) {
       '<div class="form-panel-header"><span class="titre">Poids du colis (g)</span></div>' +
       '<div class="form-body">' +
         '<input type="text" inputmode="decimal" class="controle" id="completer-poids" placeholder="Calculé tout seul — ajustez et ajoutez la boîte">' +
-        '<button type="button" id="btn-calculer-tarif" class="boutons boutons-contour" style="margin-top:8px" onclick="cmdCompleterCalculerTarif()">Calculer le tarif</button>' +
+        '<button type="button" id="btn-calculer-tarif" class="boutons boutons-contour u-marge-haut-8" onclick="cmdCompleterCalculerTarif()">Calculer le tarif</button>' +
       '</div>';
     const panneauLivraison = document.getElementById('completer-livraison').closest('.form-panel');
     if (panneauLivraison) panneauLivraison.insertAdjacentElement('beforebegin', panneauPoids);
@@ -1262,7 +1261,7 @@ async function cmdCompleterCalculerTarif() {
     if (!detail) {
       detail = document.createElement('div');
       detail.id = 'completer-tarif-detail';
-      detail.style.cssText = 'margin-top:8px;font-size:0.85rem;line-height:1.5';
+      detail.className = 'u-marge-haut-8 u-texte-85';
       const btnT = document.getElementById('btn-calculer-tarif');
       if (btnT) btnT.insertAdjacentElement('afterend', detail);
     }
@@ -1274,8 +1273,8 @@ async function cmdCompleterCalculerTarif() {
     lignesDetail += '<strong>Total (taxes incluses) : ' + formaterPrix(res.montant) + '</strong>';
     const aUneRemise = (res.rabais || []).some(function(r) { return r.cout < 0; });
     lignesDetail += aUneRemise
-      ? '<br><span style="color:var(--primaire)">✓ Une remise s\'applique.</span>'
-      : '<br><span style="color:var(--secondaire)">Aucune remise dans le détail — ce serait le tarif régulier.</span>';
+      ? '<br><span class="u-mot-vert">✓ Une remise s\'applique.</span>'
+      : '<br><span class="u-mot-jaune">Aucune remise dans le détail — ce serait le tarif régulier.</span>';
     detail.innerHTML = lignesDetail;
     appelAPIPost('updateCommandeEntete', { cmd_id: cmdCompleterIdEnCours, poids_colis: poids }).then(function (r) {
       if (!r || !r.success) {
@@ -1324,8 +1323,8 @@ function cmdCompleterToggleClient() {
   const body = document.getElementById('completer-client-body');
   const chevron = document.getElementById('completer-client-chevron');
   if (!body) return;
-  const ouvert = body.style.display !== 'none';
-  body.style.display = ouvert ? 'none' : 'block';
+  const ouvert = !body.classList.contains('cache');
+  montrer(body, !ouvert);
   if (chevron) chevron.textContent = ouvert ? '▸' : '▾';
 }
 
@@ -1388,18 +1387,18 @@ function cmdCompleterAppliquerPromo() {
   const zone = document.getElementById('completer-rabais-libre-zone');
   const champ = document.getElementById('completer-rabais-libre');
   const label = document.getElementById('completer-rabais-libre-label');
-  if (!sel.value) { if (zone) zone.style.display = 'none'; return; }
+  if (!sel.value) { if (zone) zone.classList.add('cache'); return; }
   const data = JSON.parse(sel.value);
   if (data.kind === 'montant') {
-    if (zone) zone.style.display = 'block';
+    if (zone) zone.classList.remove('cache');
     if (label) label.textContent = 'Rabais ($)';
     if (champ) champ.placeholder = 'Ex: 5,00';
   } else if (data.kind === 'pourcentage') {
-    if (zone) zone.style.display = 'block';
+    if (zone) zone.classList.remove('cache');
     if (label) label.textContent = 'Rabais (%)';
     if (champ) champ.placeholder = 'Ex: 10';
   } else {
-    if (zone) zone.style.display = 'none';
+    if (zone) zone.classList.add('cache');
   }
 }
 
@@ -2151,9 +2150,9 @@ function cmdAfficherTextos(liste) {
   zone.innerHTML = '<div class="form-panel visible">'
     + '<div class="form-panel-header"><span class="titre">Textos à envoyer (' + liste.length + ')</span></div>'
     + '<div class="form-body">'
-    + '<div class="texte-secondaire" style="margin-bottom:10px">Ton appareil ouvre les messages un à la fois — un clic chacun.</div>'
+    + '<div class="texte-secondaire u-marge-bas-10">Ton appareil ouvre les messages un à la fois — un clic chacun.</div>'
     + liste.map((c, i) =>
-        '<div id="texto-' + i + '" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--sable)">'
+        '<div id="texto-' + i + '" class="ligne-liste">'
         + '<span>' + echapperHtml(c.client || c.cmd_id) + ' <span class="texte-secondaire">' + echapperHtml(c.cmd_id) + '</span></span>'
         + '<button class="boutons boutons-petit" onclick="cmdEnvoyerTexto(' + i + ')">Texto</button></div>').join('')
     + '</div></div>';
@@ -2172,7 +2171,7 @@ function cmdEnvoyerTexto(i) {
 
   const ligne = document.getElementById('texto-' + i);
   if (ligne) {
-    ligne.style.opacity = '0.45';
+    ligne.classList.add('u-pale');
     const b = ligne.querySelector('button');
     if (b) { b.disabled = true; b.textContent = 'Envoyé'; }
   }
