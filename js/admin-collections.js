@@ -261,11 +261,3 @@ async function supprimerCollection(col_id) {
   });
 }
 
-function apercuCouleurCollection(input) {
-  const val     = input?.value?.trim() || '';
-  const apercuId = input?.id === 'fc-couleur-hex' ? 'fc-couleur-apercu' : 'fc-couleur-apercu-ligne';
-  const apercu  = document.getElementById(apercuId);
-  if (!apercu) return;
-  poserFond(apercu, /^#[0-9a-fA-F]{6}$/.test(val) ? val : 'var(--sable)');
-}
-

@@ -1026,8 +1026,6 @@ async function modifierProduit(pro_id) {
 
 
 
-function modifierRecette(id) { return modifierProduit(id); }
-
 // ─── BOUTONS PAS APPLICABLE (CURE / SURGRAS) ───
 function appliquerCureNA() {
   var cb = document.getElementById('fr-cure-na');
@@ -1276,7 +1274,6 @@ function majCacheApresSauvegarde(d) {
 }
 
 // ─── SUPPRESSION OU ARCHIVAGE ───
-function supprimerProduit(pro_id) { supprimerOuArchiverProduit(pro_id); }
 
 function supprimerOuArchiverProduit(pro_id) {
   var action = actionRougeProduit(pro_id);

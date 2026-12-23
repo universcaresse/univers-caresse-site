@@ -189,14 +189,4 @@ async function inciValider(id, nom_UC, cat_id, ing_id) {
 
 
 
-function inciRendreCorrespondance()    { return ''; }
-function inciAjouterCorrespondance()   {}
-function inciToggleNouvelleCategorie() {}
-async function inciConfirmerCorrespondance() {}
-async function inciSauvegarderCorrespondance() {}
-function inciAjouterNomUC()            {}
-function fermerModalNomUC()            {}
-async function confirmerModalNomUC()   {}
-function inciRechercher()              {}
-
 
