@@ -181,23 +181,24 @@ function cbNouvellePageCatalogue(apres) {
 function cbSupprimerPage() {
   const page = cbPages[cbPageIndex];
   if (!page) return;
-  if (!confirm('Supprimer "' + (page.name||'cette page') + '" ?')) return;
-  cbSupprimerPageAPI(page.id);
-  cbPages.splice(cbPageIndex, 1);
-  // Renuméroter les noms automatiquement
-  cbPages.forEach((p,i) => {
-    if (!p.name || p.name.match(/^Page \d+$/)) p.name = 'Page '+(i+1);
-  });
-  cbPageIndex = Math.max(0, Math.min(cbPageIndex, cbPages.length-1));
-  cbSelId = null;
-  cbSelIds.clear();
-  cbVerifierMultiple4();
-  if (!cbPages.length) cbNouvellePageCatalogue();
-  else {
-    cbRendreInterface();
-    // Resauvegarder toutes les pages pour mettre à jour les ordres
-    cbPages.forEach((_,i) => cbSauvegarderPage(i));
-  }
+  confirmerAction('Supprimer "' + (page.name||'cette page') + '" ?', () => {
+    cbSupprimerPageAPI(page.id);
+    cbPages.splice(cbPageIndex, 1);
+    // Renuméroter les noms automatiquement
+    cbPages.forEach((p,i) => {
+      if (!p.name || p.name.match(/^Page \d+$/)) p.name = 'Page '+(i+1);
+    });
+    cbPageIndex = Math.max(0, Math.min(cbPageIndex, cbPages.length-1));
+    cbSelId = null;
+    cbSelIds.clear();
+    cbVerifierMultiple4();
+    if (!cbPages.length) cbNouvellePageCatalogue();
+    else {
+      cbRendreInterface();
+      // Resauvegarder toutes les pages pour mettre à jour les ordres
+      cbPages.forEach((_,i) => cbSauvegarderPage(i));
+    }
+  }, 'Supprimer');
 }
 
 function cbAllerPage(idx) {
@@ -972,7 +973,7 @@ function cbGenererFicheProduit() {
   const pro_id = document.getElementById('modal-fp-pro').value;
   const ori    = document.getElementById('modal-fp-orientation').value;
 
-  if (!pro_id) { alert('Choisis un produit !'); return; }
+  if (!pro_id) { afficherMsg('catalogue-builder', 'Choisis un produit !', 'erreur'); return; }
 
   const produit = (cbData?.Produits_v2||[]).find(p=>p.pro_id===pro_id);
   const col     = (cbData?.Collections_v2||[]).find(c=>c.col_id===col_id);
@@ -1259,7 +1260,7 @@ function cbConfirmerNouvellePage() {
   const total = cbPages.length;
   const idx = parseInt(document.getElementById('modal-np-input').value);
   document.getElementById('modal-cb-nouvelle-page').style.display = 'none';
-  if (isNaN(idx) || idx < 0 || idx > total) { alert('Numéro invalide.'); return; }
+  if (isNaN(idx) || idx < 0 || idx > total) { afficherMsg('catalogue-builder', 'Numéro invalide.', 'erreur'); return; }
   cbNouvellePageCatalogue(idx === 0 ? undefined : idx - 1);
 }
 
@@ -1282,7 +1283,7 @@ function cbGenererTDMPage() {
   const page = cbPages[2];
   if (!page) return;
   const tdm = cbGenererTDM();
-  if (!tdm.length) { alert('Aucune collection assignée aux pages. Assigne une collection à chaque page d\'abord.'); return; }
+  if (!tdm.length) { afficherMsg('catalogue-builder', 'Aucune collection assignée aux pages. Assigne une collection à chaque page d\'abord.', 'erreur'); return; }
 
   page.blocs = [];
 
@@ -1447,7 +1448,7 @@ function cbImprimerPage() {
 
 function cbImprimerCatalogue() {
   const N=cbPages.length;
-  if (N%4!==0){alert('Le catalogue doit avoir un multiple de 4 pages.\n\nActuel : '+N+'\nManquantes : '+(4-N%4));return;}
+  if (N%4!==0){afficherMsg('catalogue-builder', 'Le catalogue doit avoir un multiple de 4 pages. Actuel : '+N+' · Manquantes : '+(4-N%4), 'erreur');return;}
   const htmlPages=cbPages.map((p,idx)=>cbRendrePageHTML(p,idx));
   const imposition=[];
   for (let k=0;k<N/4;k++) {

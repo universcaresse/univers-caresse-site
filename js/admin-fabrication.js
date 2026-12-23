@@ -189,26 +189,26 @@ function afficherTableauFabrication(lots, cibleId, blocs) {
         <td colspan="7">
           <div class="form-grille">
             <div class="form-groupe">
-              <label class="form-label">Nb unités</label>
-              <input type="number" class="form-ctrl" id="fab-edit-unites-${l.lot_id}" value="${l.nb_unites}" min="0">
+              <label class="libelle">Nb unités</label>
+              <input type="number" class="controle" id="fab-edit-unites-${l.lot_id}" value="${l.nb_unites}" min="0">
             </div>
             <div class="form-groupe">
-              <label class="form-label">Jour</label>
-              <select class="form-ctrl" id="fab-edit-jour-${l.lot_id}" onchange="fabEditSyncDate('${l.lot_id}')">
+              <label class="libelle">Jour</label>
+              <select class="controle" id="fab-edit-jour-${l.lot_id}" onchange="fabEditSyncDate('${l.lot_id}')">
                 <option value="">— Jour —</option>
                 ${Array.from({length:31},(_,i)=>{const v=String(i+1).padStart(2,'0');return `<option value="${v}" ${l.date_fabrication.split('-')[2]===v?'selected':''}>${i+1}</option>`;}).join('')}
               </select>
             </div>
             <div class="form-groupe">
-              <label class="form-label">Mois</label>
-              <select class="form-ctrl" id="fab-edit-mois-${l.lot_id}" onchange="fabEditSyncDate('${l.lot_id}')">
+              <label class="libelle">Mois</label>
+              <select class="controle" id="fab-edit-mois-${l.lot_id}" onchange="fabEditSyncDate('${l.lot_id}')">
                 <option value="">— Mois —</option>
                 ${[['01','Janvier'],['02','Février'],['03','Mars'],['04','Avril'],['05','Mai'],['06','Juin'],['07','Juillet'],['08','Août'],['09','Septembre'],['10','Octobre'],['11','Novembre'],['12','Décembre']].map(([v,n])=>`<option value="${v}" ${l.date_fabrication.split('-')[1]===v?'selected':''}>${n}</option>`).join('')}
               </select>
             </div>
             <div class="form-groupe">
-              <label class="form-label">Année</label>
-              <select class="form-ctrl" id="fab-edit-annee-${l.lot_id}" onchange="fabEditSyncDate('${l.lot_id}')">
+              <label class="libelle">Année</label>
+              <select class="controle" id="fab-edit-annee-${l.lot_id}" onchange="fabEditSyncDate('${l.lot_id}')">
                 <option value="">— Année —</option>
                 ${Array.from({length:6},(_,i)=>{const a=new Date().getFullYear()-i;return `<option value="${a}" ${l.date_fabrication.split('-')[0]===String(a)?'selected':''}>${a}</option>`;}).join('')}
               </select>
@@ -216,8 +216,8 @@ function afficherTableauFabrication(lots, cibleId, blocs) {
             <input type="hidden" id="fab-edit-date-${l.lot_id}" value="${l.date_fabrication}">
           </div>
           <div class="form-actions">
-            <button class="bouton bouton-petit" onclick="modifierLot('${l.lot_id}')">Sauvegarder</button>
-            <button class="bouton bouton-petit bouton-rouge" onclick="supprimerLot('${l.lot_id}')">Supprimer</button>
+            <button class="boutons boutons-petit" onclick="modifierLot('${l.lot_id}')">Sauvegarder</button>
+            <button class="boutons boutons-petit boutons-rouge" onclick="supprimerLot('${l.lot_id}')">Supprimer</button>
           </div>
         </td>
       </tr>`;
@@ -237,7 +237,7 @@ function afficherTableauFabrication(lots, cibleId, blocs) {
           collectionCourante = g.collection;
           h += `<div class="form-panel visible" style="margin:8px 0">
           <div class="form-panel-header" onclick="fabToggleCollection(this)" style="cursor:pointer">
-            <div class="form-panel-titre">${g.collection.toUpperCase()}</div>
+            <div class="titre">${g.collection.toUpperCase()}</div>
           </div>
         </div>`;
           h += `<div class="fab-collection-body cache">`;
@@ -245,7 +245,7 @@ function afficherTableauFabrication(lots, cibleId, blocs) {
         const totalGroupe = g.lots.reduce((s, l) => s + (l.nb_unites - (l.nb_unites_vendu || 0)), 0);
         h += `<div class="form-panel visible" style="margin:8px 0">
           <div class="form-panel-header" onclick="fabToggleAccordeon(this)" style="cursor:pointer">
-            <div class="form-panel-titre-2">${g.gamme}</div>
+            <div class="titre-2">${g.gamme}</div>
             <span class="texte-secondaire">${totalGroupe} unité${totalGroupe !== 1 ? 's' : ''}</span>
           </div>
           <div class="form-body cache">
@@ -350,7 +350,7 @@ function ouvrirFormFabrication(existant) {
   selAnnee.value = today.getFullYear();
   fabSyncDate();
 
-  document.querySelector('#form-fabrication .form-panel-titre').textContent = existant ? 'Entrer un lot existant' : 'Nouveau lot';
+  document.querySelector('#form-fabrication .titre').textContent = existant ? 'Entrer un lot existant' : 'Nouveau lot';
   document.getElementById('fab-groupe-multiplicateur').classList.toggle('cache', !!existant);
   document.getElementById('fab-groupe-nb-unites').classList.toggle('cache', !existant);
   document.getElementById('form-fabrication').dataset.mode = existant ? 'existant' : 'nouveau';

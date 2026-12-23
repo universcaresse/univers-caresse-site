@@ -351,7 +351,7 @@ function venRafraichirPanier() {
       <div class="ven-panier-details">
         <span>Qté : ${l.quantite}</span>
         <span>${formaterPrix(l.prix_unitaire * l.quantite)}</span>
-        <button class="bouton bouton-petit bouton-rouge" onclick="venSupprimerLigne(${i})">✕</button>
+        <button class="boutons boutons-petit boutons-rouge" onclick="venSupprimerLigne(${i})">✕</button>
       </div>
     </div>`).join('');
   venMettreAJourPromos();
@@ -1173,10 +1173,7 @@ function afficherTableauVentes(items) {
   let html = '<div class="tableau-wrap"><table class="tableau-admin"><thead><tr><th>N°</th><th>Date</th><th>Client</th><th>Paiement</th><th>Total</th><th>Statut</th></tr></thead><tbody>';
   itemsTries.forEach(v => {
     const estAPayer = v.statut === 'a-payer';
-    const estAttenteSquare = v.statut === 'En attente Square';
-    let statutAffiche = v.statut;
-    if (estAPayer)        statutAffiche = '<span class="badge-statut-cours">À payer</span>';
-    if (estAttenteSquare) statutAffiche = '<span class="badge-statut-cours">En attente Square</span>';
+    const statutAffiche = etiquetteStatut(v.statut, estAPayer ? 'À payer' : v.statut);
     html += `<tr class="cliquable" onclick="voirDetailVente('${v.ven_id}')">
       <td>${v.ven_id.replace('VEN-', '')}</td>
       <td>${v.date}</td>
@@ -1286,7 +1283,7 @@ async function voirDetailVente(ven_id) {
     const btnDiv = document.getElementById('fv-boutons-paiement');
     const btn = document.createElement('button');
     btn.id = 'btn-confirmer-square';
-    btn.className = 'bouton bouton-primaire';
+    btn.className = 'boutons';
     btn.textContent = '✅ Confirmer paiement Square';
     btn.onclick = () => confirmerPaiementSquare(ven_id);
     btnDiv.innerHTML = '';

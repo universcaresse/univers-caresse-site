@@ -26,7 +26,7 @@
   <div class="acces-refuse" id="acces-refuse">
     <div class="acces-refuse-titre">Accès restreint</div>
     <p class="acces-refuse-desc">Vous devez être connecté pour accéder à cette page.</p>
-    <a href="../index.html" class="bouton">Retour à l'accueil</a>
+    <a href="../index.html" class="boutons">Retour à l'accueil</a>
   </div>
 
 <!-- NAVIGATION -->
@@ -330,7 +330,7 @@
             <div class="page-entete-eyebrow">Gérer les collections</div>
             <div class="page-entete-titre">Collections</div>
           </div>
-          <button class="bouton" id="btn-nouvelle-collection" onclick="ouvrirFormCollection()">+ Nouvelle collection</button>
+          <button class="boutons" id="btn-nouvelle-collection" onclick="ouvrirFormCollection()">+ Nouvelle collection</button>
         </div>
         <div class="msg-zone" id="msg-collections"></div>
 	<!--════════════════════════════════════════
@@ -495,7 +495,7 @@
             <div class="page-entete-eyebrow">Gérer les familles de produits</div>
             <div class="page-entete-titre">Familles</div>
           </div>
-          <button class="bouton" id="btn-nouvelle-famille" onclick="ouvrirFormFamille()">+ Nouvelle famille</button>
+          <button class="boutons" id="btn-nouvelle-famille" onclick="ouvrirFormFamille()">+ Nouvelle famille</button>
         </div>
         <div class="msg-zone" id="msg-familles"></div>
 		
@@ -634,7 +634,7 @@
       <div class="page-entete-eyebrow">Regrouper les produits</div>
       <div class="page-entete-titre">Nos univers</div>
     </div>
-    <button class="bouton" id="btn-nouveau-regroupement" onclick="ouvrirFormRegroupement()">+ Nouvel univers</button>
+    <button class="boutons" id="btn-nouveau-regroupement" onclick="ouvrirFormRegroupement()">+ Nouvel univers</button>
   </div>
   <div class="msg-zone" id="msg-regroupements"></div>
 
@@ -816,7 +816,7 @@
             <div class="page-entete-eyebrow">Gérer les gammes</div>
             <div class="page-entete-titre">Gammes</div>
           </div>
-          <button class="bouton" id="btn-nouvelle-gamme" onclick="ouvrirFormGamme(null)">+ Nouvelle gamme</button>
+          <button class="boutons" id="btn-nouvelle-gamme" onclick="ouvrirFormGamme(null)">+ Nouvelle gamme</button>
         </div>
         <div class="msg-zone" id="msg-gammes"></div>
 		
@@ -953,7 +953,7 @@
             <div class="page-entete-eyebrow">Gérer les produits</div>
             <div class="page-entete-titre">Produits</div>
           </div>
-          <button class="bouton" id="btn-nouvelle-recette" onclick="ouvrirFormRecette()">+ Nouveau produit</button>
+          <button class="boutons" id="btn-nouvelle-recette" onclick="ouvrirFormRecette()">+ Nouveau produit</button>
         </div>
 		
 		
@@ -977,9 +977,9 @@
          
             <div class="bandeau">
               <div class="fiche-bandeau" id="fiche-recette-bandeau">
-                <span class="form-panel-titre" id="fiche-recette-titre"></span>
+                <span class="titre" id="fiche-recette-titre"></span>
               </div>
-              <button class="btn-fermer-panneau" onclick="fermerFicheRecette()" title="Fermer">✕</button>
+              <button class="boutons-fermer" onclick="fermerFicheRecette()" title="Fermer">✕</button>
             </div>
           
           <div class="form-panel">
@@ -989,9 +989,9 @@
 		  
           <div class="form-panel bandeau">
             <div class="form-actions">
-  <button class="bouton bouton-contour" onclick="fermerFicheProduit()">Fermer</button>
-  <button class="bouton" onclick="basculerModeEditionRecette()">Modifier</button>
-  <button class="bouton bouton-rouge" onclick="supprimerRecetteActive()">Supprimer</button>
+  <button class="boutons boutons-contour" onclick="fermerFicheProduit()">Fermer</button>
+  <button class="boutons" onclick="basculerModeEditionRecette()">Modifier</button>
+  <button class="boutons boutons-rouge" onclick="supprimerRecetteActive()">Supprimer</button>
 </div>
           </div>
         </div>
@@ -1003,9 +1003,9 @@
          
             <div class="bandeau">
               <div class="fiche-bandeau" id="form-recettes-bandeau">
-                <span class="form-panel-titre" id="form-recettes-titre">Nouveau produit</span>
+                <span class="titre" id="form-recettes-titre">Nouveau produit</span>
               </div>
-              <button class="btn-fermer-panneau" onclick="fermerFormRecette()" title="Fermer">✕</button>
+              <button class="boutons-fermer" onclick="fermerFormRecette()" title="Fermer">✕</button>
             </div>
          
           <div class="form-panel">
@@ -1017,112 +1017,112 @@
            <input type="hidden" id="fr-couleur">
             <div class="form-grille">
               <div class="form-groupe col-plein">
-                <label class="form-label">Nom</label>
-                <input type="text" class="form-ctrl" id="fr-nom">
+                <label class="libelle">Nom</label>
+                <input type="text" class="controle" id="fr-nom">
               </div>
               <div class="form-groupe">
-                <label class="form-label">Collection</label>
-                <select class="form-ctrl" id="fr-collection" onchange="mettreAJourLignes()">
+                <label class="libelle">Collection</label>
+                <select class="controle" id="fr-collection" onchange="mettreAJourLignes()">
                   <option value="">— Choisir —</option>
                 </select>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Gamme</label>
-                <select class="form-ctrl" id="fr-ligne" onchange="chargerIngredientsBaseRecette()">
+                <label class="libelle">Gamme</label>
+                <select class="controle" id="fr-ligne" onchange="chargerIngredientsBaseRecette()">
                   <option value="">— Choisir collection —</option>
                 </select>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Famille (optionnel)</label>
-                <select class="form-ctrl" id="fr-famille">
+                <label class="libelle">Famille (optionnel)</label>
+                <select class="controle" id="fr-famille">
                   <option value="">— Aucune —</option>
                 </select>
               </div>
               <div class="form-groupe col-plein">
-                <label class="form-label">Collections secondaires</label>
+                <label class="libelle">Collections secondaires</label>
                 <div id="fr-collections-secondaires" class="checkboxes-groupe"></div>
               </div>
               <div class="form-groupe col-plein">
-                <label class="form-label">Univers manuels</label>
+                <label class="libelle">Univers manuels</label>
                 <div id="fr-regroupements-manuels" class="checkboxes-groupe"></div>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Cure (jours)</label>
-                <input type="text" inputmode="numeric" class="form-ctrl" id="fr-cure">
+                <label class="libelle">Cure (jours)</label>
+                <input type="text" inputmode="numeric" class="controle" id="fr-cure">
                 <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:0.85rem;color:var(--gris);cursor:pointer">
                   <input type="checkbox" id="fr-cure-na" onchange="appliquerCureNA()"> Pas applicable
                 </label>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Surgras (%)</label>
-                <input type="text" class="form-ctrl" id="fr-surgras">
+                <label class="libelle">Surgras (%)</label>
+                <input type="text" class="controle" id="fr-surgras">
                 <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:0.85rem;color:var(--gris);cursor:pointer">
                   <input type="checkbox" id="fr-surgras-na" onchange="appliquerSurgrasNA()"> Pas applicable
                 </label>
               </div>
               
               <div class="form-groupe">
-                <label class="form-label">Statut</label>
-                <select class="form-ctrl" id="fr-statut">
+                <label class="libelle">Statut</label>
+                <select class="controle" id="fr-statut">
                   <option value="test">Test</option>
                   <option value="public">Public</option>
                   <option value="archive">Archivé</option>
                 </select>
               </div>
               <div class="form-groupe col-plein">
-                <label class="form-label">Description pour emballage</label>
-                <textarea class="form-ctrl" id="fr-desc-emballage" rows="2"></textarea>
+                <label class="libelle">Description pour emballage</label>
+                <textarea class="controle" id="fr-desc-emballage" rows="2"></textarea>
               </div>
               <div class="form-groupe col-plein">
-                <label class="form-label">Description</label>
-                <textarea class="form-ctrl" id="fr-description" rows="3"></textarea>
+                <label class="libelle">Description</label>
+                <textarea class="controle" id="fr-description" rows="3"></textarea>
               </div>
               <div class="form-groupe col-plein">
-                <label class="form-label">Mode d'emploi</label>
-                <textarea class="form-ctrl" id="fr-mode-emploi" rows="3"></textarea>
+                <label class="libelle">Mode d'emploi</label>
+                <textarea class="controle" id="fr-mode-emploi" rows="3"></textarea>
               </div>
               <div class="form-groupe col-plein">
-                <label class="form-label">Avertissement</label>
-                <textarea class="form-ctrl" id="fr-avertissement" rows="2"></textarea>
+                <label class="libelle">Avertissement</label>
+                <textarea class="controle" id="fr-avertissement" rows="2"></textarea>
               </div>
               <div class="form-groupe col-plein">
-                <label class="form-label">Instructions</label>
-                <textarea class="form-ctrl" id="fr-instructions" rows="4"></textarea>
+                <label class="libelle">Instructions</label>
+                <textarea class="controle" id="fr-instructions" rows="4"></textarea>
               </div>
               <div class="form-groupe col-plein">
-                <label class="form-label">Notes</label>
-                <textarea class="form-ctrl" id="fr-notes" rows="2"></textarea>
+                <label class="libelle">Notes</label>
+                <textarea class="controle" id="fr-notes" rows="2"></textarea>
               </div>
               <div class="form-groupe col-plein">
-                <label class="form-label">Mots-clés (recherche, invisibles sur le site)</label>
-                <input type="text" class="form-ctrl" id="fr-mots-cles">
+                <label class="libelle">Mots-clés (recherche, invisibles sur le site)</label>
+                <input type="text" class="controle" id="fr-mots-cles">
               </div>
             </div>
            <div style="display:grid;grid-template-columns:200px 200px 200px;gap:20px;margin-top:8px;justify-content:start">
               <div class="form-groupe">
-                <label class="form-label">Photo principale</label>
+                <label class="libelle">Photo principale</label>
                 <div id="fr-image-preview" style="margin-bottom:8px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:0.85rem">Aucune photo</div>
-                <button type="button" class="bouton" onclick="ouvrirMediatheque('fr-image-url', 'fr-image-preview', 'Recette')">médiathèque</button>
+                <button type="button" class="boutons" onclick="ouvrirMediatheque('fr-image-url', 'fr-image-preview', 'Recette')">médiathèque</button>
                 <input type="hidden" id="fr-image-url">
               </div>
               <div class="form-groupe">
-                <label class="form-label">Photo saisonnière</label>
+                <label class="libelle">Photo saisonnière</label>
                 <div id="fr-image-preview-noel" style="margin-bottom:8px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:0.85rem">Aucune photo</div>
-                <button type="button" class="bouton bouton" onclick="ouvrirMediatheque('fr-image-url-noel', 'fr-image-preview-noel', 'Recette Noël')">médiathèque</button>
+                <button type="button" class="boutons" onclick="ouvrirMediatheque('fr-image-url-noel', 'fr-image-preview-noel', 'Recette Noël')">médiathèque</button>
                 <input type="hidden" id="fr-image-url-noel">
               </div>
               <div class="form-groupe">
-                <label class="form-label">Couleur HEX</label>
+                <label class="libelle">Couleur HEX</label>
                 <div id="fr-couleur-apercu" style="width:120px;height:120px;border:1px solid var(--beige);margin-bottom:8px"></div>
                 <div style="display:flex;align-items:center;gap:6px">
                   <span style="font-size:1.1rem;color:var(--gris)">#</span>
-                  <input type="text" class="form-ctrl" id="fr-couleur-visible" maxlength="6" placeholder="6 caractères" oninput="apercuCouleurRecette(this)" style="font-family:monospace;letter-spacing:0.05em;text-transform:uppercase">
+                  <input type="text" class="controle" id="fr-couleur-visible" maxlength="6" placeholder="6 caractères" oninput="apercuCouleurRecette(this)" style="font-family:monospace;letter-spacing:0.05em;text-transform:uppercase">
                 </div>
               </div>
             </div>
             <div class="form-groupe col-plein" id="zone-ingredients-recette">
-              <label class="form-label">Ingrédients</label>
-			    <button type="button" class="bouton bouton-vert-pale btn-ajouter-ingredient" onclick="ajouterIngredientRecette()">+ Ajouter un ingrédient</button>
+              <label class="libelle">Ingrédients</label>
+			    <button type="button" class="boutons boutons-gris btn-ajouter-ingredient" onclick="ajouterIngredientRecette()">+ Ajouter un ingrédient</button>
               <div id="liste-ingredients-recette"></div>
             
             </div>
@@ -1136,15 +1136,15 @@
 			  
 			  
               <div id="liste-formats-recette"></div>
-              <button type="button" class="bouton bouton-vert-pale btn-ajouter-ingredient" onclick="ajouterFormatRecette()">+ Ajouter un format</button>
+              <button type="button" class="boutons boutons-gris btn-ajouter-ingredient" onclick="ajouterFormatRecette()">+ Ajouter un format</button>
             </div>
           </div>
           </div>
           <div class="form-panel bandeau">
             <div class="form-actions">
            
-              <button class="bouton bouton-contour" onclick="fermerFormRecette()">Annuler</button>
-			     <button class="bouton" onclick="sauvegarderRecette()">Enregistrer</button>
+              <button class="boutons boutons-contour" onclick="fermerFormRecette()">Annuler</button>
+			     <button class="boutons" onclick="sauvegarderRecette()">Enregistrer</button>
             </div>
           </div>
         </div>
@@ -1182,40 +1182,40 @@
             <div class="facture-active-info" id="ef-bandeau-reprise-texte"></div>
           </div>
           <div class="form-actions">
-            <button class="bouton bouton-petit bouton-contour" onclick="efAnnulerFactureEnCours()">Annuler</button>
-            <button class="bouton bouton-petit" onclick="efReprendreFacture()">Reprendre</button>
+            <button class="boutons boutons-petit boutons-contour" onclick="efAnnulerFactureEnCours()">Annuler</button>
+            <button class="boutons boutons-petit" onclick="efReprendreFacture()">Reprendre</button>
           </div>
         </div>
 
         <!-- EN-TÊTE FACTURE — une ligne -->
         <div class="form-panel visible" id="ef-panel-entete">
           <div class="form-panel-header">
-            <span class="form-panel-titre">Informations de la facture</span>
+            <span class="titre">Informations de la facture</span>
           </div>
           <div class="form-body">
             <div style="display:grid; grid-template-columns:2fr 1.5fr 80px 1.6fr 100px auto; gap:12px 16px; align-items:end;">
 
               <div class="form-groupe">
-                <label class="form-label">Fournisseur</label>
-                <select id="ef-fournisseur" class="form-ctrl" onchange="efOnChangeFournisseur()">
+                <label class="libelle">Fournisseur</label>
+                <select id="ef-fournisseur" class="controle" onchange="efOnChangeFournisseur()">
                   <option value="">— Choisir —</option>
                 </select>
-                <input type="text" id="ef-fournisseur-nouveau" class="form-ctrl cache" placeholder="Nouveau fournisseur" autocomplete="off" style="margin-top:6px">
+                <input type="text" id="ef-fournisseur-nouveau" class="controle cache" placeholder="Nouveau fournisseur" autocomplete="off" style="margin-top:6px">
               </div>
 
               <div class="form-groupe">
-                <label class="form-label">N° Facture</label>
-                <input type="text" id="ef-numero" class="form-ctrl" autocomplete="off">
+                <label class="libelle">N° Facture</label>
+                <input type="text" id="ef-numero" class="controle" autocomplete="off">
               </div>
 
               <div class="form-groupe">
-                <label class="form-label">Jour</label>
-                <select id="ef-date-jour" class="form-ctrl" onchange="efSyncDate()"></select>
+                <label class="libelle">Jour</label>
+                <select id="ef-date-jour" class="controle" onchange="efSyncDate()"></select>
               </div>
 
               <div class="form-groupe">
-                <label class="form-label">Mois</label>
-                <select id="ef-date-mois" class="form-ctrl" onchange="efSyncDate()">
+                <label class="libelle">Mois</label>
+                <select id="ef-date-mois" class="controle" onchange="efSyncDate()">
                   <option value="">— Mois —</option>
                   <option value="01">Janvier</option>
                   <option value="02">Février</option>
@@ -1233,13 +1233,13 @@
               </div>
 
               <div class="form-groupe">
-                <label class="form-label">Année</label>
-                <select id="ef-date-annee" class="form-ctrl" onchange="efSyncDate()"></select>
+                <label class="libelle">Année</label>
+                <select id="ef-date-annee" class="controle" onchange="efSyncDate()"></select>
               </div>
 
               <div class="form-groupe">
-                <label class="form-label">&nbsp;</label>
-                <button class="bouton" id="ef-btn-creer" onclick="efCreerFacture()">Créer</button>
+                <label class="libelle">&nbsp;</label>
+                <button class="boutons" id="ef-btn-creer" onclick="efCreerFacture()">Créer</button>
               </div>
 
             </div>
@@ -1262,7 +1262,7 @@
               <div class="facture-sous-total-label">Sous-total</div>
               <div class="facture-sous-total" id="ef-banniere-soustotal">0,00 $</div>
             </div>
-            <button class="bouton bouton-petit bouton-rouge" onclick="efAnnulerFactureActive()">Annuler la facture</button>
+            <button class="boutons boutons-petit boutons-rouge" onclick="efAnnulerFactureActive()">Annuler la facture</button>
           </div>
 
           <!-- Tableau des items -->
@@ -1291,33 +1291,33 @@
               <div style="display:grid; grid-template-columns:repeat(7, 1fr) auto; gap:12px 16px; align-items:end;">
 
                 <div class="form-groupe">
-                  <label class="form-label">Sous-total</label>
-                  <input type="text" id="ef-soustotal" class="form-ctrl" readonly>
+                  <label class="libelle">Sous-total</label>
+                  <input type="text" id="ef-soustotal" class="controle" readonly>
                 </div>
 
                 <div class="form-groupe">
-                  <label class="form-label">TPS ($)</label>
-                  <input type="text" inputmode="decimal" data-argent id="ef-tps" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
+                  <label class="libelle">TPS ($)</label>
+                  <input type="text" inputmode="decimal" data-argent id="ef-tps" class="controle" oninput="efCalculerTotal()" autocomplete="off">
                 </div>
 
                 <div class="form-groupe">
-                  <label class="form-label">TVQ ($)</label>
-                  <input type="text" inputmode="decimal" data-argent id="ef-tvq" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
+                  <label class="libelle">TVQ ($)</label>
+                  <input type="text" inputmode="decimal" data-argent id="ef-tvq" class="controle" oninput="efCalculerTotal()" autocomplete="off">
                 </div>
 
                 <div class="form-groupe">
-                  <label class="form-label">Livraison ($)</label>
-                  <input type="text" inputmode="decimal" data-argent id="ef-livraison" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
+                  <label class="libelle">Livraison ($)</label>
+                  <input type="text" inputmode="decimal" data-argent id="ef-livraison" class="controle" oninput="efCalculerTotal()" autocomplete="off">
                 </div>
 
                 <div class="form-groupe">
-                  <label class="form-label">Crédit ($)</label>
-                  <input type="text" inputmode="decimal" data-argent id="ef-credit" class="form-ctrl" oninput="efCalculerTotal()" autocomplete="off">
+                  <label class="libelle">Crédit ($)</label>
+                  <input type="text" inputmode="decimal" data-argent id="ef-credit" class="controle" oninput="efCalculerTotal()" autocomplete="off">
                 </div>
 
                 <div class="form-groupe">
-                  <label class="form-label">Mode de paiement</label>
-                  <select id="ef-mode-paiement" class="form-ctrl">
+                  <label class="libelle">Mode de paiement</label>
+                  <select id="ef-mode-paiement" class="controle">
                     <option value="">— Choisir —</option>
                     <option value="visa">Visa</option>
                     <option value="interac">Interac</option>
@@ -1328,13 +1328,13 @@
                 </div>
 
                 <div class="form-groupe">
-                  <label class="form-label">Total</label>
-                  <input type="text" id="ef-total" class="form-ctrl" readonly>
+                  <label class="libelle">Total</label>
+                  <input type="text" id="ef-total" class="controle" readonly>
                 </div>
 
                 <div class="form-groupe">
-                  <label class="form-label">&nbsp;</label>
-                  <button class="bouton bouton-or" id="ef-btn-finaliser" onclick="efFinaliser()">Finaliser</button>
+                  <label class="libelle">&nbsp;</label>
+                  <button class="boutons" id="ef-btn-finaliser" onclick="efFinaliser()">Finaliser</button>
                 </div>
 
               </div>
@@ -1350,20 +1350,20 @@
 <!-- ═══════════════════════════════
      MODALE — Nouveau format
      ═══════════════════════════════ -->
-<div class="modal-admin-overlay" id="modal-ef-format">
-  <div class="modal-admin">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Nouveau format</div>
-      <button class="btn-fermer-panneau" onclick="efFermerModalFormat()" title="Fermer">✕</button>
+<div class="voile" id="modal-ef-format">
+  <div class="modale">
+    <div class="modale-entete">
+      <div class="titre">Nouveau format</div>
+      <button class="boutons-fermer" onclick="efFermerModalFormat()" title="Fermer">✕</button>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-groupe" id="modal-ef-fmt-qte-bloc">
-        <label class="form-label">Format</label>
-        <input type="text" inputmode="decimal" class="form-ctrl" id="modal-ef-fmt-qte" placeholder="Ex: 500">
+        <label class="libelle">Format</label>
+        <input type="text" inputmode="decimal" class="controle" id="modal-ef-fmt-qte" placeholder="Ex: 500">
       </div>
       <div class="form-groupe">
-        <label class="form-label">Unité</label>
-        <select class="form-ctrl" id="modal-ef-fmt-unite" onchange="efOnChangeModalFmtUnite()">
+        <label class="libelle">Unité</label>
+        <select class="controle" id="modal-ef-fmt-unite" onchange="efOnChangeModalFmtUnite()">
          <option value="">— Choisir —</option>
           <option value="g">g</option>
           <option value="ml">ml</option>
@@ -1374,11 +1374,11 @@
         </select>
       </div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions">
             
-			 <button class="bouton bouton-petit" onclick="efFermerModalFormat()">Annuler</button>
-			  <button class="bouton bouton-petit" onclick="efConfirmerModalFormat()">Confirmer</button>
+			 <button class="boutons boutons-petit" onclick="efFermerModalFormat()">Annuler</button>
+			  <button class="boutons boutons-petit" onclick="efConfirmerModalFormat()">Confirmer</button>
   
       </div>
     </div>
@@ -1388,42 +1388,42 @@
 <!-- ═══════════════════════════════
      MODALE — Nouvel ingrédient UC
      ═══════════════════════════════ -->
-<div class="modal-admin-overlay" id="modal-ef-ingredient">
-  <div class="modal-admin">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Nouvel ingrédient</div>
-      <button class="btn-fermer-panneau" onclick="efFermerModalIngredient()" title="Fermer">✕</button>
+<div class="voile" id="modal-ef-ingredient">
+  <div class="modale">
+    <div class="modale-entete">
+      <div class="titre">Nouvel ingrédient</div>
+      <button class="boutons-fermer" onclick="efFermerModalIngredient()" title="Fermer">✕</button>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-groupe">
-        <label class="form-label">Nom de l'ingrédient</label>
-        <input type="text" class="form-ctrl" id="modal-ef-ing-nouveau-nom" placeholder="Ex: Cire émulsifiante" autocomplete="off">
+        <label class="libelle">Nom de l'ingrédient</label>
+        <input type="text" class="controle" id="modal-ef-ing-nouveau-nom" placeholder="Ex: Cire émulsifiante" autocomplete="off">
       </div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions">
-            <button class="bouton bouton-petit" id="btn-ef-confirmer-ingredient" onclick="efConfirmerModalIngredient()">Confirmer</button>
-			<button class="bouton bouton-petit" onclick="efFermerModalIngredient()">Annuler</button>
+            <button class="boutons boutons-petit" id="btn-ef-confirmer-ingredient" onclick="efConfirmerModalIngredient()">Confirmer</button>
+			<button class="boutons boutons-petit" onclick="efFermerModalIngredient()">Annuler</button>
    
       </div>
     </div>
   </div>
 </div>
 
-      <div class="modal-admin-overlay" id="modal-ef-nouvelle-cat-uc">
-  <div class="modal-admin">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Nouvelle catégorie UC</div>
-      <button class="btn-fermer-panneau" onclick="efFermerModalNouvelleCatUC()" title="Fermer">✕</button>
+      <div class="voile" id="modal-ef-nouvelle-cat-uc">
+  <div class="modale">
+    <div class="modale-entete">
+      <div class="titre">Nouvelle catégorie UC</div>
+      <button class="boutons-fermer" onclick="efFermerModalNouvelleCatUC()" title="Fermer">✕</button>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-groupe">
-        <label class="form-label">Nom de la catégorie</label>
-        <input type="text" class="form-ctrl" id="modal-ef-nouvelle-cat-uc-valeur" placeholder="Ex: Huiles essentielles" autocomplete="off">
+        <label class="libelle">Nom de la catégorie</label>
+        <input type="text" class="controle" id="modal-ef-nouvelle-cat-uc-valeur" placeholder="Ex: Huiles essentielles" autocomplete="off">
       </div>
       <div class="form-groupe">
-        <label class="form-label">Classe</label>
-        <select class="form-ctrl" id="modal-ef-nouvelle-cat-uc-classe" onchange="efCatChangerClasse()">
+        <label class="libelle">Classe</label>
+        <select class="controle" id="modal-ef-nouvelle-cat-uc-classe" onchange="efCatChangerClasse()">
           <option value="">— choisir —</option>
           <option value="1">1000 — Actif</option>
           <option value="2">2000 — Passif</option>
@@ -1433,74 +1433,74 @@
         </select>
       </div>
       <div class="form-groupe">
-        <label class="form-label">Section</label>
-        <select class="form-ctrl" id="modal-ef-nouvelle-cat-uc-section" onchange="efCatChangerSection()" disabled></select>
+        <label class="libelle">Section</label>
+        <select class="controle" id="modal-ef-nouvelle-cat-uc-section" onchange="efCatChangerSection()" disabled></select>
       </div>
       <div class="form-groupe">
-        <label class="form-label">Compte à l'achat</label>
-        <select class="form-ctrl" id="modal-ef-nouvelle-cat-uc-compte" disabled></select>
-        <label class="form-label" style="cursor:pointer" onclick="efAllerPlanComptable()">Le compte n'existe pas? Ajoutez-le au plan comptable →</label>
+        <label class="libelle">Compte à l'achat</label>
+        <select class="controle" id="modal-ef-nouvelle-cat-uc-compte" disabled></select>
+        <label class="libelle" style="cursor:pointer" onclick="efAllerPlanComptable()">Le compte n'existe pas? Ajoutez-le au plan comptable →</label>
       </div>
       <div class="form-groupe">
-        <label class="form-label">Densité (g/ml)</label>
-        <input type="text" inputmode="decimal" class="form-ctrl" id="modal-ef-nouvelle-cat-uc-densite" placeholder="Ex: 0,92" autocomplete="off">
+        <label class="libelle">Densité (g/ml)</label>
+        <input type="text" inputmode="decimal" class="controle" id="modal-ef-nouvelle-cat-uc-densite" placeholder="Ex: 0,92" autocomplete="off">
       </div>
       <div class="form-groupe">
-        <label class="form-label">Marge de perte (%)</label>
-        <input type="text" inputmode="decimal" class="form-ctrl" id="modal-ef-nouvelle-cat-uc-marge" placeholder="Ex: 2" autocomplete="off">
+        <label class="libelle">Marge de perte (%)</label>
+        <input type="text" inputmode="decimal" class="controle" id="modal-ef-nouvelle-cat-uc-marge" placeholder="Ex: 2" autocomplete="off">
       </div>
       <div class="form-groupe">
-        <label class="form-label" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="modal-ef-nouvelle-cat-uc-inci">INCI requis</label>
+        <label class="libelle" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="modal-ef-nouvelle-cat-uc-inci">INCI requis</label>
       </div>
       
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions">
        
-		<button class="bouton bouton-petit" onclick="efFermerModalNouvelleCatUC()">Annuler</button>
-          <button class="bouton bouton-petit" onclick="efConfirmerModalNouvelleCatUC()">Confirmer</button>
+		<button class="boutons boutons-petit" onclick="efFermerModalNouvelleCatUC()">Annuler</button>
+          <button class="boutons boutons-petit" onclick="efConfirmerModalNouvelleCatUC()">Confirmer</button>
       </div>
     </div>
   </div>
 </div>
 
-      <div class="modal-admin-overlay" id="modal-ef-cat-fourn">
-  <div class="modal-admin">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Nouvelle catégorie fournisseur</div>
-      <button class="btn-fermer-panneau" onclick="efFermerModalCatFourn()" title="Fermer">✕</button>
+      <div class="voile" id="modal-ef-cat-fourn">
+  <div class="modale">
+    <div class="modale-entete">
+      <div class="titre">Nouvelle catégorie fournisseur</div>
+      <button class="boutons-fermer" onclick="efFermerModalCatFourn()" title="Fermer">✕</button>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-groupe">
-        <label class="form-label">Catégorie</label>
-        <input type="text" class="form-ctrl" id="modal-ef-cat-fourn-valeur" placeholder="Ex: Huiles essentielles" autocomplete="off">
+        <label class="libelle">Catégorie</label>
+        <input type="text" class="controle" id="modal-ef-cat-fourn-valeur" placeholder="Ex: Huiles essentielles" autocomplete="off">
       </div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions">
-        <button class="bouton bouton-petit bouton-contour" onclick="efFermerModalCatFourn()">Annuler</button>
-        <button class="bouton bouton-petit" onclick="efConfirmerModalCatFourn()">Confirmer</button>
+        <button class="boutons boutons-petit boutons-contour" onclick="efFermerModalCatFourn()">Annuler</button>
+        <button class="boutons boutons-petit" onclick="efConfirmerModalCatFourn()">Confirmer</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal-admin-overlay" id="modal-ef-nom-fourn">
-  <div class="modal-admin">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Nouveau nom fournisseur</div>
-      <button class="btn-fermer-panneau" onclick="efFermerModalNomFourn()" title="Fermer">✕</button>
+<div class="voile" id="modal-ef-nom-fourn">
+  <div class="modale">
+    <div class="modale-entete">
+      <div class="titre">Nouveau nom fournisseur</div>
+      <button class="boutons-fermer" onclick="efFermerModalNomFourn()" title="Fermer">✕</button>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-groupe">
-        <label class="form-label">Nom sur la facture</label>
-        <input type="text" class="form-ctrl" id="modal-ef-nom-fourn-valeur" placeholder="Ex: Huile végétale Olive" autocomplete="off">
+        <label class="libelle">Nom sur la facture</label>
+        <input type="text" class="controle" id="modal-ef-nom-fourn-valeur" placeholder="Ex: Huile végétale Olive" autocomplete="off">
       </div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions">
-        <button class="bouton bouton-petit bouton-contour" onclick="efFermerModalNomFourn()">Annuler</button>
-        <button class="bouton bouton-petit" onclick="efConfirmerModalNomFourn()">Confirmer</button>
+        <button class="boutons boutons-petit boutons-contour" onclick="efFermerModalNomFourn()">Annuler</button>
+        <button class="boutons boutons-petit" onclick="efConfirmerModalNomFourn()">Confirmer</button>
       </div>
     </div>
   </div>
@@ -1513,7 +1513,7 @@
       <div class="page-entete-eyebrow">Gérer les fournisseurs</div>
       <div class="page-entete-titre">Fournisseurs</div>
     </div>
-    <button class="bouton" onclick="ouvrirModalNouveauFournisseur()">+ Nouveau fournisseur</button>
+    <button class="boutons" onclick="ouvrirModalNouveauFournisseur()">+ Nouveau fournisseur</button>
   </div>
   <div class="msg-zone" id="msg-fournisseurs"></div>
   <div class="tableau-wrap">
@@ -1533,33 +1533,33 @@
 </div>
 
 <!-- MODAL FOURNISSEUR -->
-<div class="modal-admin-overlay" id="modal-fournisseur">
-  <div class="modal-admin">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre" id="modal-four-titre">Nouveau fournisseur</div>
-      <button class="btn-fermer-panneau" onclick="fermerModalFournisseur()">✕</button>
+<div class="voile" id="modal-fournisseur">
+  <div class="modale">
+    <div class="modale-entete">
+      <div class="titre" id="modal-four-titre">Nouveau fournisseur</div>
+      <button class="boutons-fermer" onclick="fermerModalFournisseur()">✕</button>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <input type="hidden" id="modal-four-id">
       <div class="form-groupe">
-        <label class="form-label">Nom *</label>
-               <input type="text" class="form-ctrl" id="modal-four-nom" placeholder="Ex: cocobio">
+        <label class="libelle">Nom *</label>
+               <input type="text" class="controle" id="modal-four-nom" placeholder="Ex: cocobio">
       </div>
       <input type="hidden" id="modal-four-code">
       <div class="form-groupe">
-        <label class="form-label">Site web</label>
-        <input type="text" class="form-ctrl" id="modal-four-site" placeholder="https://...">
+        <label class="libelle">Site web</label>
+        <input type="text" class="controle" id="modal-four-site" placeholder="https://...">
       </div>
       <div class="form-groupe">
-        <label class="form-label">Notes</label>
-        <textarea class="form-ctrl" id="modal-four-notes" rows="3"></textarea>
+        <label class="libelle">Notes</label>
+        <textarea class="controle" id="modal-four-notes" rows="3"></textarea>
       </div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions">
-        <button class="bouton bouton-rouge cache" id="btn-four-supprimer" onclick="supprimerFournisseurDepuisModal()">Supprimer</button>
-        <button class="bouton bouton-contour" onclick="fermerModalFournisseur()">Annuler</button>
-        <button class="bouton" id="btn-four-sauvegarder" onclick="sauvegarderFournisseur()">Enregistrer</button>
+        <button class="boutons boutons-rouge cache" id="btn-four-supprimer" onclick="supprimerFournisseurDepuisModal()">Supprimer</button>
+        <button class="boutons boutons-contour" onclick="fermerModalFournisseur()">Annuler</button>
+        <button class="boutons" id="btn-four-sauvegarder" onclick="sauvegarderFournisseur()">Enregistrer</button>
       </div>
     </div>
   </div>
@@ -1582,21 +1582,21 @@
 		
 		
        <div class="filtres-bar">
-          <select class="form-ctrl filtre-select" id="filtre-fournisseur" onchange="filtrerFactures()">
+          <select class="controle filtre-select" id="filtre-fournisseur" onchange="filtrerFactures()">
             <option value="">Tous les fournisseurs</option>
           </select>
-          <select class="form-ctrl filtre-select" id="filtre-statut" onchange="filtrerFactures()">
+          <select class="controle filtre-select" id="filtre-statut" onchange="filtrerFactures()">
             <option value="">Tous les statuts</option>
             <option value="En cours">En cours</option>
             <option value="Finalisé">Finalisé</option>
           </select>
-          <input class="form-ctrl filtre-select" type="date" id="filtre-date-debut" onchange="filtrerFactures()">
-          <input class="form-ctrl filtre-select" type="date" id="filtre-date-fin" onchange="filtrerFactures()">
-          <select class="form-ctrl filtre-select" id="filtre-ingredient" onchange="filtrerParIngredient()">
+          <input class="controle filtre-select" type="date" id="filtre-date-debut" onchange="filtrerFactures()">
+          <input class="controle filtre-select" type="date" id="filtre-date-fin" onchange="filtrerFactures()">
+          <select class="controle filtre-select" id="filtre-ingredient" onchange="filtrerParIngredient()">
             <option value="">Tous les ingrédients</option>
           </select>
           <span id="factures-compte" class="factures-compte"></span>
-          <button class="bouton bouton-petit bouton-contour" onclick="reinitialiserFiltres()" title="Réinitialiser">✕</button>
+          <button class="boutons boutons-petit boutons-contour" onclick="reinitialiserFiltres()" title="Réinitialiser">✕</button>
         </div>
 		
 		
@@ -1632,16 +1632,16 @@
             <div class="page-entete-eyebrow">factures finalisées seulement</div>
             <div class="page-entete-titre">Stock</div>
           </div>
-          <button class="bouton" onclick="chargerInventaire()">Actualiser</button>
+          <button class="boutons" onclick="chargerInventaire()">Actualiser</button>
         </div>
         <div class="msg-zone" id="msg-inventaire"></div>
         <div class="filtres-bar" id="filtres-inventaire">
-          <select class="form-ctrl filtre-select" id="inv-filtre-type" onchange="filtrerInventaire()">
+          <select class="controle filtre-select" id="inv-filtre-type" onchange="filtrerInventaire()">
             <option value="">Tous les types</option>
           </select>
           
-          <input type="text" class="form-ctrl filtre-select" id="inv-recherche" placeholder="Rechercher par nom…" oninput="filtrerInventaire()">
-          <button class="bouton bouton-petit bouton-contour" onclick="reinitialiserFiltresInventaire()" title="Réinitialiser">✕</button>
+          <input type="text" class="controle filtre-select" id="inv-recherche" placeholder="Rechercher par nom…" oninput="filtrerInventaire()">
+          <button class="boutons boutons-petit boutons-contour" onclick="reinitialiserFiltresInventaire()" title="Réinitialiser">✕</button>
         </div>
         <div class="chargement" id="loading-inventaire"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
         <div id="contenu-inventaire"></div>
@@ -1659,15 +1659,15 @@
             <div class="page-entete-titre">Fabrication</div>
           </div>
           
-          <button class="bouton" onclick="ouvrirFormFabrication(true)">+ Nouveau lot</button>
-		 <!--  <button class="bouton" onclick="ouvrirFormFabrication()">+ Nouveau lot</button> -->
+          <button class="boutons" onclick="ouvrirFormFabrication(true)">+ Nouveau lot</button>
+		 <!--  <button class="boutons" onclick="ouvrirFormFabrication()">+ Nouveau lot</button> -->
         </div>
         <div class="msg-zone" id="msg-fabrication"></div>
         <div class="chargement" id="loading-fabrication"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
         <div id="contenu-fabrication"></div>
 
         <div class="form-actions" style="margin-top:24px">
-          <button class="bouton bouton-contour" onclick="afficherSection('inventaire-production', null)">Voir inventaire</button>
+          <button class="boutons boutons-contour" onclick="afficherSection('inventaire-production', null)">Voir inventaire</button>
         </div>
 
         <!-- FORMULAIRE NOUVEAU LOT -->
@@ -1676,9 +1676,9 @@
           <div class="form-panel">
             <div class="form-panel-header">
               <div class="fiche-bandeau">
-                <span class="form-panel-titre">Nouveau lot</span>
+                <span class="titre">Nouveau lot</span>
               </div>
-              <button class="btn-fermer-panneau" onclick="fermerFormFabrication()">✕</button>
+              <button class="boutons-fermer" onclick="fermerFormFabrication()">✕</button>
             </div>
           </div>
           <div class="form-panel">
@@ -1686,53 +1686,53 @@
               <div class="form-grille">
 
                 <div class="form-groupe col-plein">
-                  <label class="form-label">Collection</label>
-                  <select id="fab-collection" class="form-ctrl" onchange="fabFiltrerGammes()">
+                  <label class="libelle">Collection</label>
+                  <select id="fab-collection" class="controle" onchange="fabFiltrerGammes()">
                     <option value="">— Choisir une collection —</option>
                   </select>
                 </div>
 
                 <div class="form-groupe">
-                  <label class="form-label">Gamme</label>
-                  <select id="fab-gamme" class="form-ctrl" onchange="fabFiltrerRecettes()">
+                  <label class="libelle">Gamme</label>
+                  <select id="fab-gamme" class="controle" onchange="fabFiltrerRecettes()">
                     <option value="">— Toutes les gammes —</option>
                   </select>
                 </div>
 
                 <div class="form-groupe">
-                  <label class="form-label">Produit</label>
-                  <select id="fab-recette" class="form-ctrl" onchange="fabFiltrerFormats()">
+                  <label class="libelle">Produit</label>
+                  <select id="fab-recette" class="controle" onchange="fabFiltrerFormats()">
                     <option value="">— Choisir un produit —</option>
                   </select>
                 </div>
 
                 <div class="form-groupe" id="fab-groupe-format">
-                  <label class="form-label">Format</label>
-                  <select id="fab-format" class="form-ctrl" onchange="calculerApercuLot()">
+                  <label class="libelle">Format</label>
+                  <select id="fab-format" class="controle" onchange="calculerApercuLot()">
                     <option value="">— Choisir un format —</option>
                   </select>
                 </div>
 
                 <div class="form-groupe" id="fab-groupe-multiplicateur">
-                  <label class="form-label">Multiplicateur</label>
-                  <select id="fab-multiplicateur" class="form-ctrl" onchange="calculerApercuLot()">
+                  <label class="libelle">Multiplicateur</label>
+                  <select id="fab-multiplicateur" class="controle" onchange="calculerApercuLot()">
                     <option value="1">1×</option>
                     <option value="2">2×</option>
                     <option value="3">3×</option>
                   </select>
                 </div>
                 <div class="form-groupe cache" id="fab-groupe-nb-unites">
-                  <label class="form-label">Nombre d'unité</label>
-                  <input type="text" inputmode="numeric" id="fab-nb-unites" class="form-ctrl" oninput="calculerApercuLot()">
+                  <label class="libelle">Nombre d'unité</label>
+                  <input type="text" inputmode="numeric" id="fab-nb-unites" class="controle" oninput="calculerApercuLot()">
                 </div>
 
                 <div class="form-groupe">
-                  <label class="form-label">Jour</label>
-                  <select id="fab-date-jour" class="form-ctrl" onchange="fabSyncDate()"></select>
+                  <label class="libelle">Jour</label>
+                  <select id="fab-date-jour" class="controle" onchange="fabSyncDate()"></select>
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Mois</label>
-                  <select id="fab-date-mois" class="form-ctrl" onchange="fabSyncDate()">
+                  <label class="libelle">Mois</label>
+                  <select id="fab-date-mois" class="controle" onchange="fabSyncDate()">
                     <option value="">— Mois —</option>
                     <option value="01">Janvier</option>
                     <option value="02">Février</option>
@@ -1749,8 +1749,8 @@
                   </select>
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Année</label>
-                  <select id="fab-date-annee" class="form-ctrl" onchange="fabSyncDate()"></select>
+                  <label class="libelle">Année</label>
+                  <select id="fab-date-annee" class="controle" onchange="fabSyncDate()"></select>
                 </div>
                 <input type="hidden" id="fab-date">
 
@@ -1760,15 +1760,15 @@
                 <div class="carte-admin-entete">Aperçu</div>
                 <div class="form-grille">
                   <div class="form-groupe">
-                    <label class="form-label">Unités produites</label>
+                    <label class="libelle">Unités produites</label>
                     <div id="fab-apercu-unites" class="texte-secondaire">—</div>
                   </div>
                   <div class="form-groupe">
-                    <label class="form-label">Disponible le</label>
+                    <label class="libelle">Disponible le</label>
                     <div id="fab-apercu-dispo" class="texte-secondaire">—</div>
                   </div>
                   <div class="form-groupe">
-                    <label class="form-label">Coût estimé</label>
+                    <label class="libelle">Coût estimé</label>
                     <div id="fab-apercu-cout" class="texte-secondaire">—</div>
                   </div>
                 </div>
@@ -1777,8 +1777,8 @@
           </div>
           <div class="form-panel bandeau">
             <div class="form-actions">
-              <button class="bouton bouton-contour" onclick="fermerFormFabrication()">Annuler</button>
-              <button class="bouton" onclick="sauvegarderLot()">Confirmer</button>
+              <button class="boutons boutons-contour" onclick="fermerFormFabrication()">Annuler</button>
+              <button class="boutons" onclick="sauvegarderLot()">Confirmer</button>
             </div>
           </div>
         </div>
@@ -1794,7 +1794,7 @@
             <div class="page-entete-eyebrow">Ventes et promotions</div>
             <div class="page-entete-titre">Ventes</div>
           </div>
-          <button class="bouton" onclick="ouvrirFormVente()">+ Nouvelle vente</button>
+          <button class="boutons" onclick="ouvrirFormVente()">+ Nouvelle vente</button>
         </div>
         <div class="msg-zone" id="msg-ventes"></div>
 
@@ -1803,7 +1803,7 @@
 
           <!-- TOPBAR -->
         <div class="ven-topbar">
-    <button class="bouton bouton-rouge" onclick="fermerFormVente()">Annuler la vente</button>
+    <button class="boutons boutons-rouge" onclick="fermerFormVente()">Annuler la vente</button>
   </div>
 
           <!-- BREADCRUMB -->
@@ -1824,20 +1824,20 @@
                      oninput="venMettreAJourPrixAffiche()">
               <button class="ven-qte-btn" onclick="venChangerQte(1)">+</button>
               <div class="ven-sticky-prix" id="ven-sticky-prix"></div>
-              <button class="bouton" onclick="venAjouterLigne()">Ajouter</button>
+              <button class="boutons" onclick="venAjouterLigne()">Ajouter</button>
             </div>
           </div>
 
           <!-- PANIER -->
           <div class="form-panel" id="ven-panier-panel">
             <div class="form-panel-header">
-              <span class="form-panel-titre">Panier</span>
+              <span class="titre">Panier</span>
             </div>
             <div class="form-body">
               <div id="ven-panier-liste"></div>
               <div class="form-grille" style="margin-top:16px">
                 <div class="form-groupe col-plein">
-                  <input type="text" class="form-ctrl" id="ven-sous-total" placeholder="Sous-total" readonly>
+                  <input type="text" class="controle" id="ven-sous-total" placeholder="Sous-total" readonly>
                 </div>
               </div>
             </div>
@@ -1846,27 +1846,27 @@
           <!-- LIVRAISON -->
           <div class="form-panel">
             <div class="form-panel-header">
-              <span class="form-panel-titre">Livraison</span>
+              <span class="titre">Livraison</span>
             </div>
             <div class="form-body">
-              <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="ven-livraison" placeholder="Livraison $ (0 si aucune)" oninput="venCalculerTotal()">
+              <input type="text" inputmode="decimal" class="controle" data-argent id="ven-livraison" placeholder="Livraison $ (0 si aucune)" oninput="venCalculerTotal()">
             </div>
           </div>
 
           <!-- PROMOTION / RABAIS -->
           <div class="form-panel visible">
             <div class="form-panel-header">
-              <span class="form-panel-titre">Promotion / Rabais</span>
+              <span class="titre">Promotion / Rabais</span>
             </div>
             <div class="form-body">
               <div class="form-groupe">
-                <select class="form-ctrl" id="ven-promotion" onchange="venAppliquerPromotion()">
+                <select class="controle" id="ven-promotion" onchange="venAppliquerPromotion()">
                   <option value="">Choix d'un propmotion si désiré</option>
                 </select>
               </div>
               <div class="form-groupe" id="ven-rabais-libre-zone" style="display:none;margin-top:12px">
-                <label class="form-label" id="ven-rabais-libre-label">Rabais</label>
-                <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="ven-rabais-libre" placeholder="" oninput="venCalculerTotal()">
+                <label class="libelle" id="ven-rabais-libre-label">Rabais</label>
+                <input type="text" inputmode="decimal" class="controle" data-argent id="ven-rabais-libre" placeholder="" oninput="venCalculerTotal()">
               </div>
               <div id="ven-promo-info" style="display:none;margin-top:12px;padding:12px;background:var(--primary-06);border-left:3px solid var(--primary);font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--gris-fonce)"></div>
             </div>
@@ -1875,21 +1875,21 @@
           <!-- CLIENT -->
           <div class="form-panel">
             <div class="form-panel-header">
-              <span class="form-panel-titre">Client (optionnel)</span>
+              <span class="titre">Client (optionnel)</span>
             </div>
             <div class="form-body">
               <div class="form-grille">
                 <div class="form-groupe col-plein">
-                  <input type="text" class="form-ctrl" id="ven-client" placeholder="Nom">
+                  <input type="text" class="controle" id="ven-client" placeholder="Nom">
                 </div>
                 <div class="form-groupe col-plein">
-                  <input type="text" inputmode="email" class="form-ctrl" id="ven-courriel" placeholder="Courriel">
+                  <input type="text" inputmode="email" class="controle" id="ven-courriel" placeholder="Courriel">
                 </div>
                 <div class="form-groupe col-plein">
-                  <input type="text" inputmode="tel" class="form-ctrl" id="ven-telephone" placeholder="Téléphone">
+                  <input type="text" inputmode="tel" class="controle" id="ven-telephone" placeholder="Téléphone">
                 </div>
                 <div class="form-groupe col-plein">
-                  <label class="form-label"><input type="checkbox" id="ven-infolettre"> Autorisation infolettre</label>
+                  <label class="libelle"><input type="checkbox" id="ven-infolettre"> Autorisation infolettre</label>
                 </div>
               </div>
             </div>
@@ -1898,25 +1898,25 @@
           <div class="form-panel bandeau">
             <div class="form-actions">
             
-              <button class="bouton bouton-plein-largeur" onclick="ouvrirApercuFacture()">Voir la facture</button>
+              <button class="boutons boutons-pleine-largeur" onclick="ouvrirApercuFacture()">Voir la facture</button>
             </div>
           </div>
         </div>
 
        <!-- FILTRES VENTES -->
         <div class="filtres-bar" id="filtres-ventes">
-          <select class="form-ctrl filtre-select" id="filtre-ventes-statut" onchange="filtrerVentes()">
+          <select class="controle filtre-select" id="filtre-ventes-statut" onchange="filtrerVentes()">
             <option value="">Tous les statuts</option>
             <option value="Finalisé">Finalisé</option>
             <option value="a-payer">À payer</option>
             <option value="En attente Square">En attente Square</option>
             <option value="En cours">En cours</option>
           </select>
-          <input type="text" class="form-ctrl filtre-recherche" id="filtre-ventes-client" placeholder="Par client…" oninput="filtrerVentes()">
-          <input type="text" class="form-ctrl filtre-recherche" id="filtre-ventes-produit" placeholder="Par produit…" oninput="filtrerVentes()">
-          <input type="date" class="form-ctrl filtre-select" id="filtre-ventes-date-debut" onchange="filtrerVentes()" title="Date début">
-          <input type="date" class="form-ctrl filtre-select" id="filtre-ventes-date-fin" onchange="filtrerVentes()" title="Date fin">
-          <button class="bouton bouton-petit bouton-contour" onclick="reinitialiserFiltresVentes()" title="Réinitialiser">✕</button>
+          <input type="text" class="controle filtre-recherche" id="filtre-ventes-client" placeholder="Par client…" oninput="filtrerVentes()">
+          <input type="text" class="controle filtre-recherche" id="filtre-ventes-produit" placeholder="Par produit…" oninput="filtrerVentes()">
+          <input type="date" class="controle filtre-select" id="filtre-ventes-date-debut" onchange="filtrerVentes()" title="Date début">
+          <input type="date" class="controle filtre-select" id="filtre-ventes-date-fin" onchange="filtrerVentes()" title="Date fin">
+          <button class="boutons boutons-petit boutons-contour" onclick="reinitialiserFiltresVentes()" title="Réinitialiser">✕</button>
         </div>
 
 <!-- LISTE DES VENTES -->
@@ -1936,7 +1936,7 @@
       <div class="page-entete-eyebrow">Remboursements aux clients</div>
       <div class="page-entete-titre">Remboursements</div>
     </div>
-    <button class="bouton" onclick="ouvrirFormRemboursement()">+ Nouveau remboursement</button>
+    <button class="boutons" onclick="ouvrirFormRemboursement()">+ Nouveau remboursement</button>
   </div>
   <div class="msg-zone" id="msg-remboursements"></div>
 
@@ -1944,22 +1944,22 @@
   <div id="form-remboursement" class="cache">
     <div class="form-panel">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Nouveau remboursement</span>
-        <button class="btn-fermer-panneau" onclick="fermerFormRemboursement()">✕</button>
+        <span class="titre">Nouveau remboursement</span>
+        <button class="boutons-fermer" onclick="fermerFormRemboursement()">✕</button>
       </div>
     </div>
 
     <!-- ÉTAPE 1 — CHOISIR LA VENTE -->
     <div class="form-panel" id="rem-vente-panel">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Partir d'une vente</span>
+        <span class="titre">Partir d'une vente</span>
       </div>
       <div class="form-body">
         <div class="filtres-bar">
-          <input type="text" class="form-ctrl filtre-recherche" id="rem-vente-rech-client" placeholder="Par nom de client…" oninput="remFiltrerVentes()">
-          <input type="text" class="form-ctrl filtre-recherche" id="rem-vente-rech-produit" placeholder="Par produit…" oninput="remFiltrerVentes()">
-          <input type="date" class="form-ctrl filtre-select" id="rem-vente-date-debut" onchange="remFiltrerVentes()" title="Date début">
-          <input type="date" class="form-ctrl filtre-select" id="rem-vente-date-fin" onchange="remFiltrerVentes()" title="Date fin">
+          <input type="text" class="controle filtre-recherche" id="rem-vente-rech-client" placeholder="Par nom de client…" oninput="remFiltrerVentes()">
+          <input type="text" class="controle filtre-recherche" id="rem-vente-rech-produit" placeholder="Par produit…" oninput="remFiltrerVentes()">
+          <input type="date" class="controle filtre-select" id="rem-vente-date-debut" onchange="remFiltrerVentes()" title="Date début">
+          <input type="date" class="controle filtre-select" id="rem-vente-date-fin" onchange="remFiltrerVentes()" title="Date fin">
         </div>
         <div id="rem-vente-liste"></div>
       </div>
@@ -1968,12 +1968,12 @@
     <!-- ÉTAPE 2 — ARTICLES DE LA VENTE -->
     <div id="rem-articles-panel" class="form-panel cache">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Articles de la vente</span>
-        <button class="bouton bouton-petit bouton-contour" onclick="remChangerVente()">Changer de vente</button>
+        <span class="titre">Articles de la vente</span>
+        <button class="boutons boutons-petit boutons-contour" onclick="remChangerVente()">Changer de vente</button>
       </div>
       <div class="form-body">
         <div id="rem-vente-info" class="texte-secondaire" style="margin-bottom:12px"></div>
-        <button class="bouton bouton-plein-largeur" onclick="remRembourserTout()" style="margin-bottom:12px">Rembourser tout</button>
+        <button class="boutons boutons-pleine-largeur" onclick="remRembourserTout()" style="margin-bottom:12px">Rembourser tout</button>
         <div id="rem-articles-liste"></div>
       </div>
     </div>
@@ -1981,24 +1981,24 @@
     <!-- ÉTAPE 3 — MONTANT LIBRE -->
     <div id="rem-libre-panel" class="form-panel cache">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Montant libre (optionnel)</span>
+        <span class="titre">Montant libre (optionnel)</span>
       </div>
       <div class="form-body">
         <div class="form-grille">
           <div class="form-groupe col-plein">
-            <select class="form-ctrl" id="rem-libre-type">
+            <select class="controle" id="rem-libre-type">
               <option value="livraison">Livraison</option>
               <option value="promotion">Geste commercial / promotion</option>
             </select>
           </div>
           <div class="form-groupe col-plein">
-            <input type="text" class="form-ctrl" id="rem-libre-description" placeholder="Description (facultatif)">
+            <input type="text" class="controle" id="rem-libre-description" placeholder="Description (facultatif)">
           </div>
           <div class="form-groupe col-plein">
-            <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="rem-libre-montant" placeholder="Montant ($)">
+            <input type="text" inputmode="decimal" class="controle" data-argent id="rem-libre-montant" placeholder="Montant ($)">
           </div>
           <div class="form-groupe col-plein">
-            <button class="bouton bouton-plein-largeur" onclick="remAjouterLibre()">+ Ajouter ce montant</button>
+            <button class="boutons boutons-pleine-largeur" onclick="remAjouterLibre()">+ Ajouter ce montant</button>
           </div>
         </div>
         <div id="rem-libre-liste" style="margin-top:12px"></div>
@@ -2008,12 +2008,12 @@
     <!-- ÉTAPE 4 — TOTAL -->
     <div class="form-panel cache" id="rem-total-panel">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Total à rembourser</span>
+        <span class="titre">Total à rembourser</span>
       </div>
       <div class="form-body">
         <div class="form-grille">
           <div class="form-groupe col-plein">
-            <input type="text" class="form-ctrl" id="rem-total" placeholder="Total à rembourser" readonly>
+            <input type="text" class="controle" id="rem-total" placeholder="Total à rembourser" readonly>
           </div>
         </div>
       </div>
@@ -2022,18 +2022,18 @@
     <!-- ÉTAPE 5 — COORDONNÉES (reprises de la vente) -->
     <div class="form-panel cache" id="rem-client-panel">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Coordonnées (reprises de la vente, modifiables)</span>
+        <span class="titre">Coordonnées (reprises de la vente, modifiables)</span>
       </div>
       <div class="form-body">
         <div class="form-grille">
           <div class="form-groupe col-plein">
-            <input type="text" class="form-ctrl" id="rem-client" placeholder="Nom">
+            <input type="text" class="controle" id="rem-client" placeholder="Nom">
           </div>
           <div class="form-groupe col-plein">
-            <input type="text" inputmode="email" class="form-ctrl" id="rem-courriel" placeholder="Courriel">
+            <input type="text" inputmode="email" class="controle" id="rem-courriel" placeholder="Courriel">
           </div>
           <div class="form-groupe col-plein">
-            <input type="text" inputmode="tel" class="form-ctrl" id="rem-telephone" placeholder="Téléphone">
+            <input type="text" inputmode="tel" class="controle" id="rem-telephone" placeholder="Téléphone">
           </div>
         </div>
       </div>
@@ -2042,13 +2042,13 @@
     <!-- ÉTAPE 6 — SORTIE D'ARGENT -->
     <div class="form-panel cache" id="rem-paiement-panel">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Comment l'argent sort</span>
+        <span class="titre">Comment l'argent sort</span>
       </div>
       <div class="form-body">
         <div class="form-actions-vertical">
-          <button class="bouton bouton-plein-largeur" onclick="finaliserRemboursement('comptant')">Comptant</button>
-          <button class="bouton bouton-plein-largeur" onclick="finaliserRemboursement('interac')">Interac</button>
-          <button class="bouton bouton-plein-largeur" onclick="finaliserRemboursement('square')">Square</button>
+          <button class="boutons boutons-pleine-largeur" onclick="finaliserRemboursement('comptant')">Comptant</button>
+          <button class="boutons boutons-pleine-largeur" onclick="finaliserRemboursement('interac')">Interac</button>
+          <button class="boutons boutons-pleine-largeur" onclick="finaliserRemboursement('square')">Square</button>
         </div>
       </div>
     </div>
@@ -2056,15 +2056,15 @@
 
   <!-- FILTRES REMBOURSEMENTS -->
   <div class="filtres-bar" id="filtres-remboursements">
-    <select class="form-ctrl filtre-select" id="filtre-rem-statut" onchange="filtrerRemboursements()">
+    <select class="controle filtre-select" id="filtre-rem-statut" onchange="filtrerRemboursements()">
       <option value="">Tous les statuts</option>
       <option value="Finalisé">Finalisé</option>
     </select>
-    <input type="text" class="form-ctrl filtre-recherche" id="filtre-rem-client" placeholder="Par client…" oninput="filtrerRemboursements()">
-    <input type="text" class="form-ctrl filtre-recherche" id="filtre-rem-produit" placeholder="Par produit…" oninput="filtrerRemboursements()">
-    <input type="date" class="form-ctrl filtre-select" id="filtre-rem-date-debut" onchange="filtrerRemboursements()" title="Date début">
-    <input type="date" class="form-ctrl filtre-select" id="filtre-rem-date-fin" onchange="filtrerRemboursements()" title="Date fin">
-    <button class="bouton bouton-petit bouton-contour" onclick="reinitialiserFiltresRemboursements()" title="Réinitialiser">✕</button>
+    <input type="text" class="controle filtre-recherche" id="filtre-rem-client" placeholder="Par client…" oninput="filtrerRemboursements()">
+    <input type="text" class="controle filtre-recherche" id="filtre-rem-produit" placeholder="Par produit…" oninput="filtrerRemboursements()">
+    <input type="date" class="controle filtre-select" id="filtre-rem-date-debut" onchange="filtrerRemboursements()" title="Date début">
+    <input type="date" class="controle filtre-select" id="filtre-rem-date-fin" onchange="filtrerRemboursements()" title="Date fin">
+    <button class="boutons boutons-petit boutons-contour" onclick="reinitialiserFiltresRemboursements()" title="Réinitialiser">✕</button>
   </div>
 
   <!-- LISTE DES REMBOURSEMENTS -->
@@ -2088,8 +2088,8 @@
     </div>
     <div class="form-actions">
      
-      <button class="bouton bouton-contour" onclick="chargerCommandes()">↺ Actualiser</button>
-	   <button class="bouton" onclick="ouvrirFormCommande()">+ Nouvelle commande</button>
+      <button class="boutons boutons-contour" onclick="chargerCommandes()">↺ Actualiser</button>
+	   <button class="boutons" onclick="ouvrirFormCommande()">+ Nouvelle commande</button>
     </div>
   </div>
   <div class="msg-zone" id="msg-commandes"></div>
@@ -2099,32 +2099,32 @@
   <div id="form-commande" class="cache">
     <div class="form-panel">
       <div class="form-panel-header">
-        <span class="form-panel-titre" id="form-commande-titre">Nouvelle commande</span>
-        <button class="btn-fermer-panneau" onclick="fermerFormCommande()">✕</button>
+        <span class="titre" id="form-commande-titre">Nouvelle commande</span>
+        <button class="boutons-fermer" onclick="fermerFormCommande()">✕</button>
       </div>
     </div>
 
     <!-- CLIENT (obligatoire) -->
     <div class="form-panel">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Client (obligatoire)</span>
+        <span class="titre">Client (obligatoire)</span>
       </div>
       <div class="form-body">
         <div class="form-grille">
           <div class="form-groupe col-plein">
-            <input type="text" class="form-ctrl" id="cmd-prenom" placeholder="Prénom *">
+            <input type="text" class="controle" id="cmd-prenom" placeholder="Prénom *">
           </div>
           <div class="form-groupe col-plein">
-            <input type="text" class="form-ctrl" id="cmd-client" placeholder="Nom *">
+            <input type="text" class="controle" id="cmd-client" placeholder="Nom *">
           </div>
           <div class="form-groupe col-plein">
-            <input type="text" inputmode="email" class="form-ctrl" id="cmd-courriel" placeholder="Courriel *">
+            <input type="text" inputmode="email" class="controle" id="cmd-courriel" placeholder="Courriel *">
           </div>
           <div class="form-groupe col-plein">
-            <input type="text" inputmode="tel" class="form-ctrl" id="cmd-telephone" placeholder="Téléphone *">
+            <input type="text" inputmode="tel" class="controle" id="cmd-telephone" placeholder="Téléphone *">
           </div>
           <div class="form-groupe col-plein">
-            <input type="text" class="form-ctrl" id="cmd-code-postal" placeholder="Code postal *" maxlength="7" oninput="this.value=this.value.toUpperCase()">
+            <input type="text" class="controle" id="cmd-code-postal" placeholder="Code postal *" maxlength="7" oninput="this.value=this.value.toUpperCase()">
           </div>
         </div>
       </div>
@@ -2137,45 +2137,45 @@
 	
 	   <div class="form-panel">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Produits</span>
+        <span class="titre">Produits</span>
       </div>
       <div class="form-body">
         <div class="form-grille">
           <div class="form-groupe col-plein">
-            <select class="form-ctrl" id="cmd-collection" onchange="cmdFiltrerGammes()">
+            <select class="controle" id="cmd-collection" onchange="cmdFiltrerGammes()">
               <option value="">— Collection —</option>
             </select>
           </div>
           <div class="form-groupe col-plein">
-            <select class="form-ctrl" id="cmd-gamme" onchange="cmdFiltrerProduits()">
+            <select class="controle" id="cmd-gamme" onchange="cmdFiltrerProduits()">
               <option value="">— Gamme (toutes) —</option>
             </select>
           </div>
           <div class="form-groupe col-plein">
-            <select class="form-ctrl" id="cmd-produit" onchange="cmdFiltrerFormats()">
+            <select class="controle" id="cmd-produit" onchange="cmdFiltrerFormats()">
               <option value="">— Produit —</option>
             </select>
           </div>
           <div class="form-groupe col-plein">
-            <select class="form-ctrl" id="cmd-format" onchange="cmdMettreAJourPrix()">
+            <select class="controle" id="cmd-format" onchange="cmdMettreAJourPrix()">
               <option value="">— Format —</option>
             </select>
           </div>
           <div class="form-groupe col-plein">
             <div class="ven-qte-ligne">
-              <button class="bouton bouton-petit" onclick="cmdChangerQte(-1)">−</button>
-              <input type="number" class="form-ctrl" id="cmd-quantite" min="1" value="1" inputmode="numeric" oninput="cmdMettreAJourPrix()">
-              <button class="bouton bouton-petit" onclick="cmdChangerQte(1)">+</button>
+              <button class="boutons boutons-petit" onclick="cmdChangerQte(-1)">−</button>
+              <input type="number" class="controle" id="cmd-quantite" min="1" value="1" inputmode="numeric" oninput="cmdMettreAJourPrix()">
+              <button class="boutons boutons-petit" onclick="cmdChangerQte(1)">+</button>
             </div>
           </div>
           <div class="form-groupe col-demi">
-            <input type="text" class="form-ctrl" id="cmd-prix" placeholder="Prix unitaire" readonly>
+            <input type="text" class="controle" id="cmd-prix" placeholder="Prix unitaire" readonly>
           </div>
           <div class="form-groupe col-demi">
-            <input type="text" class="form-ctrl" id="cmd-total-ligne" placeholder="Total" readonly>
+            <input type="text" class="controle" id="cmd-total-ligne" placeholder="Total" readonly>
           </div>
           <div class="form-groupe col-plein">
-            <button class="bouton bouton-plein-largeur" onclick="cmdAjouterLigne()">+ Ajouter</button>
+            <button class="boutons boutons-pleine-largeur" onclick="cmdAjouterLigne()">+ Ajouter</button>
           </div>
         </div>
       </div>
@@ -2183,21 +2183,21 @@
 
 	   <!-- SAISIE PRODUITS -->
       <div class="form-panel-header">
-        <span class="form-panel-titre">Items de la commande</span>
+        <span class="titre">Items de la commande</span>
       </div>
       <div class="form-body">
         <div id="cmd-panier-liste"></div>
         <div class="form-grille" style="margin-top:16px">
           <div class="form-groupe col-plein">
-            <input type="text" class="form-ctrl" id="cmd-total-prevu" placeholder="Total prévu" readonly>
+            <input type="text" class="controle" id="cmd-total-prevu" placeholder="Total prévu" readonly>
           </div>
           <div class="form-groupe col-plein">
-            <label class="form-label">Acompte versé ($)</label>
-            <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="cmd-acompte" placeholder="0,00" value="0" oninput="cmdCalculerSolde()">
+            <label class="libelle">Acompte versé ($)</label>
+            <input type="text" inputmode="decimal" class="controle" data-argent id="cmd-acompte" placeholder="0,00" value="0" oninput="cmdCalculerSolde()">
           </div>
           <div class="form-groupe col-plein">
-            <label class="form-label">Solde à payer</label>
-            <input type="text" class="form-ctrl" id="cmd-solde" readonly>
+            <label class="libelle">Solde à payer</label>
+            <input type="text" class="controle" id="cmd-solde" readonly>
           </div>
         </div>
       </div>
@@ -2206,19 +2206,19 @@
     <!-- NOTES -->
     <div class="form-panel">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Notes</span>
+        <span class="titre">Notes</span>
       </div>
       <div class="form-body">
         <div class="form-groupe">
-          <textarea class="form-ctrl" id="cmd-notes" rows="3" placeholder="Date prévue, demande spéciale, etc."></textarea>
+          <textarea class="controle" id="cmd-notes" rows="3" placeholder="Date prévue, demande spéciale, etc."></textarea>
         </div>
       </div>
     </div>
 
     <div class="form-panel bandeau">
       <div class="form-actions">
-        <button class="bouton bouton-contour" onclick="fermerFormCommande()">Annuler</button>
-        <button class="bouton" onclick="enregistrerCommande()">Enregistrer la commande</button>
+        <button class="boutons boutons-contour" onclick="fermerFormCommande()">Annuler</button>
+        <button class="boutons" onclick="enregistrerCommande()">Enregistrer la commande</button>
       </div>
     </div>
   </div>
@@ -2227,8 +2227,8 @@
   <div id="fiche-commande" class="cache">
     <div class="form-panel">
       <div class="form-panel-header">
-        <span class="form-panel-titre" id="fiche-commande-titre">Commande</span>
-        <button class="btn-fermer-panneau" onclick="fermerFicheCommande()">✕</button>
+        <span class="titre" id="fiche-commande-titre">Commande</span>
+        <button class="boutons-fermer" onclick="fermerFicheCommande()">✕</button>
       </div>
     </div>
     <div class="form-panel">
@@ -2243,39 +2243,39 @@
   <div id="form-completer-commande" class="cache">
     <div class="form-panel visible">
       <div class="form-panel-header">
-        <span class="form-panel-titre" id="form-completer-titre">Créer la proposition</span>
-        <button class="btn-fermer-panneau" onclick="fermerFormCompleter()">✕</button>
+        <span class="titre" id="form-completer-titre">Créer la proposition</span>
+        <button class="boutons-fermer" onclick="fermerFormCompleter()">✕</button>
       </div>
     </div>
 
     <div class="form-panel visible">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Récapitulatif</span>
+        <span class="titre">Récapitulatif</span>
       </div>
       <div class="form-body" id="form-completer-recap"></div>
     </div>
 
     <div class="form-panel visible">
       <div class="form-panel-header" style="cursor:pointer" onclick="cmdCompleterToggleClient()">
-        <span class="form-panel-titre">Coordonnées du client (à corriger au besoin) <span id="completer-client-chevron">▸</span></span>
+        <span class="titre">Coordonnées du client (à corriger au besoin) <span id="completer-client-chevron">▸</span></span>
       </div>
       <div class="form-body" id="completer-client-body" style="display:none">
         <div class="form-grille">
           <div class="form-groupe col-plein">
-            <label class="form-label">Prénom</label>
-            <input type="text" class="form-ctrl" id="completer-prenom">
+            <label class="libelle">Prénom</label>
+            <input type="text" class="controle" id="completer-prenom">
           </div>
           <div class="form-groupe col-plein">
-            <label class="form-label">Nom</label>
-            <input type="text" class="form-ctrl" id="completer-client">
+            <label class="libelle">Nom</label>
+            <input type="text" class="controle" id="completer-client">
           </div>
           <div class="form-groupe col-plein">
-            <label class="form-label">Courriel</label>
-            <input type="text" inputmode="email" class="form-ctrl" id="completer-courriel">
+            <label class="libelle">Courriel</label>
+            <input type="text" inputmode="email" class="controle" id="completer-courriel">
           </div>
           <div class="form-groupe col-plein">
-            <label class="form-label">Téléphone</label>
-            <input type="text" inputmode="tel" class="form-ctrl" id="completer-telephone">
+            <label class="libelle">Téléphone</label>
+            <input type="text" inputmode="tel" class="controle" id="completer-telephone">
           </div>
         </div>
       </div>
@@ -2283,14 +2283,14 @@
 
     <div class="form-panel visible">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Frais de livraison</span>
+        <span class="titre">Frais de livraison</span>
       </div>
       <div class="form-body">
         <label style="display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer">
           <input type="checkbox" id="completer-livraison-perso" onchange="cmdLivraisonPerso()">
           <span>Je livre moi-même — 2,75 $</span>
         </label>
-        <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="completer-livraison" placeholder="0,00 $ (0 si aucune)">
+        <input type="text" inputmode="decimal" class="controle" data-argent id="completer-livraison" placeholder="0,00 $ (0 si aucune)">
       </div>
     </div>
 
@@ -2300,17 +2300,17 @@
 
     <div class="form-panel visible">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Promotion / Rabais</span>
+        <span class="titre">Promotion / Rabais</span>
       </div>
       <div class="form-body">
         <div class="form-groupe">
-          <select class="form-ctrl" id="completer-promotion" onchange="cmdCompleterAppliquerPromo()">
+          <select class="controle" id="completer-promotion" onchange="cmdCompleterAppliquerPromo()">
             <option value="">— Aucune —</option>
           </select>
         </div>
         <div class="form-groupe" id="completer-rabais-libre-zone" style="display:none;margin-top:12px">
-          <label class="form-label" id="completer-rabais-libre-label">Rabais</label>
-          <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="completer-rabais-libre" placeholder="">
+          <label class="libelle" id="completer-rabais-libre-label">Rabais</label>
+          <input type="text" inputmode="decimal" class="controle" data-argent id="completer-rabais-libre" placeholder="">
         </div>
       </div>
     </div>
@@ -2318,10 +2318,10 @@
 
     <div class="form-panel visible">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Message au client si désiré</span>
+        <span class="titre">Message au client si désiré</span>
       </div>
       <div class="form-body">
-        <textarea class="form-ctrl" id="completer-note" rows="4" placeholder="Inscrire, si vous voulez, un message personnalisé qui accompagnera la proposition."></textarea>
+        <textarea class="controle" id="completer-note" rows="4" placeholder="Inscrire, si vous voulez, un message personnalisé qui accompagnera la proposition."></textarea>
       </div>
     </div>
 
@@ -2333,24 +2333,24 @@
 
     <div class="form-panel visible">
       <div class="form-panel-header">
-        <span class="form-panel-titre">Lien de paiement Square</span>
+        <span class="titre">Lien de paiement Square</span>
       </div>
       <div class="form-body">
-        <input type="text" class="form-ctrl" id="completer-square" placeholder="Coller le lien Square ici">
+        <input type="text" class="controle" id="completer-square" placeholder="Coller le lien Square ici">
       </div>
     </div>
 
     <div class="form-panel bandeau visible">
       <div class="form-actions">
-        <button class="bouton bouton-contour" onclick="fermerFormCompleter()">Annuler</button>
-        <button class="bouton bouton-or" onclick="apercuProposition()">Voir la proposition</button>
+        <button class="boutons boutons-contour" onclick="fermerFormCompleter()">Annuler</button>
+        <button class="boutons" onclick="apercuProposition()">Voir la proposition</button>
       </div>
     </div>
   </div>
 
   <!-- FILTRES COMMANDES -->
   <div class="filtres-bar" id="filtres-commandes">
-    <select class="form-ctrl filtre-select" id="filtre-cmd-statut" onchange="filtrerCommandes()">
+    <select class="controle filtre-select" id="filtre-cmd-statut" onchange="filtrerCommandes()">
       <option value="">Tous les statuts</option>
       <option value="En attente">En attente</option>
       <option value="Verrouillée">Verrouillée</option>
@@ -2366,8 +2366,8 @@
       <option value="Terminée">Terminée</option>
       <option value="Annulée">Annulée</option>
     </select>
-    <input type="text" class="form-ctrl filtre-recherche" id="filtre-cmd-recherche" placeholder="Rechercher (nom, courriel, téléphone, produit…)" oninput="filtrerCommandes()">
-    <button class="bouton bouton-petit bouton-contour" onclick="reinitialiserFiltresCommandes()" title="Réinitialiser">✕</button>
+    <input type="text" class="controle filtre-recherche" id="filtre-cmd-recherche" placeholder="Rechercher (nom, courriel, téléphone, produit…)" oninput="filtrerCommandes()">
+    <button class="boutons boutons-petit boutons-contour" onclick="reinitialiserFiltresCommandes()" title="Réinitialiser">✕</button>
   </div>
 
   <!-- LISTE DES COMMANDES -->
@@ -2415,7 +2415,7 @@
   <div class="msg-zone" id="msg-plan-comptable"></div>
   <div id="alarme-comptable"></div>
   <div style="margin:10px 0">
-    <button class="bouton bouton-petit bouton-contour" onclick="pcVoirRattrapage()">Voir les écritures manquantes</button>
+    <button class="boutons boutons-petit boutons-contour" onclick="pcVoirRattrapage()">Voir les écritures manquantes</button>
     <div id="rattrapage-resultat" style="margin-top:10px"></div>
   </div>
   <div class="chargement" id="loading-plan-comptable"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
@@ -2463,24 +2463,24 @@
 
   <!-- SAISIE MANUELLE -->
   <div class="form-panel visible">
-    <div class="form-panel-header"><span class="form-panel-titre">Nouvelle écriture</span></div>
+    <div class="form-panel-header"><span class="titre">Nouvelle écriture</span></div>
     <div class="form-body">
       <div class="form-grille">
         <div class="form-groupe col-demi">
-          <label class="form-label">Date</label>
-          <input type="date" class="form-ctrl" id="jg-date">
+          <label class="libelle">Date</label>
+          <input type="date" class="controle" id="jg-date">
         </div>
         <div class="form-groupe col-demi">
-          <label class="form-label">Description</label>
-          <input type="text" class="form-ctrl" id="jg-libelle" placeholder="Ex. transfert, frais, etc">
+          <label class="libelle">Description</label>
+          <input type="text" class="controle" id="jg-libelle" placeholder="Ex. transfert, frais, etc">
         </div>
       </div>
       <div id="jg-lignes" style="margin-top:8px"></div>
-      <button class="bouton bouton-petit bouton-contour" onclick="jgAjouterLigne()">+ Ajouter un compte</button>
+      <button class="boutons boutons-petit boutons-contour" onclick="jgAjouterLigne()">+ Ajouter un compte</button>
       <div id="jg-balance" style="margin:14px 0;font-weight:600"></div>
       <div class="form-actions">
-        <button class="bouton" id="jg-enregistrer" onclick="jgEnregistrer()">Enregistrer l'écriture</button>
-        <button class="bouton bouton-contour" onclick="jgOuvrirSaveModele()">Sauvegarder comme modèle</button>
+        <button class="boutons" id="jg-enregistrer" onclick="jgEnregistrer()">Enregistrer l'écriture</button>
+        <button class="boutons boutons-contour" onclick="jgOuvrirSaveModele()">Sauvegarder comme modèle</button>
       </div>
       <div id="jg-modele-save" class="cache" style="margin-top:12px;border-top:1px solid var(--beige);padding-top:12px"></div>
     </div>
@@ -2488,15 +2488,15 @@
 
   <!-- MODÈLES -->
   <div class="form-panel visible">
-    <div class="form-panel-header"><span class="form-panel-titre">Modèles</span></div>
+    <div class="form-panel-header"><span class="titre">Modèles</span></div>
     <div class="form-body"><div id="jg-modeles"></div></div>
   </div>
 
   <!-- DÉPÔTS SQUARE -->
   <div class="form-panel visible">
     <div class="form-panel-header">
-      <span class="form-panel-titre">Dépôts Square</span>
-      <button class="bouton bouton-petit bouton-contour" onclick="jgChargerDepots()">Voir mes dépôts</button>
+      <span class="titre">Dépôts Square</span>
+      <button class="boutons boutons-petit boutons-contour" onclick="jgChargerDepots()">Voir mes dépôts</button>
     </div>
     <div class="form-body">
       <div id="jg-depots"><div class="texte-secondaire">Clique « Voir mes dépôts » — l'app ira demander à Square.</div></div>
@@ -2506,8 +2506,8 @@
   <!-- FRAIS D'EXPÉDITION -->
   <div class="form-panel visible">
     <div class="form-panel-header">
-      <span class="form-panel-titre">Frais d'expédition à inscrire</span>
-      <button class="bouton bouton-petit bouton-contour" onclick="jgChargerFraisExpedition()">Vérifier</button>
+      <span class="titre">Frais d'expédition à inscrire</span>
+      <button class="boutons boutons-petit boutons-contour" onclick="jgChargerFraisExpedition()">Vérifier</button>
     </div>
     <div class="form-body">
       <div id="jg-frais-expedition"><div class="texte-secondaire">Les étiquettes achetées dont Poste Canada n'avait pas encore fixé le prix.</div></div>
@@ -2517,8 +2517,8 @@
   <!-- REMBOURSEMENTS D'ÉTIQUETTE -->
   <div class="form-panel visible">
     <div class="form-panel-header">
-      <span class="form-panel-titre">Étiquettes annulées — remboursement reçu ?</span>
-      <button class="bouton bouton-petit bouton-contour" onclick="jgChargerRemboursementsEtiquette()">Vérifier</button>
+      <span class="titre">Étiquettes annulées — remboursement reçu ?</span>
+      <button class="boutons boutons-petit boutons-contour" onclick="jgChargerRemboursementsEtiquette()">Vérifier</button>
     </div>
     <div class="form-body">
       <div id="jg-remb-etiquette"><div class="texte-secondaire">Les étiquettes annulées dont le crédit n'est pas encore revenu sur la Visa.</div></div>
@@ -2527,7 +2527,7 @@
 
   <!-- JOURNAL -->
   <div class="form-panel visible">
-    <div class="form-panel-header"><span class="form-panel-titre">Journal</span></div>
+    <div class="form-panel-header"><span class="titre">Journal</span></div>
     <div class="form-body">
       <div class="chargement" id="loading-journal-general"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
       <div id="jg-journal"></div>
@@ -2542,7 +2542,7 @@
             <div class="page-entete-titre">Contenu <em>du site</em></div>
           </div>
           <div class="form-actions">
-            <button class="bouton" onclick="sauvegarderContenuSite()">Enregistrer</button>
+            <button class="boutons" onclick="sauvegarderContenuSite()">Enregistrer</button>
             
           </div>
         </div>
@@ -2552,18 +2552,18 @@
         <div id="corps-contenu-site" class="cache">
 
           <div class="form-panel visible">
-            <div class="form-panel-header"><div class="form-panel-titre">Mode maintenance</div></div>
+            <div class="form-panel-header"><div class="titre">Mode maintenance</div></div>
             <div class="form-body">
           <div class="form-groupe">
-                <label class="form-label">Activer le mode maintenance</label>
-                <select class="form-ctrl" id="cs-maintenance_active">
+                <label class="libelle">Activer le mode maintenance</label>
+                <select class="controle" id="cs-maintenance_active">
                   <option value="0">Non — site accessible</option>
                   <option value="1">Oui — afficher la page maintenance</option>
                 </select>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Mode saisonnier</label>
-                <select class="form-ctrl" id="cs-mode_saisonnier">
+                <label class="libelle">Mode saisonnier</label>
+                <select class="controle" id="cs-mode_saisonnier">
                   <option value="non">Non — mode standard</option>
                   <option value="oui">Oui — mode saisonnier actif</option>
                 </select>
@@ -2573,37 +2573,37 @@
 		  
 
           <div class="form-panel visible">
-            <div class="form-panel-header"><div class="form-panel-titre">Présence au marché</div></div>
+            <div class="form-panel-header"><div class="titre">Présence au marché</div></div>
             <div class="form-body">
               <div class="form-groupe">
-                <label class="form-label">Afficher la ligne de présence</label>
-                <select class="form-ctrl" id="cs-procurer_marche_actif">
+                <label class="libelle">Afficher la ligne de présence</label>
+                <select class="controle" id="cs-procurer_marche_actif">
                   <option value="0">Non — ligne masquée</option>
                   <option value="1">Oui — ligne visible</option>
                 </select>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Texte à afficher</label>
-                <textarea class="form-ctrl" id="cs-procurer_marche_texte" rows="2" placeholder="Ex: Vous préférez nous rencontrer en personne ? Nous sommes au marché local du 5 au 6 juillet 2026."></textarea>
+                <label class="libelle">Texte à afficher</label>
+                <textarea class="controle" id="cs-procurer_marche_texte" rows="2" placeholder="Ex: Vous préférez nous rencontrer en personne ? Nous sommes au marché local du 5 au 6 juillet 2026."></textarea>
               </div>
             </div>
           </div>
 
           <div class="form-panel visible">
-            <div class="form-panel-header"><div class="form-panel-titre">Accueil — Hero</div></div>
+            <div class="form-panel-header"><div class="titre">Accueil — Hero</div></div>
             <div class="form-body">
               <div class="form-grille">
                 <div class="form-groupe">
-                  <label class="form-label">Eyebrow (ex: Collections 2026)</label>
-                  <input type="text" class="form-ctrl" id="cs-accueil_eyebrow">
+                  <label class="libelle">Eyebrow (ex: Collections 2026)</label>
+                  <input type="text" class="controle" id="cs-accueil_eyebrow">
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Texte du bouton CTA</label>
-                  <input type="text" class="form-ctrl" id="cs-accueil_cta">
+                  <label class="libelle">Texte du bouton CTA</label>
+                  <input type="text" class="controle" id="cs-accueil_cta">
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Stat — valeur (ex: 100%)</label>
-                  <input type="text" class="form-ctrl" id="cs-accueil_stat_valeur">
+                  <label class="libelle">Stat — valeur (ex: 100%)</label>
+                  <input type="text" class="controle" id="cs-accueil_stat_valeur">
                 </div>
                
               </div>
@@ -2611,159 +2611,159 @@
           </div>
 
          <div class="form-panel visible">
-            <div class="form-panel-header"><div class="form-panel-titre">Qui sommes-nous</div></div>
+            <div class="form-panel-header"><div class="titre">Qui sommes-nous</div></div>
             <div class="form-body">
               <div class="form-grille">
                 <div class="form-groupe">
-                  <label class="form-label">Eyebrow</label>
-                  <input type="text" class="form-ctrl" id="cs-qui_eyebrow">
+                  <label class="libelle">Eyebrow</label>
+                  <input type="text" class="controle" id="cs-qui_eyebrow">
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Titre</label>
-                  <input type="text" class="form-ctrl" id="cs-qui_titre">
+                  <label class="libelle">Titre</label>
+                  <input type="text" class="controle" id="cs-qui_titre">
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Titre — italique</label>
-                  <input type="text" class="form-ctrl" id="cs-qui_titre_em">
+                  <label class="libelle">Titre — italique</label>
+                  <input type="text" class="controle" id="cs-qui_titre_em">
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Nom signature</label>
-                  <input type="text" class="form-ctrl" id="cs-qui_signature_nom">
+                  <label class="libelle">Nom signature</label>
+                  <input type="text" class="controle" id="cs-qui_signature_nom">
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Titre signature</label>
-                  <input type="text" class="form-ctrl" id="cs-qui_signature_titre">
+                  <label class="libelle">Titre signature</label>
+                  <input type="text" class="controle" id="cs-qui_signature_titre">
                 </div>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Texte principal</label>
-                <textarea class="form-ctrl" id="cs-qui_texte" rows="3"></textarea>
+                <label class="libelle">Texte principal</label>
+                <textarea class="controle" id="cs-qui_texte" rows="3"></textarea>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Paragraphe 1</label>
-                <textarea class="form-ctrl" id="cs-section_texte_p1" rows="3"></textarea>
+                <label class="libelle">Paragraphe 1</label>
+                <textarea class="controle" id="cs-section_texte_p1" rows="3"></textarea>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Paragraphe 2</label>
-                <textarea class="form-ctrl" id="cs-section_texte_p2" rows="3"></textarea>
+                <label class="libelle">Paragraphe 2</label>
+                <textarea class="controle" id="cs-section_texte_p2" rows="3"></textarea>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Paragraphe 3</label>
-                <textarea class="form-ctrl" id="cs-section_texte_p3" rows="3"></textarea>
+                <label class="libelle">Paragraphe 3</label>
+                <textarea class="controle" id="cs-section_texte_p3" rows="3"></textarea>
               </div>
               <div class="form-grille">
                 <div class="form-groupe">
-                  <label class="form-label">Valeur 01 — titre</label>
-                  <input type="text" class="form-ctrl" id="cs-valeur_01_titre">
+                  <label class="libelle">Valeur 01 — titre</label>
+                  <input type="text" class="controle" id="cs-valeur_01_titre">
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Valeur 01 — description</label>
-                  <textarea class="form-ctrl" id="cs-valeur_01_desc" rows="2"></textarea>
+                  <label class="libelle">Valeur 01 — description</label>
+                  <textarea class="controle" id="cs-valeur_01_desc" rows="2"></textarea>
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Valeur 02 — titre</label>
-                  <input type="text" class="form-ctrl" id="cs-valeur_02_titre">
+                  <label class="libelle">Valeur 02 — titre</label>
+                  <input type="text" class="controle" id="cs-valeur_02_titre">
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Valeur 02 — description</label>
-                  <textarea class="form-ctrl" id="cs-valeur_02_desc" rows="2"></textarea>
+                  <label class="libelle">Valeur 02 — description</label>
+                  <textarea class="controle" id="cs-valeur_02_desc" rows="2"></textarea>
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Valeur 03 — titre</label>
-                  <input type="text" class="form-ctrl" id="cs-valeur_03_titre">
+                  <label class="libelle">Valeur 03 — titre</label>
+                  <input type="text" class="controle" id="cs-valeur_03_titre">
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Valeur 03 — description</label>
-                  <textarea class="form-ctrl" id="cs-valeur_03_desc" rows="2"></textarea>
+                  <label class="libelle">Valeur 03 — description</label>
+                  <textarea class="controle" id="cs-valeur_03_desc" rows="2"></textarea>
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Valeur 04 — titre</label>
-                  <input type="text" class="form-ctrl" id="cs-valeur_04_titre">
+                  <label class="libelle">Valeur 04 — titre</label>
+                  <input type="text" class="controle" id="cs-valeur_04_titre">
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Valeur 04 — description</label>
-                  <textarea class="form-ctrl" id="cs-valeur_04_desc" rows="2"></textarea>
+                  <label class="libelle">Valeur 04 — description</label>
+                  <textarea class="controle" id="cs-valeur_04_desc" rows="2"></textarea>
                 </div>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Citation</label>
-                <textarea class="form-ctrl" id="cs-citation_texte" rows="2"></textarea>
+                <label class="libelle">Citation</label>
+                <textarea class="controle" id="cs-citation_texte" rows="2"></textarea>
               </div>
               <div class="form-groupe">
-                <label class="form-label">Source citation</label>
-                <input type="text" class="form-ctrl" id="cs-citation_source">
+                <label class="libelle">Source citation</label>
+                <input type="text" class="controle" id="cs-citation_source">
               </div>
             </div>
           </div>
 
        <div class="form-panel visible">
-            <div class="form-panel-header"><div class="form-panel-titre">Bon à savoir — Engagements</div></div>
+            <div class="form-panel-header"><div class="titre">Bon à savoir — Engagements</div></div>
             <div class="form-body">
               <div class="form-grille">
-                <div class="form-groupe"><label class="form-label">Engagement 01 — titre</label><input type="text" class="form-ctrl" id="cs-bas_engagement_01_titre"></div>
-                <div class="form-groupe"><label class="form-label">Engagement 01 — texte</label><textarea class="form-ctrl" id="cs-bas_engagement_01_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Engagement 02 — titre</label><input type="text" class="form-ctrl" id="cs-bas_engagement_02_titre"></div>
-                <div class="form-groupe"><label class="form-label">Engagement 02 — texte</label><textarea class="form-ctrl" id="cs-bas_engagement_02_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Engagement 03 — titre</label><input type="text" class="form-ctrl" id="cs-bas_engagement_03_titre"></div>
-                <div class="form-groupe"><label class="form-label">Engagement 03 — texte</label><textarea class="form-ctrl" id="cs-bas_engagement_03_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Engagement 04 — titre</label><input type="text" class="form-ctrl" id="cs-bas_engagement_04_titre"></div>
-                <div class="form-groupe"><label class="form-label">Engagement 04 — texte</label><textarea class="form-ctrl" id="cs-bas_engagement_04_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Engagement 05 — titre</label><input type="text" class="form-ctrl" id="cs-bas_engagement_05_titre"></div>
-                <div class="form-groupe"><label class="form-label">Engagement 05 — texte</label><textarea class="form-ctrl" id="cs-bas_engagement_05_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Engagement 01 — titre</label><input type="text" class="controle" id="cs-bas_engagement_01_titre"></div>
+                <div class="form-groupe"><label class="libelle">Engagement 01 — texte</label><textarea class="controle" id="cs-bas_engagement_01_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Engagement 02 — titre</label><input type="text" class="controle" id="cs-bas_engagement_02_titre"></div>
+                <div class="form-groupe"><label class="libelle">Engagement 02 — texte</label><textarea class="controle" id="cs-bas_engagement_02_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Engagement 03 — titre</label><input type="text" class="controle" id="cs-bas_engagement_03_titre"></div>
+                <div class="form-groupe"><label class="libelle">Engagement 03 — texte</label><textarea class="controle" id="cs-bas_engagement_03_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Engagement 04 — titre</label><input type="text" class="controle" id="cs-bas_engagement_04_titre"></div>
+                <div class="form-groupe"><label class="libelle">Engagement 04 — texte</label><textarea class="controle" id="cs-bas_engagement_04_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Engagement 05 — titre</label><input type="text" class="controle" id="cs-bas_engagement_05_titre"></div>
+                <div class="form-groupe"><label class="libelle">Engagement 05 — texte</label><textarea class="controle" id="cs-bas_engagement_05_texte" rows="2"></textarea></div>
               </div>
             </div>
           </div>
 
           <div class="form-panel visible">
-            <div class="form-panel-header"><div class="form-panel-titre">Bon à savoir — Notes importantes</div></div>
+            <div class="form-panel-header"><div class="titre">Bon à savoir — Notes importantes</div></div>
             <div class="form-body">
               <div class="form-grille">
-                <div class="form-groupe"><label class="form-label">Note 01 — titre</label><input type="text" class="form-ctrl" id="cs-bas_note_01_titre"></div>
-                <div class="form-groupe"><label class="form-label">Note 01 — texte</label><textarea class="form-ctrl" id="cs-bas_note_01_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Note 02 — titre</label><input type="text" class="form-ctrl" id="cs-bas_note_02_titre"></div>
-                <div class="form-groupe"><label class="form-label">Note 02 — texte</label><textarea class="form-ctrl" id="cs-bas_note_02_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Note 03 — titre</label><input type="text" class="form-ctrl" id="cs-bas_note_03_titre"></div>
-                <div class="form-groupe"><label class="form-label">Note 03 — texte</label><textarea class="form-ctrl" id="cs-bas_note_03_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Note 04 — titre</label><input type="text" class="form-ctrl" id="cs-bas_note_04_titre"></div>
-                <div class="form-groupe"><label class="form-label">Note 04 — texte</label><textarea class="form-ctrl" id="cs-bas_note_04_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Note 05 — titre</label><input type="text" class="form-ctrl" id="cs-bas_note_05_titre"></div>
-                <div class="form-groupe"><label class="form-label">Note 05 — texte</label><textarea class="form-ctrl" id="cs-bas_note_05_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Note 01 — titre</label><input type="text" class="controle" id="cs-bas_note_01_titre"></div>
+                <div class="form-groupe"><label class="libelle">Note 01 — texte</label><textarea class="controle" id="cs-bas_note_01_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Note 02 — titre</label><input type="text" class="controle" id="cs-bas_note_02_titre"></div>
+                <div class="form-groupe"><label class="libelle">Note 02 — texte</label><textarea class="controle" id="cs-bas_note_02_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Note 03 — titre</label><input type="text" class="controle" id="cs-bas_note_03_titre"></div>
+                <div class="form-groupe"><label class="libelle">Note 03 — texte</label><textarea class="controle" id="cs-bas_note_03_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Note 04 — titre</label><input type="text" class="controle" id="cs-bas_note_04_titre"></div>
+                <div class="form-groupe"><label class="libelle">Note 04 — texte</label><textarea class="controle" id="cs-bas_note_04_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Note 05 — titre</label><input type="text" class="controle" id="cs-bas_note_05_titre"></div>
+                <div class="form-groupe"><label class="libelle">Note 05 — texte</label><textarea class="controle" id="cs-bas_note_05_texte" rows="2"></textarea></div>
               </div>
             </div>
           </div>
 
           <div class="form-panel visible">
-            <div class="form-panel-header"><div class="form-panel-titre">Bon à savoir — Conservation et utilisation</div></div>
+            <div class="form-panel-header"><div class="titre">Bon à savoir — Conservation et utilisation</div></div>
             <div class="form-body">
               <div class="form-grille">
-                <div class="form-groupe"><label class="form-label">Conservation 01 — titre</label><input type="text" class="form-ctrl" id="cs-bas_conservation_01_titre"></div>
-                <div class="form-groupe"><label class="form-label">Conservation 01 — texte</label><textarea class="form-ctrl" id="cs-bas_conservation_01_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Conservation 02 — titre</label><input type="text" class="form-ctrl" id="cs-bas_conservation_02_titre"></div>
-                <div class="form-groupe"><label class="form-label">Conservation 02 — texte</label><textarea class="form-ctrl" id="cs-bas_conservation_02_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Conservation 03 — titre</label><input type="text" class="form-ctrl" id="cs-bas_conservation_03_titre"></div>
-                <div class="form-groupe"><label class="form-label">Conservation 03 — texte</label><textarea class="form-ctrl" id="cs-bas_conservation_03_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Conservation 04 — titre</label><input type="text" class="form-ctrl" id="cs-bas_conservation_04_titre"></div>
-                <div class="form-groupe"><label class="form-label">Conservation 04 — texte</label><textarea class="form-ctrl" id="cs-bas_conservation_04_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Conservation 05 — titre</label><input type="text" class="form-ctrl" id="cs-bas_conservation_05_titre"></div>
-                <div class="form-groupe"><label class="form-label">Conservation 05 — texte</label><textarea class="form-ctrl" id="cs-bas_conservation_05_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Conservation 01 — titre</label><input type="text" class="controle" id="cs-bas_conservation_01_titre"></div>
+                <div class="form-groupe"><label class="libelle">Conservation 01 — texte</label><textarea class="controle" id="cs-bas_conservation_01_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Conservation 02 — titre</label><input type="text" class="controle" id="cs-bas_conservation_02_titre"></div>
+                <div class="form-groupe"><label class="libelle">Conservation 02 — texte</label><textarea class="controle" id="cs-bas_conservation_02_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Conservation 03 — titre</label><input type="text" class="controle" id="cs-bas_conservation_03_titre"></div>
+                <div class="form-groupe"><label class="libelle">Conservation 03 — texte</label><textarea class="controle" id="cs-bas_conservation_03_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Conservation 04 — titre</label><input type="text" class="controle" id="cs-bas_conservation_04_titre"></div>
+                <div class="form-groupe"><label class="libelle">Conservation 04 — texte</label><textarea class="controle" id="cs-bas_conservation_04_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Conservation 05 — titre</label><input type="text" class="controle" id="cs-bas_conservation_05_titre"></div>
+                <div class="form-groupe"><label class="libelle">Conservation 05 — texte</label><textarea class="controle" id="cs-bas_conservation_05_texte" rows="2"></textarea></div>
               </div>
             </div>
           </div>
 
           <div class="form-panel visible">
-            <div class="form-panel-header"><div class="form-panel-titre">Commandes et délais</div></div>
+            <div class="form-panel-header"><div class="titre">Commandes et délais</div></div>
             <div class="form-body">
               <div class="form-grille">
-                <div class="form-groupe"><label class="form-label">Commande 01 — titre</label><input type="text" class="form-ctrl" id="cs-bas_commande_01_titre"></div>
-                <div class="form-groupe"><label class="form-label">Commande 01 — texte</label><textarea class="form-ctrl" id="cs-bas_commande_01_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Commande 02 — titre</label><input type="text" class="form-ctrl" id="cs-bas_commande_02_titre"></div>
-                <div class="form-groupe"><label class="form-label">Commande 02 — texte</label><textarea class="form-ctrl" id="cs-bas_commande_02_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Commande 03 — titre</label><input type="text" class="form-ctrl" id="cs-bas_commande_03_titre"></div>
-                <div class="form-groupe"><label class="form-label">Commande 03 — texte</label><textarea class="form-ctrl" id="cs-bas_commande_03_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Commande 04 — titre</label><input type="text" class="form-ctrl" id="cs-bas_commande_04_titre"></div>
-                <div class="form-groupe"><label class="form-label">Commande 04 — texte</label><textarea class="form-ctrl" id="cs-bas_commande_04_texte" rows="2"></textarea></div>
-                <div class="form-groupe"><label class="form-label">Commande 05 — titre</label><input type="text" class="form-ctrl" id="cs-bas_commande_05_titre"></div>
-                <div class="form-groupe"><label class="form-label">Commande 05 — texte</label><textarea class="form-ctrl" id="cs-bas_commande_05_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Commande 01 — titre</label><input type="text" class="controle" id="cs-bas_commande_01_titre"></div>
+                <div class="form-groupe"><label class="libelle">Commande 01 — texte</label><textarea class="controle" id="cs-bas_commande_01_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Commande 02 — titre</label><input type="text" class="controle" id="cs-bas_commande_02_titre"></div>
+                <div class="form-groupe"><label class="libelle">Commande 02 — texte</label><textarea class="controle" id="cs-bas_commande_02_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Commande 03 — titre</label><input type="text" class="controle" id="cs-bas_commande_03_titre"></div>
+                <div class="form-groupe"><label class="libelle">Commande 03 — texte</label><textarea class="controle" id="cs-bas_commande_03_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Commande 04 — titre</label><input type="text" class="controle" id="cs-bas_commande_04_titre"></div>
+                <div class="form-groupe"><label class="libelle">Commande 04 — texte</label><textarea class="controle" id="cs-bas_commande_04_texte" rows="2"></textarea></div>
+                <div class="form-groupe"><label class="libelle">Commande 05 — titre</label><input type="text" class="controle" id="cs-bas_commande_05_titre"></div>
+                <div class="form-groupe"><label class="libelle">Commande 05 — texte</label><textarea class="controle" id="cs-bas_commande_05_texte" rows="2"></textarea></div>
               </div>
             </div>
           </div>
@@ -2777,7 +2777,7 @@
             <div class="page-entete-eyebrow">Validation des sources</div>
             <div class="page-entete-titre">Ingrédients <em>INCI</em></div>
           </div>
-          <button class="bouton bouton-petit bouton-contour cache" id="btn-retour-recette" onclick="retourRecetteDepuisInci()">← Retour à la recette</button>
+          <button class="boutons boutons-petit boutons-contour cache" id="btn-retour-recette" onclick="retourRecetteDepuisInci()">← Retour à la recette</button>
         </div>
         <div class="msg-zone" id="msg-inci"></div>
         <div class="filtres-bar" id="inci-filtres">
@@ -2795,7 +2795,7 @@
           <div class="filtres-ligne">
             <span class="filtre-label">Recherche</span>
             <div class="champ-avec-reset">
-              <input type="text" class="form-ctrl" id="inci-recherche" placeholder="Nom d'ingrédient…" oninput="inciAppliquerFiltres()">
+              <input type="text" class="controle" id="inci-recherche" placeholder="Nom d'ingrédient…" oninput="inciAppliquerFiltres()">
               <button class="btn-reset-champ" onclick="document.getElementById('inci-recherche').value='';inciAppliquerFiltres()">✕</button>
             </div>
           </div>
@@ -2818,22 +2818,22 @@
             <div class="page-entete-eyebrow">Gestion des rabais</div>
             <div class="page-entete-titre">Promotions</div>
           </div>
-          <button class="bouton" onclick="ouvrirFormPromotion()">+ Nouvelle promotion</button>
+          <button class="boutons" onclick="ouvrirFormPromotion()">+ Nouvelle promotion</button>
         </div>
         <div class="msg-zone" id="msg-promotions"></div>
 
         <div id="form-promotion" class="cache">
           <div class="form-panel visible">
             <div class="form-panel-header">
-              <span class="form-panel-titre" id="form-promotion-titre">Nouvelle promotion</span>
-              <button class="btn-fermer-panneau" onclick="fermerFormPromotion()">✕</button>
+              <span class="titre" id="form-promotion-titre">Nouvelle promotion</span>
+              <button class="boutons-fermer" onclick="fermerFormPromotion()">✕</button>
             </div>
             <div class="form-body">
               <input type="hidden" id="fp-id">
               <div class="form-grille">
                 <div class="form-groupe">
-                  <label class="form-label">Type</label>
-                  <select class="form-ctrl" id="fp-type" onchange="fpMettreAJourChamps()">
+                  <label class="libelle">Type</label>
+                  <select class="controle" id="fp-type" onchange="fpMettreAJourChamps()">
                     <option value="">— Choisir —</option>
                     <option value="qte_produit">Quantité même produit</option>
                     <option value="qte_panier">Quantité panier total</option>
@@ -2842,35 +2842,35 @@
                   </select>
                 </div>
                 <div class="form-groupe" id="fp-groupe-famille">
-                  <label class="form-label">Famille</label>
-                  <select class="form-ctrl" id="fp-famille">
+                  <label class="libelle">Famille</label>
+                  <select class="controle" id="fp-famille">
                     <option value="">— Aucune —</option>
                   </select>
                 </div>
                 <div class="form-groupe col-plein">
-                  <label class="form-label">Nom</label>
-                  <input type="text" class="form-ctrl" id="fp-nom" placeholder="Ex: 5 savons = 0,25$ de rabais chacun">
+                  <label class="libelle">Nom</label>
+                  <input type="text" class="controle" id="fp-nom" placeholder="Ex: 5 savons = 0,25$ de rabais chacun">
                 </div>
                 <div class="form-groupe">
-                  <label class="form-label">Valeur</label>
-                  <input type="text" inputmode="decimal" class="form-ctrl" data-argent id="fp-valeur" placeholder="$ ou %">
+                  <label class="libelle">Valeur</label>
+                  <input type="text" inputmode="decimal" class="controle" data-argent id="fp-valeur" placeholder="$ ou %">
                 </div>
                 <div class="form-groupe" id="fp-groupe-qte">
-                  <label class="form-label">Quantité minimum</label>
-                  <input type="text" inputmode="numeric" class="form-ctrl" id="fp-quantite-min" placeholder="Ex: 5">
+                  <label class="libelle">Quantité minimum</label>
+                  <input type="text" inputmode="numeric" class="controle" id="fp-quantite-min" placeholder="Ex: 5">
                 </div>
                 <div class="form-groupe" id="fp-groupe-seuil">
-                  <label class="form-label">Seuil "Presque" (manque X)</label>
-                  <input type="text" inputmode="numeric" class="form-ctrl" id="fp-quantite-seuil" placeholder="Ex: 2">
+                  <label class="libelle">Seuil "Presque" (manque X)</label>
+                  <input type="text" inputmode="numeric" class="controle" id="fp-quantite-seuil" placeholder="Ex: 2">
                 </div>
               </div>
             </div>
           </div>
           <div class="form-panel bandeau visible">
             <div class="form-actions">
-              <button class="bouton bouton-rouge cache" id="fp-btn-supprimer" onclick="supprimerPromotionActive()">Supprimer</button>
-              <button class="bouton bouton-contour" onclick="fermerFormPromotion()">Annuler</button>
-              <button class="bouton" onclick="sauvegarderPromotion()">Enregistrer</button>
+              <button class="boutons boutons-rouge cache" id="fp-btn-supprimer" onclick="supprimerPromotionActive()">Supprimer</button>
+              <button class="boutons boutons-contour" onclick="fermerFormPromotion()">Annuler</button>
+              <button class="boutons" onclick="sauvegarderPromotion()">Enregistrer</button>
             </div>
           </div>
         </div>
@@ -2897,7 +2897,7 @@
       <div class="page-entete-eyebrow">Modifier le contenu du site public</div>
       <div class="page-entete-titre">Rédaction</div>
     </div>
-    <button class="bouton" onclick="redSauvegarder()">Enregistrer</button>
+    <button class="boutons" onclick="redSauvegarder()">Enregistrer</button>
   </div>
   <div class="msg-zone" id="msg-redaction"></div>
 
@@ -2940,7 +2940,7 @@
         <div class="red-section-label">HERO</div>
         <div class="bonne-section">
           <p class="hero-eyebrow red-editable" data-key="accueil_eyebrow" data-label="Accroche hero" onclick="redCliquer(this)"></p>
-          <div class="bouton" style="margin-top:12px;cursor:default;display:inline-flex">
+          <div class="boutons" style="margin-top:12px;cursor:default;display:inline-flex">
             <span class="red-editable" data-key="accueil_cta" data-label="Texte du bouton CTA" onclick="redCliquer(this);event.stopPropagation()"></span>
           </div>
           <div class="hero-stats" style="margin-top:16px">
@@ -3407,8 +3407,8 @@
 			</div>
 			
 					<div class="form-actions">
-				<button class="bouton bouton-contour" onclick="chargerMediatheque()">↺ Rafraîchir</button>
-<button class="bouton" onclick="ouvrirModalAjouterPhoto()">+ Ajouter</button>
+				<button class="boutons boutons-contour" onclick="chargerMediatheque()">↺ Rafraîchir</button>
+<button class="boutons" onclick="ouvrirModalAjouterPhoto()">+ Ajouter</button>
 			</div>
 
 		</div>
@@ -3429,10 +3429,10 @@
       <div class="page-entete-titre">Catalogue <em>PDF</em></div>
     </div>
     <div class="form-actions">
-      <button class="bouton bouton-contour" onclick="cbOuvrirVueLecture()">👁 Vue lecture</button>
+      <button class="boutons boutons-contour" onclick="cbOuvrirVueLecture()">👁 Vue lecture</button>
       
-      <button class="bouton bouton-contour" onclick="cbImprimerMaison()">🖨 Imprimer maison</button>
-<button class="bouton" onclick="cbImprimerCatalogue()">📄 Imprimer catalogue</button>
+      <button class="boutons boutons-contour" onclick="cbImprimerMaison()">🖨 Imprimer maison</button>
+<button class="boutons" onclick="cbImprimerCatalogue()">📄 Imprimer catalogue</button>
 	  <span id="cb-save-indicator" style="font-size:12px;margin-left:10px"></span>
     </div>
   </div>
@@ -3466,20 +3466,20 @@
     <div class="cb-canvas-zone">
 
       <div class="cb-canvas-toolbar">
-        <input class="form-ctrl" id="cb-page-nom" style="width:150px;font-size:13px" placeholder="Nom de la page" oninput="cbRenommerPage(this.value)">
-        <select class="form-ctrl" id="cb-page-collection" style="font-size:13px;max-width:160px" onchange="cbAssignerCollection(this.value)">
+        <input class="controle" id="cb-page-nom" style="width:150px;font-size:13px" placeholder="Nom de la page" oninput="cbRenommerPage(this.value)">
+        <select class="controle" id="cb-page-collection" style="font-size:13px;max-width:160px" onchange="cbAssignerCollection(this.value)">
           <option value="">— Collection —</option>
         </select>
-        <button class="bouton bouton-petit" id="cb-btn-tdm" onclick="cbGenererTDMPage()" style="display:none">📋 TDM</button>
+        <button class="boutons boutons-petit" id="cb-btn-tdm" onclick="cbGenererTDMPage()" style="display:none">📋 TDM</button>
         <div style="flex:1"></div>
         <input type="range" id="cb-zoom-slider" min="30" max="120" value="70" oninput="cbAppliquerZoom(this.value)" style="width:100px">
         <span id="cb-zoom-label" style="font-size:12px;width:36px">70%</span>
-        <button class="bouton bouton-petit bouton-contour" id="cb-btn-monter" onclick="cbMonterBloc()" style="display:none" title="Monter le bloc">↑</button>
-        <button class="bouton bouton-petit bouton-contour" id="cb-btn-descendre" onclick="cbDescendreBloc()" style="display:none" title="Descendre le bloc">↓</button>
-        <button class="bouton bouton-petit bouton-contour" id="cb-btn-copier" onclick="cbCopierBloc()" style="display:none">⧉ Copier</button>
-        <button class="bouton bouton-petit bouton-contour" id="cb-btn-coller" onclick="cbCollerBloc()" style="display:none">⧉ Coller</button>
-        <button class="bouton bouton-petit bouton-rouge" id="cb-btn-supprimer-bloc" onclick="cbSupprimerBlocSelectionne()" style="display:none">🗑 Bloc</button>
-        <button class="bouton bouton-petit bouton-rouge" onclick="cbSupprimerPage()">🗑 Page</button>
+        <button class="boutons boutons-petit boutons-contour" id="cb-btn-monter" onclick="cbMonterBloc()" style="display:none" title="Monter le bloc">↑</button>
+        <button class="boutons boutons-petit boutons-contour" id="cb-btn-descendre" onclick="cbDescendreBloc()" style="display:none" title="Descendre le bloc">↓</button>
+        <button class="boutons boutons-petit boutons-contour" id="cb-btn-copier" onclick="cbCopierBloc()" style="display:none">⧉ Copier</button>
+        <button class="boutons boutons-petit boutons-contour" id="cb-btn-coller" onclick="cbCollerBloc()" style="display:none">⧉ Coller</button>
+        <button class="boutons boutons-petit boutons-rouge" id="cb-btn-supprimer-bloc" onclick="cbSupprimerBlocSelectionne()" style="display:none">🗑 Bloc</button>
+        <button class="boutons boutons-petit boutons-rouge" onclick="cbSupprimerPage()">🗑 Page</button>
         
       </div>
 
@@ -3517,8 +3517,8 @@
 
        <!-- Onglet source en premier -->
         <div class="form-groupe">
-          <label class="form-label">Onglet source</label>
-          <select class="form-ctrl" id="cb-src-sheet" onchange="cbOnChangeSheet()">
+          <label class="libelle">Onglet source</label>
+          <select class="controle" id="cb-src-sheet" onchange="cbOnChangeSheet()">
             <option value="">— Choisir —</option>
             <option value="Collections_v2">Collections</option>
             <option value="Gammes_v2">Gammes</option>
@@ -3532,32 +3532,32 @@
 
         <!-- Filtres optionnels -->
         <div class="form-groupe" id="cb-src-col-groupe" style="display:none">
-          <label class="form-label">Collection (filtre)</label>
-          <select class="form-ctrl" id="cb-src-col" onchange="cbOnChangeCollection()">
+          <label class="libelle">Collection (filtre)</label>
+          <select class="controle" id="cb-src-col" onchange="cbOnChangeCollection()">
             <option value="">— Toutes —</option>
           </select>
         </div>
         <div class="form-groupe" id="cb-src-gam-groupe" style="display:none">
-          <label class="form-label">Gamme (filtre)</label>
-          <select class="form-ctrl" id="cb-src-gam" onchange="cbOnChangeGamme()">
+          <label class="libelle">Gamme (filtre)</label>
+          <select class="controle" id="cb-src-gam" onchange="cbOnChangeGamme()">
             <option value="">— Toutes —</option>
           </select>
         </div>
         <div class="form-groupe" id="cb-src-fam-groupe" style="display:none">
-          <label class="form-label">Famille (filtre)</label>
-          <select class="form-ctrl" id="cb-src-fam" onchange="cbOnChangeFamille()">
+          <label class="libelle">Famille (filtre)</label>
+          <select class="controle" id="cb-src-fam" onchange="cbOnChangeFamille()">
             <option value="">— Toutes —</option>
           </select>
         </div>
 
         <!-- Item + Champ -->
         <div class="form-groupe" id="cb-src-id-groupe" style="display:none">
-          <label class="form-label">Item</label>
-          <select class="form-ctrl" id="cb-src-id" onchange="cbOnChangeId()"></select>
+          <label class="libelle">Item</label>
+          <select class="controle" id="cb-src-id" onchange="cbOnChangeId()"></select>
         </div>
         <div class="form-groupe" id="cb-src-field-groupe" style="display:none">
-          <label class="form-label">Champ</label>
-          <select class="form-ctrl" id="cb-src-field" onchange="cbOnChangeField()"></select>
+          <label class="libelle">Champ</label>
+          <select class="controle" id="cb-src-field" onchange="cbOnChangeField()"></select>
         </div>
         <div id="cb-apercu-zone" style="display:none;background:#f8f8f8;border-radius:6px;padding:10px;margin-bottom:12px;font-size:12px;color:#444;max-height:100px;overflow:auto">
           <div style="font-size:9px;color:#aaa;font-weight:700;margin-bottom:4px;letter-spacing:.5px">APERÇU</div>
@@ -3586,10 +3586,10 @@
         <div style="border-top:1px solid #f0f0f0;padding-top:12px;margin-top:4px">
           <div style="font-size:10px;font-weight:700;color:#888;margin-bottom:8px;letter-spacing:.5px">DIMENSIONS</div>
           <div class="form-grille">
-            <div class="form-groupe"><label class="form-label">Larg.</label><input type="number" class="form-ctrl" id="cb-dim-w" oninput="cbUpdateDim()"></div>
-            <div class="form-groupe"><label class="form-label">Haut.</label><input type="number" class="form-ctrl" id="cb-dim-h" oninput="cbUpdateDim()"></div>
-            <div class="form-groupe"><label class="form-label">X</label><input type="number" class="form-ctrl" id="cb-dim-x" oninput="cbUpdateDim()"></div>
-            <div class="form-groupe"><label class="form-label">Y</label><input type="number" class="form-ctrl" id="cb-dim-y" oninput="cbUpdateDim()"></div>
+            <div class="form-groupe"><label class="libelle">Larg.</label><input type="number" class="controle" id="cb-dim-w" oninput="cbUpdateDim()"></div>
+            <div class="form-groupe"><label class="libelle">Haut.</label><input type="number" class="controle" id="cb-dim-h" oninput="cbUpdateDim()"></div>
+            <div class="form-groupe"><label class="libelle">X</label><input type="number" class="controle" id="cb-dim-x" oninput="cbUpdateDim()"></div>
+            <div class="form-groupe"><label class="libelle">Y</label><input type="number" class="controle" id="cb-dim-y" oninput="cbUpdateDim()"></div>
           </div>
         </div>
 
@@ -3597,8 +3597,8 @@
         <div id="cb-typo-zone" style="border-top:1px solid #f0f0f0;padding-top:12px;margin-top:4px;display:none">
           <div style="font-size:10px;font-weight:700;color:#888;margin-bottom:8px;letter-spacing:.5px">TYPOGRAPHIE</div>
           <div class="form-groupe">
-            <label class="form-label">Police</label>
-            <select class="form-ctrl" id="cb-typo-police" onchange="cbUpdateTypo()">
+            <label class="libelle">Police</label>
+            <select class="controle" id="cb-typo-police" onchange="cbUpdateTypo()">
               <option value="DM Sans">DM Sans</option>
               <option value="Playfair Display">Playfair Display</option>
               <option value="Birthstone">Birthstone</option>
@@ -3606,12 +3606,12 @@
           </div>
           <div class="form-grille">
             <div class="form-groupe">
-              <label class="form-label">Taille</label>
-              <input type="number" class="form-ctrl" id="cb-typo-size" oninput="cbUpdateTypo()">
+              <label class="libelle">Taille</label>
+              <input type="number" class="controle" id="cb-typo-size" oninput="cbUpdateTypo()">
             </div>
             <div class="form-groupe">
-              <label class="form-label">Couleur</label>
-              <input type="color" class="form-ctrl" id="cb-typo-couleur" oninput="cbUpdateTypo()" style="padding:2px;height:36px">
+              <label class="libelle">Couleur</label>
+              <input type="color" class="controle" id="cb-typo-couleur" oninput="cbUpdateTypo()" style="padding:2px;height:36px">
             </div>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">
@@ -3624,13 +3624,13 @@
             <div onclick="cbSetCouleurTexte('#333333')" title="Logo" style="width:22px;height:22px;border-radius:50%;background:#333333;cursor:pointer;border:2px solid #fff;box-shadow:0 0 0 1px #ccc"></div>
           </div>
           <div style="display:flex;gap:8px;margin-top:6px">
-            <button class="bouton bouton-petit" id="cb-typo-bold-btn" onclick="cbToggleBold()" style="font-weight:bold;flex:1">G</button>
-            <button class="bouton bouton-petit" id="cb-typo-italic-btn" onclick="cbToggleItalic()" style="font-style:italic;flex:1">I</button>
+            <button class="boutons boutons-petit" id="cb-typo-bold-btn" onclick="cbToggleBold()" style="font-weight:bold;flex:1">G</button>
+            <button class="boutons boutons-petit" id="cb-typo-italic-btn" onclick="cbToggleItalic()" style="font-style:italic;flex:1">I</button>
           </div>
           <div style="display:flex;gap:8px;margin-top:6px">
-            <button class="bouton bouton-petit" id="cb-typo-left-btn" onclick="cbSetAlign('left')" style="flex:1">⬅</button>
-            <button class="bouton bouton-petit" id="cb-typo-center-btn" onclick="cbSetAlign('center')" style="flex:1">☰</button>
-            <button class="bouton bouton-petit" id="cb-typo-right-btn" onclick="cbSetAlign('right')" style="flex:1">➡</button>
+            <button class="boutons boutons-petit" id="cb-typo-left-btn" onclick="cbSetAlign('left')" style="flex:1">⬅</button>
+            <button class="boutons boutons-petit" id="cb-typo-center-btn" onclick="cbSetAlign('center')" style="flex:1">☰</button>
+            <button class="boutons boutons-petit" id="cb-typo-right-btn" onclick="cbSetAlign('right')" style="flex:1">➡</button>
           </div>
         </div>
 
@@ -3676,21 +3676,21 @@
 </div><!-- /section-catalogue-builder -->
 
 <!-- VUE LECTURE -->
-<div class="modal-admin-overlay" id="modal-cb-nouvelle-page" style="display:none">
-  <div class="modal-admin">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Nouvelle page</div>
+<div class="voile" id="modal-cb-nouvelle-page" style="display:none">
+  <div class="modale">
+    <div class="modale-entete">
+      <div class="titre">Nouvelle page</div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-groupe">
-        <label class="form-label" id="modal-np-texte"></label>
-        <input type="number" id="modal-np-input" class="form-ctrl" min="0">
+        <label class="libelle" id="modal-np-texte"></label>
+        <input type="number" id="modal-np-input" class="controle" min="0">
       </div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions">
-        <button class="bouton bouton-contour" onclick="document.getElementById('modal-cb-nouvelle-page').style.display='none'">Annuler</button>
-        <button class="bouton" onclick="cbConfirmerNouvellePage()">OK</button>
+        <button class="boutons boutons-contour" onclick="document.getElementById('modal-cb-nouvelle-page').style.display='none'">Annuler</button>
+        <button class="boutons" onclick="cbConfirmerNouvellePage()">OK</button>
       </div>
     </div>
   </div>
@@ -3715,38 +3715,38 @@
     <div class="connexion-boite">
       <img src="https://res.cloudinary.com/dfasrauyy/image/upload/v1779274322/Logofinal_kphpp9.png" alt="Univers Caresse" class="connexion-logo">
       <h2 class="connexion-titre">Administration</h2>
-  <input type="password" id="input-mdp-admin" class="form-ctrl">
+  <input type="password" id="input-mdp-admin" class="controle">
       <p id="erreur-mdp-admin" class="connexion-erreur"></p>
-      <button class="bouton" onclick="validerConnexionAdmin()">Entrer</button>
+      <button class="boutons" onclick="validerConnexionAdmin()">Entrer</button>
     </div>
   </div>
 
-<div class="modal-admin-overlay" id="modal-facture">
-          <div class="modal-admin">
-            <div class="modal-admin-header">
+<div class="voile" id="modal-facture">
+          <div class="modale">
+            <div class="modale-entete">
               <div>
-                <div class="modal-admin-titre" id="modal-facture-titre">Facture</div>
-                <div class="modal-admin-info" id="modal-facture-info"></div>
+                <div class="titre" id="modal-facture-titre">Facture</div>
+                <div class="modale-info" id="modal-facture-info"></div>
               </div>
-              <button class="bouton bouton-petit bouton-contour" onclick="fermerModalFacture()" title="Fermer">✕</button>
+              <button class="boutons boutons-petit boutons-contour" onclick="fermerModalFacture()" title="Fermer">✕</button>
             </div>
-            <div class="modal-admin-body">
+            <div class="modale-corps">
               <div class="chargement cache" id="loading-detail-facture"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
               <div id="contenu-detail-facture"></div>
             </div>
           </div>
         </div>
 		
- <div class="modal-admin-overlay" id="modal-facture-vente">
-  <div class="modal-admin" style="max-width:600px">
-    <div class="modal-admin-header">
+ <div class="voile" id="modal-facture-vente">
+  <div class="modale" style="max-width:600px">
+    <div class="modale-entete">
       <div>
-        <div class="modal-admin-titre" id="modal-fv-numero"></div>
+        <div class="titre" id="modal-fv-numero"></div>
       </div>
-      <button class="btn-fermer-panneau-vert" onclick="fermerApercuFacture()">✕</button>
+      <button class="boutons-fermer" onclick="fermerApercuFacture()">✕</button>
     </div>
-    <div class="modal-admin-body" id="modal-fv-contenu"></div>
-    <div class="modal-admin-body">
+    <div class="modale-corps" id="modal-fv-contenu"></div>
+    <div class="modale-corps">
       <div class="form-actions-vertical" id="fv-boutons">
   <div id="fv-spinner" class="cache" style="text-align:center;padding:16px">
     <span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>
@@ -3754,27 +3754,27 @@
   </div>
   
 <div id="fv-boutons-paiement" class="fv-boutons-paiement">
-  <button class="bouton bouton-plein-largeur fv-btn-square" id="btn-payer-square" onclick="payerParSquare()">Payer par Square</button>
-  <button class="bouton bouton-plein-largeur fv-btn-comptant" onclick="finaliserVente('argent')">Comptant</button>
-  <button class="bouton bouton-plein-largeur fv-btn-plus-tard" onclick="finaliserVente('plus-tard')">Payer plus tard</button>
-  <button class="bouton bouton-plein-largeur fv-btn-square-manuel" onclick="finaliserVente('square-manuel')">Square manuel</button>
+  <button class="boutons boutons-pleine-largeur fv-btn-square" id="btn-payer-square" onclick="payerParSquare()">Payer par Square</button>
+  <button class="boutons boutons-pleine-largeur fv-btn-comptant" onclick="finaliserVente('argent')">Comptant</button>
+  <button class="boutons boutons-pleine-largeur fv-btn-plus-tard" onclick="finaliserVente('plus-tard')">Payer plus tard</button>
+  <button class="boutons boutons-pleine-largeur fv-btn-square-manuel" onclick="finaliserVente('square-manuel')">Square manuel</button>
 </div>
 <div class="separateur2"></div>
 
 
 
 <div class="form-groupe" id="fv-groupe-courriel">
-  <label class="form-label">Courriel</label>
-  <input type="text" inputmode="email" class="form-ctrl" id="fv-courriel" placeholder="Courriel">
+  <label class="libelle">Courriel</label>
+  <input type="text" inputmode="email" class="controle" id="fv-courriel" placeholder="Courriel">
 </div>
 <div class="form-groupe" id="fv-groupe-telephone">
-  <label class="form-label">Téléphone</label>
-  <input type="text" inputmode="tel" class="form-ctrl" id="fv-telephone" placeholder="Téléphone">
+  <label class="libelle">Téléphone</label>
+  <input type="text" inputmode="tel" class="controle" id="fv-telephone" placeholder="Téléphone">
 </div>
 <div id="fv-boutons-impression" class="fv-boutons-impression">
-  <button class="bouton fv-btn-imprimer" id="btn-fv-imprimer" onclick="imprimerFacture(this.closest('.modal-admin-overlay').dataset.venId)">Imprimer</button>
-  <button class="bouton fv-btn-courriel" id="btn-fv-courriel" onclick="envoyerFactureCourriel(this.closest('.modal-admin-overlay').dataset.venId)">Courriel</button>
-  <button class="bouton fv-btn-texto" id="btn-fv-texto" onclick="envoyerFactureTexto(this.closest('.modal-admin-overlay').dataset.venId)">Texto</button>
+  <button class="boutons fv-btn-imprimer" id="btn-fv-imprimer" onclick="imprimerFacture(this.closest('.voile').dataset.venId)">Imprimer</button>
+  <button class="boutons fv-btn-courriel" id="btn-fv-courriel" onclick="envoyerFactureCourriel(this.closest('.voile').dataset.venId)">Courriel</button>
+  <button class="boutons fv-btn-texto" id="btn-fv-texto" onclick="envoyerFactureTexto(this.closest('.voile').dataset.venId)">Texto</button>
 </div>
 
 
@@ -3783,130 +3783,130 @@
   </div>
 </div>
 
-<div class="modal-admin-overlay" id="modal-mode-paiement-cmd">
-  <div class="modal-admin" style="max-width:400px">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Comment la cliente a-t-elle payé?</div>
+<div class="voile" id="modal-mode-paiement-cmd">
+  <div class="modale" style="max-width:400px">
+    <div class="modale-entete">
+      <div class="titre">Comment la cliente a-t-elle payé?</div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions-vertical">
-        <button class="bouton bouton-plein-largeur fv-btn-square" onclick="confirmerPaiementCommande('square')">Square (carte)</button>
-        <button class="bouton bouton-plein-largeur fv-btn-plus-tard" onclick="confirmerPaiementCommande('interac')">Virement Interac</button>
-        <button class="bouton bouton-plein-largeur fv-btn-comptant" onclick="confirmerPaiementCommande('argent')">Comptant</button>
-        <button class="bouton bouton-plein-largeur bouton-contour" onclick="fermerModalModePaiementCmd()">Annuler</button>
+        <button class="boutons boutons-pleine-largeur fv-btn-square" onclick="confirmerPaiementCommande('square')">Square (carte)</button>
+        <button class="boutons boutons-pleine-largeur fv-btn-plus-tard" onclick="confirmerPaiementCommande('interac')">Virement Interac</button>
+        <button class="boutons boutons-pleine-largeur fv-btn-comptant" onclick="confirmerPaiementCommande('argent')">Comptant</button>
+        <button class="boutons boutons-pleine-largeur boutons-contour" onclick="fermerModalModePaiementCmd()">Annuler</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal-admin-overlay" id="modal-apercu-proposition">
-  <div class="modal-admin" style="max-width:600px">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Aperçu de la proposition</div>
-      <button class="btn-fermer-panneau" onclick="fermerApercuProposition()">✕</button>
+<div class="voile" id="modal-apercu-proposition">
+  <div class="modale" style="max-width:600px">
+    <div class="modale-entete">
+      <div class="titre">Aperçu de la proposition</div>
+      <button class="boutons-fermer" onclick="fermerApercuProposition()">✕</button>
     </div>
-    <div class="modal-admin-body" id="modal-apercu-proposition-contenu"></div>
-    <div class="modal-admin-body">
+    <div class="modale-corps" id="modal-apercu-proposition-contenu"></div>
+    <div class="modale-corps">
       <div class="form-actions">
-        <button class="bouton bouton-contour" onclick="fermerApercuProposition()">Modifier</button>
-        <button class="bouton bouton-or" onclick="envoyerPropositionV3()">Envoyer au client</button>
+        <button class="boutons boutons-contour" onclick="fermerApercuProposition()">Modifier</button>
+        <button class="boutons" onclick="envoyerPropositionV3()">Envoyer au client</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal-admin-overlay" id="modal-square-confirmation">
-  <div class="modal-admin" style="max-width:400px">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Paiement Square complété?</div>
+<div class="voile" id="modal-square-confirmation">
+  <div class="modale" style="max-width:400px">
+    <div class="modale-entete">
+      <div class="titre">Paiement Square complété?</div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <p style="text-align:center;font-family:'DM Sans',sans-serif;color:var(--gris);margin-bottom:20px">Confirmer manuellement le résultat du paiement Square</p>
       <div class="form-actions-vertical">
-        <button class="bouton bouton-plein-largeur fv-btn-comptant" onclick="confirmerPaiementSquareManuel('oui')">OUI — paiement reçu</button>
-        <button class="bouton bouton-plein-largeur bouton-rouge" onclick="confirmerPaiementSquareManuel('non')">NON — annuler</button>
+        <button class="boutons boutons-pleine-largeur fv-btn-comptant" onclick="confirmerPaiementSquareManuel('oui')">OUI — paiement reçu</button>
+        <button class="boutons boutons-pleine-largeur boutons-rouge" onclick="confirmerPaiementSquareManuel('non')">NON — annuler</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal-admin-overlay" id="modal-apres-vente">
-  <div class="modal-admin" style="max-width:400px">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Vente enregistrée ✅</div>
+<div class="voile" id="modal-apres-vente">
+  <div class="modale" style="max-width:400px">
+    <div class="modale-entete">
+      <div class="titre">Vente enregistrée ✅</div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-groupe">
-        <label class="form-label">Courriel</label>
-        <input type="text" inputmode="email" class="form-ctrl" id="apv-courriel" placeholder="Courriel">
+        <label class="libelle">Courriel</label>
+        <input type="text" inputmode="email" class="controle" id="apv-courriel" placeholder="Courriel">
       </div>
       <div class="form-groupe">
-        <label class="form-label">Téléphone</label>
-        <input type="text" inputmode="tel" class="form-ctrl" id="apv-telephone" placeholder="Téléphone">
+        <label class="libelle">Téléphone</label>
+        <input type="text" inputmode="tel" class="controle" id="apv-telephone" placeholder="Téléphone">
       </div>
       <div class="form-groupe">
-        <label class="form-label"><input type="checkbox" id="apv-infolettre"> Autorisation infolettre</label>
+        <label class="libelle"><input type="checkbox" id="apv-infolettre"> Autorisation infolettre</label>
       </div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="apv-boutons">
-        <button class="bouton bouton-plein-largeur fv-btn-texto" onclick="envoyerFactureTexto(this.closest('.modal-admin-overlay').dataset.venId)">Envoyer par texto</button>
-        <button class="bouton bouton-plein-largeur fv-btn-courriel" onclick="envoyerFactureCourriel(this.closest('.modal-admin-overlay').dataset.venId)">Envoyer par courriel</button>
-        <button class="bouton bouton-plein-largeur fv-btn-imprimer" onclick="imprimerFacture(this.closest('.modal-admin-overlay').dataset.venId)">Imprimer / PDF</button>
-        <button class="bouton bouton-plein-largeur fv-btn-ne-pas-envoyer" onclick="fermerModalApresVente()">Ne pas envoyer</button>
+        <button class="boutons boutons-pleine-largeur fv-btn-texto" onclick="envoyerFactureTexto(this.closest('.voile').dataset.venId)">Envoyer par texto</button>
+        <button class="boutons boutons-pleine-largeur fv-btn-courriel" onclick="envoyerFactureCourriel(this.closest('.voile').dataset.venId)">Envoyer par courriel</button>
+        <button class="boutons boutons-pleine-largeur fv-btn-imprimer" onclick="imprimerFacture(this.closest('.voile').dataset.venId)">Imprimer / PDF</button>
+        <button class="boutons boutons-pleine-largeur fv-btn-ne-pas-envoyer" onclick="fermerModalApresVente()">Ne pas envoyer</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal-admin-overlay" id="modal-confirm">
+<div class="voile" id="modal-confirm">
 
-    <div class="modal-admin">
-      <div class="modal-admin-header">
-        <div class="modal-admin-titre" id="modal-confirm-message"></div>
+    <div class="modale">
+      <div class="modale-entete">
+        <div class="titre" id="modal-confirm-message"></div>
       </div>
-      <div class="modal-admin-body" style="display:flex;gap:12px;justify-content:flex-end;padding:16px">
-        <button class="bouton bouton-petit bouton-contour" onclick="fermerModalConfirm()">Annuler</button>
-        <button class="bouton bouton-petit bouton-rouge" id="modal-confirm-btn">Confirmer</button>
+      <div class="modale-corps" style="display:flex;gap:12px;justify-content:flex-end;padding:16px">
+        <button class="boutons boutons-petit boutons-contour" onclick="fermerModalConfirm()">Annuler</button>
+        <button class="boutons boutons-petit boutons-rouge" id="modal-confirm-btn">Confirmer</button>
       </div>
     </div>
   </div>
   
-<div class="modal-admin-overlay" id="modal-nom-uc">
-    <div class="modal-admin">
-      <div class="modal-admin-header">
-        <div class="modal-admin-titre">Nouveau nom UC</div>
+<div class="voile" id="modal-nom-uc">
+    <div class="modale">
+      <div class="modale-entete">
+        <div class="titre">Nouveau nom UC</div>
       </div>
-      <div class="modal-admin-body">
+      <div class="modale-corps">
         <div class="form-groupe">
-          <label class="form-label">Nom UC</label>
-          <input type="text" class="form-ctrl" id="modal-nom-uc-valeur" placeholder="Ex: Huile de coco">
+          <label class="libelle">Nom UC</label>
+          <input type="text" class="controle" id="modal-nom-uc-valeur" placeholder="Ex: Huile de coco">
         </div>
       </div>
-      <div class="modal-admin-body">
+      <div class="modale-corps">
         <div class="form-actions">
-          <button class="bouton bouton-petit bouton-contour" onclick="fermerModalNomUC()">Annuler</button>
-          <button class="bouton bouton-petit" onclick="confirmerModalNomUC()">Ajouter</button>
+          <button class="boutons boutons-petit boutons-contour" onclick="fermerModalNomUC()">Annuler</button>
+          <button class="boutons boutons-petit" onclick="confirmerModalNomUC()">Ajouter</button>
         </div>
       </div>
     </div>
   </div>
 
-<div class="modal-admin-overlay" id="modal-ajouter-photo">
-  <div class="modal-admin">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Ajouter des photos</div>
-      <button class="btn-fermer-panneau" onclick="fermerModalAjouterPhoto()">✕</button>
+<div class="voile" id="modal-ajouter-photo">
+  <div class="modale">
+    <div class="modale-entete">
+      <div class="titre">Ajouter des photos</div>
+      <button class="boutons-fermer" onclick="fermerModalAjouterPhoto()">✕</button>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-groupe">
-        <label class="form-label">Photos (1 ou 2)</label>
-        <input type="file" class="form-ctrl" id="ajout-fichiers" accept="image/*" multiple onchange="ajoutApercu()">
+        <label class="libelle">Photos (1 ou 2)</label>
+        <input type="file" class="controle" id="ajout-fichiers" accept="image/*" multiple onchange="ajoutApercu()">
       </div>
       <div id="ajout-previews" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:12px"></div>
       <div class="form-groupe" style="margin-top:16px">
-        <label class="form-label">Dossier</label>
-        <select class="form-ctrl" id="ajout-dossier" onchange="peuplerSousDossiersAjout()">
+        <label class="libelle">Dossier</label>
+        <select class="controle" id="ajout-dossier" onchange="peuplerSousDossiersAjout()">
           <option value="01Saponica">01Saponica</option>
           <option value="02petitnuage">02petitnuage</option>
           <option value="03Caprin">03Caprin</option>
@@ -3922,41 +3922,41 @@
         </select>
       </div>
       <div class="form-groupe" style="margin-top:16px">
-        <label class="form-label">Sous-dossier (optionnel)</label>
-        <select class="form-ctrl" id="ajout-sous-dossier" onchange="ajoutSousDossierChange()">
+        <label class="libelle">Sous-dossier (optionnel)</label>
+        <select class="controle" id="ajout-sous-dossier" onchange="ajoutSousDossierChange()">
           <option value="">Aucun</option>
           <option value="__nouveau__">+ Nouveau sous-dossier…</option>
         </select>
-        <input type="text" class="form-ctrl cache" id="ajout-sous-dossier-nouveau" placeholder="Nom du nouveau sous-dossier" style="margin-top:8px">
+        <input type="text" class="controle cache" id="ajout-sous-dossier-nouveau" placeholder="Nom du nouveau sous-dossier" style="margin-top:8px">
       </div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions">
-        <button class="bouton bouton-contour" onclick="fermerModalAjouterPhoto()">Annuler</button>
-        <button class="bouton" id="ajout-btn-envoyer" onclick="envoyerPhotos()">Envoyer</button>
+        <button class="boutons boutons-contour" onclick="fermerModalAjouterPhoto()">Annuler</button>
+        <button class="boutons" id="ajout-btn-envoyer" onclick="envoyerPhotos()">Envoyer</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal-admin-overlay" id="modal-mediatheque">
-  <div class="modal-admin modal-mediatheque-contenu">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Médiathèque</div>
-      <button class="btn-fermer-panneau" onclick="fermerModalMediatheque()" title="Fermer">✕</button>
+<div class="voile" id="modal-mediatheque">
+  <div class="modale modal-mediatheque-contenu">
+    <div class="modale-entete">
+      <div class="titre">Médiathèque</div>
+      <button class="boutons-fermer" onclick="fermerModalMediatheque()" title="Fermer">✕</button>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="filtres-bar" style="flex-direction:column;align-items:stretch;gap:8px">
         <div id="med-modal-filtres-n2" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
         <div id="med-modal-filtres-n3" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
-        <input type="text" class="form-ctrl filtre-recherche" id="mediatheque-filtre-nom" oninput="filtrerMediatheque()" placeholder="Rechercher par nom">
+        <input type="text" class="controle filtre-recherche" id="mediatheque-filtre-nom" oninput="filtrerMediatheque()" placeholder="Rechercher par nom">
       </div>
       <div id="mediatheque-grille" class="mediatheque-grille"></div>
       <div class="chargement cache" id="mediatheque-chargement"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions">
-        <button class="bouton bouton-petit bouton-contour" onclick="fermerModalMediatheque()">Annuler</button>
+        <button class="boutons boutons-petit boutons-contour" onclick="fermerModalMediatheque()">Annuler</button>
       </div>
     </div>
   </div>
@@ -3988,71 +3988,71 @@
 <script src="../js/admin-comptabilite.js"></script>
 <script src="../js/admin-journal.js"></script>
 
-<div class="modal-admin-overlay" id="modal-ref-saisie">
-  <div class="modal-admin">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre" id="modal-ref-saisie-titre">Nouvel outil</div>
-      <button class="btn-fermer-panneau" onclick="refFermerModalSaisie()">✕</button>
+<div class="voile" id="modal-ref-saisie">
+  <div class="modale">
+    <div class="modale-entete">
+      <div class="titre" id="modal-ref-saisie-titre">Nouvel outil</div>
+      <button class="boutons-fermer" onclick="refFermerModalSaisie()">✕</button>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-groupe">
-        <label class="form-label" id="modal-ref-saisie-label">Nom</label>
-        <input type="text" class="form-ctrl" id="modal-ref-saisie-valeur" placeholder="">
+        <label class="libelle" id="modal-ref-saisie-label">Nom</label>
+        <input type="text" class="controle" id="modal-ref-saisie-valeur" placeholder="">
       </div>
       <div class="form-groupe" id="modal-ref-saisie-lien-groupe" style="display:none">
-        <label class="form-label">Lien</label>
-        <input type="text" class="form-ctrl" id="modal-ref-saisie-lien" placeholder="https://...">
+        <label class="libelle">Lien</label>
+        <input type="text" class="controle" id="modal-ref-saisie-lien" placeholder="https://...">
       </div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions">
-        <button class="bouton bouton-petit bouton-contour" onclick="refFermerModalSaisie()">Annuler</button>
-        <button class="bouton bouton-petit" id="modal-ref-saisie-btn-ok" onclick="refConfirmerModalSaisie()">Confirmer</button>
+        <button class="boutons boutons-petit boutons-contour" onclick="refFermerModalSaisie()">Annuler</button>
+        <button class="boutons boutons-petit" id="modal-ref-saisie-btn-ok" onclick="refConfirmerModalSaisie()">Confirmer</button>
       </div>
     </div>
   </div>
 </div>
 
-<div class="modal-admin-overlay" id="modal-cb-fiche" style="display:none">
-  <div class="modal-admin">
-    <div class="modal-admin-header">
-      <div class="modal-admin-titre">Fiche produit</div>
-      <button class="btn-fermer-panneau" onclick="cbFermerFicheProduit()">✕</button>
+<div class="voile" id="modal-cb-fiche" style="display:none">
+  <div class="modale">
+    <div class="modale-entete">
+      <div class="titre">Fiche produit</div>
+      <button class="boutons-fermer" onclick="cbFermerFicheProduit()">✕</button>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-groupe">
-        <label class="form-label">Collection</label>
-        <select class="form-ctrl" id="modal-fp-col" onchange="cbModalFPonChangeCol()">
+        <label class="libelle">Collection</label>
+        <select class="controle" id="modal-fp-col" onchange="cbModalFPonChangeCol()">
           <option value="">— Choisir —</option>
         </select>
       </div>
       <div class="form-groupe" id="modal-fp-gam-groupe" style="display:none">
-        <label class="form-label">Gamme</label>
-        <select class="form-ctrl" id="modal-fp-gam" onchange="cbModalFPonChangeGam()">
+        <label class="libelle">Gamme</label>
+        <select class="controle" id="modal-fp-gam" onchange="cbModalFPonChangeGam()">
           <option value="">— Choisir —</option>
         </select>
       </div>
       <div class="form-groupe" id="modal-fp-pro-groupe" style="display:none">
-        <label class="form-label">Produit</label>
-        <select class="form-ctrl" id="modal-fp-pro">
+        <label class="libelle">Produit</label>
+        <select class="controle" id="modal-fp-pro">
           <option value="">— Choisir —</option>
         </select>
       </div>
       <div class="form-groupe">
-        <label class="form-label">Orientation</label>
+        <label class="libelle">Orientation</label>
         <div style="display:flex;gap:10px;margin-top:6px">
-          <button class="bouton bouton-petit" id="modal-fp-btn-v" onclick="cbModalFPsetOrientation('v')"
+          <button class="boutons boutons-petit" id="modal-fp-btn-v" onclick="cbModalFPsetOrientation('v')"
             style="flex:1;background:#2d7a50;color:#fff">Vertical</button>
-          <button class="bouton bouton-petit" id="modal-fp-btn-h" onclick="cbModalFPsetOrientation('h')"
+          <button class="boutons boutons-petit" id="modal-fp-btn-h" onclick="cbModalFPsetOrientation('h')"
             style="flex:1">Horizontal</button>
         </div>
         <input type="hidden" id="modal-fp-orientation" value="v">
       </div>
     </div>
-    <div class="modal-admin-body">
+    <div class="modale-corps">
       <div class="form-actions">
-        <button class="bouton bouton-petit bouton-contour" onclick="cbFermerFicheProduit()">Annuler</button>
-        <button class="bouton bouton-petit" onclick="cbGenererFicheProduit()">Générer</button>
+        <button class="boutons boutons-petit boutons-contour" onclick="cbFermerFicheProduit()">Annuler</button>
+        <button class="boutons boutons-petit" onclick="cbGenererFicheProduit()">Générer</button>
       </div>
     </div>
   </div>

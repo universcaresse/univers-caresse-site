@@ -91,15 +91,15 @@ function redCliquer(el) {
       <div id="red-photo-apercu" style="min-height:80px;background:var(--beige);display:flex;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden;">
         ${url ? `<img src="${url}" style="max-width:100%;max-height:180px;object-fit:cover;">` : '<span style="color:var(--gris);font-size:0.8rem">Aucune photo</span>'}
       </div>
-      <input type="text" class="form-ctrl" id="red-champ" value="${url}" oninput="redMettreAJour()" placeholder="URL de la photo" style="margin-bottom:8px">
-      <button class="bouton bouton-vert-pale" style="width:100%;margin-top:4px" onclick="redOuvrirMediatheque()">Choisir dans la médiathèque</button>`;
+      <input type="text" class="controle" id="red-champ" value="${url}" oninput="redMettreAJour()" placeholder="URL de la photo" style="margin-bottom:8px">
+      <button class="boutons boutons-gris" style="width:100%;margin-top:4px" onclick="redOuvrirMediatheque()">Choisir dans la médiathèque</button>`;
   } else if (type === 'textarea') {
-    body = `<textarea class="form-ctrl" id="red-champ" rows="7" oninput="redMettreAJour()" style="width:100%">${val}</textarea>`;
+    body = `<textarea class="controle" id="red-champ" rows="7" oninput="redMettreAJour()" style="width:100%">${val}</textarea>`;
   } else {
     const safeVal = String(val).replace(/"/g, '&quot;');
     body = `
-      ${isPct ? '<div class="form-label" style="margin-bottom:6px">Valeur en % — ex: 5 pour 5%</div>' : ''}
-      <input type="text"${isPct ? ' inputmode="decimal"' : ''} class="form-ctrl" id="red-champ" value="${safeVal}" oninput="redMettreAJour()" style="width:100%">`;
+      ${isPct ? '<div class="libelle" style="margin-bottom:6px">Valeur en % — ex: 5 pour 5%</div>' : ''}
+      <input type="text"${isPct ? ' inputmode="decimal"' : ''} class="controle" id="red-champ" value="${safeVal}" oninput="redMettreAJour()" style="width:100%">`;
   }
 
   const panneau = document.getElementById('red-panneau');

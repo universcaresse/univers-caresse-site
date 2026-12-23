@@ -55,6 +55,7 @@
   --espace-24:  24px;
   --espace-28:  28px;
   --espace-32:  32px;
+  --espace-40:  40px;
   --espace-48:  48px;
   --espace-56:  56px;
   --espace-120: 120px;
@@ -71,6 +72,11 @@
   --taille-220: 220px;
   --taille-modale-max: 860px;
 
+  /* Le bouton */
+  --bouton-haut: var(--espace-10);
+  --bouton-cote: var(--espace-28);
+  --opacite-inactif: 0.6;
+
   /* Rayons */
   --rayon-1: 50%;
 
@@ -81,6 +87,7 @@
   --texte-78:  0.78rem;
   --texte-80:  0.80rem;
   --texte-85:  0.85em;
+  --texte-85r: 0.85rem;
   --texte-88:  0.88rem;
   --texte-90:  0.90rem;
   --texte-95:  0.95rem;
@@ -388,74 +395,96 @@ h1, h2, h3 {
    
    
 
-.boutons {
+/* Le seul modèle de bouton (choix du 23 déc. 2026). Vert : on avance. :where = une exception de mise en page l'emporte. */
+:where(.boutons, .filtre-btn) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--espace-10);
   font-family: var(--police-texte);
-  font-size: var(--texte-70);
+  font-size: var(--texte-78);
   letter-spacing: var(--interlettre-15);
   text-transform: uppercase;
-  font-weight: 400;
-  cursor: pointer;
-  border: var(--bordure-05) solid transparent;
-  padding: var(--espace-8) var(--espace-16);
-  transition: background var(--transition-rapide);
   text-decoration: none;
-}
-.boutons-vert {
+  font-weight: var(--poids-500);
+  cursor: pointer;
+  border: var(--bordure-1) solid transparent;
+  padding: var(--bouton-haut) var(--bouton-cote);
+  transition: background var(--transition-rapide);
   background: var(--primaire);
   color: var(--blancpur);
 }
-.boutons-contour {
+.boutons:disabled { opacity: var(--opacite-inactif); cursor: not-allowed; }
+.boutons svg { width: var(--taille-16); height: var(--taille-16); }
+.boutons.invisible svg { opacity: 0; }
+/* Annuler, fermer, modifier : filet gris, mot foncé */
+.boutons-contour, .filtre-btn {
   background: transparent;
-  color: var(--grise);
-  border: var(--bordure-05) solid var(--secondaire);
+  color: var(--grise-foncee);
+  border-color: var(--grise);
 }
-.boutons-rouge {
-  background: var(--rouge);
-  color: var(--blancpur);
-}
-.boutons-accent {
-  background: var(--secondaire);
-  color: var(--blancpur);
-}
-.boutons-gris {
-  background: var(--grise);
-  color: var(--blancpur);
-}
-
+.filtre-btn.actif { background: var(--primaire); color: var(--blancpur); border-color: transparent; }
+.boutons-rouge { background: var(--rouge); }
+.boutons-gris { background: var(--grise); }
+.boutons-petit { padding: var(--bouton-haut) var(--espace-16); font-size: var(--texte-68); }
+.boutons-minuscule { padding: var(--espace-4) var(--espace-10); font-size: var(--texte-68); }
+.boutons-grand { padding: var(--espace-16) var(--espace-40); }
+/* Le ✕ qui ferme */
 .boutons-fermer {
   background: transparent;
   border: none;
   cursor: pointer;
   font-size: var(--texte-160);
+  line-height: 1;
   color: var(--grise);
   padding: var(--espace-8) var(--espace-12);
+  margin-left: auto;
 }
-.boutons-petit {
-  padding: var(--espace-10) var(--espace-16);
-  font-size: var(--texte-68);
+.boutons-pleine-largeur { display: flex; width: 100%; }
+
+/* Les statuts : jaune, ça attend ; vert, c'est réglé ; gris, c'est fermé (etiquetteStatut, admin.js) */
+.statut {
+  display: inline-block;
+  font-family: var(--police-texte);
+  font-size: var(--texte-90);
+  font-weight: var(--poids-500);
+  padding: var(--espace-2) var(--espace-12);
+  background: var(--secondaire);
+  color: var(--grise-foncee);
+}
+.statut-regle { background: var(--primaire); color: var(--blancpur); }
+.statut-ferme { background: var(--grise); color: var(--blancpur); }
+.statut-sur-photo { position: absolute; top: var(--espace-12); left: var(--espace-12); z-index: 2; }
+
+/* Le seul modèle de tableau */
+table { width: 100%; border-collapse: collapse; }
+thead tr { border-bottom: var(--bordure-2) solid var(--primaire); }
+:where(th) {
+  text-align: left;
+  font-family: var(--police-texte);
+  font-size: var(--texte-85r);
+  font-weight: var(--poids-600);
+  color: var(--grise-foncee);
+  padding: var(--espace-6) var(--espace-10) var(--espace-6) 0;
+}
+:where(td) {
+  font-family: var(--police-texte);
+  font-size: var(--texte-90);
+  padding: var(--espace-8) var(--espace-10) var(--espace-8) 0;
+  border-bottom: var(--bordure-1) solid var(--sable);
 }
 
-.boutons-minuscule {
-  padding: var(--espace-4) var(--espace-10);
-  font-size: var(--texte-68);
+/* Le contour des boîtes */
+.form-panel, .central, .carte-admin {
+  background: var(--blancpur);
+  border: var(--bordure-1) solid var(--sable);
+  margin-bottom: var(--espace-16);
 }
-
-
-
-.boutons-pleine-largeur {
-  display: flex;
-  width: 100%;
-}
-.boutons-pleine-largeur + .boutons-pleine-largeur {
+:not(.fv-boutons-paiement) > .boutons-pleine-largeur + .boutons-pleine-largeur {
   margin-top: var(--espace-12);
 }
 
 /* Un bouton qui suit directement un paragraphe reçoit de l'air */
-p + .bouton,
 p + .boutons {
   margin-top: var(--espace-24);
 }
@@ -729,6 +758,8 @@ textarea.zonedetexte {
   margin-top: var(--espace-6);
   font-weight: var(--poids-550);
 }
+.libelle:not(.champ > *, .form-groupe > *) { margin-bottom: var(--espace-6); }
+.libelle span { color: var(--rouge); }
 .entete {
   padding: 0; margin: 0;
   display: flex; flex-direction: column; gap: var(--espace-2); flex: 1;
@@ -737,6 +768,9 @@ textarea.zonedetexte {
   font-family: var(--police-titre);
   font-size: var(--texte-140); color: var(--grise-foncee); display: block;
 }
+.form-panel-header > .titre, .modale-entete > .titre { flex: 1; }
+.titre-2 { font-family: var(--police-titre); font-size: var(--texte-base); color: var(--secondaire); flex: 1; }
+.modale-info { font-size: var(--texte-78); color: var(--grise); margin-top: var(--espace-2); }
 .slogan {
   font-family: var(--police-titre); font-style: italic;
   font-size: var(--texte-base); color: var(--secondaire); display: block; margin-top: var(--espace-6);
@@ -749,9 +783,6 @@ font-size:    var(--texte-78 ); letter-spacing: 0.25em; text-transform: uppercas
 
 .actions {
   display: flex; gap: var(--espace-10); flex-wrap: wrap;
-}
-.central {
-  background: var(--blancpur); border: var(--bordure-1) solid var(--sable); margin-bottom: var(--espace-4);
 }
 .central-corps {
   padding: var(--espace-14) var(--espace-28) var(--espace-28);
@@ -794,7 +825,7 @@ font-size:    var(--texte-78 ); letter-spacing: 0.25em; text-transform: uppercas
 .champ-plein {
   grid-column: 1 / -1;
 }
-.controle {
+:where(.controle) {
   width: 100%; padding: var(--espace-8) var(--espace-14) var(--espace-6);
   font-family: var(--police-texte); font-size: var(--texte-base); font-weight: var(--poids-300);
   border: var(--bordure-1) solid var(--sable); background: var(--blancpur); color: var(--grise-foncee);
@@ -802,7 +833,9 @@ font-size:    var(--texte-78 ); letter-spacing: 0.25em; text-transform: uppercas
   -webkit-appearance: none; appearance: none;
 }
 .controle:focus { border-color: var(--primaire); }
-textarea.controle { resize: vertical; min-height: var(--espace-120); line-height: var(--interligne-16); }
+.controle[readonly] { color: var(--grise); }
+select.controle { cursor: pointer; }
+:where(textarea.controle) { resize: vertical; min-height: var(--espace-120); line-height: var(--interligne-16); }
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus {

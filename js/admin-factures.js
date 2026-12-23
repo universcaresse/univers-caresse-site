@@ -203,9 +203,7 @@ function afficherFactures(liste) {
   tbody.innerHTML = '';
   const triees = [...liste].sort((a, b) => (b.dateRaw || '').localeCompare(a.dateRaw || ''));
   triees.forEach(f => {
-    const badge = f.statut === 'Finalisé'
-      ? `<span class="badge-statut-ok">✓</span>`
-      : `<span class="badge-statut-cours">●</span>`;
+    const badge = etiquetteStatut(f.statut);
     const tr = document.createElement('tr');
     tr.className = 'cliquable';
     tr.onclick = () => voirDetailFacture(f.ach_id);
@@ -284,7 +282,7 @@ async function voirDetailFacture(ach_id) {
       <div class="facture-total-ligne facture-total-final">Total <span>${formaterPrix(total)}</span></div>
     </div>
     <div class="form-actions">
-      <button class="bouton bouton-rouge" onclick="fermerModalFacture(); supprimerFacture('${ach_id}')">Supprimer</button>
+      <button class="boutons boutons-rouge" onclick="fermerModalFacture(); supprimerFacture('${ach_id}')">Supprimer</button>
     </div>`;
   document.getElementById('contenu-detail-facture').innerHTML = html;
 }

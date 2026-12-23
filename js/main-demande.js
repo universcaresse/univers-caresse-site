@@ -249,12 +249,12 @@ function demandeCreerModalListe() {
         '<button type="button" class="demande-retour" data-action="retour">← Retour à la liste</button>' +
         
         '<p class="demande-form-intro">Inscrivez vos coordonnées, nous vous reviendrons très bientôt pour confirmer la disponibilité des produits et les frais de livraison.</p>' +
-        '<div class="form-group"><label class="form-label">Prénom <span>*</span></label><input type="text" class="form-control" id="demande-prenom"></div>' +
-        '<div class="form-group"><label class="form-label">Nom <span>*</span></label><input type="text" class="form-control" id="demande-nom"></div>' +
-        '<div class="form-group"><label class="form-label">Courriel <span>*</span></label><input type="email" class="form-control" id="demande-courriel"></div>' +
-        '<div class="form-group"><label class="form-label">Cellulaire (pour confirmation par texto) <span>*</span></label><input type="tel" class="form-control" id="demande-telephone" oninput="formaterTelephone(this)"></div>' +
-        '<div class="form-group"><label class="form-label">Code postal (pour Poste Canada)<span>*</span></label><input type="text" class="form-control" id="demande-code-postal"></div>' +
-        '<div class="form-group"><label class="form-label">Message</label><textarea class="form-control" id="demande-message"></textarea></div>' +
+        '<div class="form-group"><label class="libelle">Prénom <span>*</span></label><input type="text" class="controle" id="demande-prenom"></div>' +
+        '<div class="form-group"><label class="libelle">Nom <span>*</span></label><input type="text" class="controle" id="demande-nom"></div>' +
+        '<div class="form-group"><label class="libelle">Courriel <span>*</span></label><input type="email" class="controle" id="demande-courriel"></div>' +
+        '<div class="form-group"><label class="libelle">Cellulaire (pour confirmation par texto) <span>*</span></label><input type="tel" class="controle" id="demande-telephone" oninput="formaterTelephone(this)"></div>' +
+        '<div class="form-group"><label class="libelle">Code postal (pour Poste Canada)<span>*</span></label><input type="text" class="controle" id="demande-code-postal"></div>' +
+        '<div class="form-group"><label class="libelle">Message</label><textarea class="controle" id="demande-message"></textarea></div>' +
         '<div id="demande-form-erreur" class="demande-form-erreur cache"></div>' +
         '<button type="button" class="boutons boutons-vert boutons-pleine-largeur demande-form-envoyer" data-action="envoyer">Envoyer vos Coups de cœur</button>' +
       '</div>' +
@@ -1092,7 +1092,7 @@ function afficherPageUniqueBloc2(res, cmd_id, jeton) {
     if (sorte === 'pret') h += '<div class="rangeeitem-valeur">' + prix((l.prix_unitaire || 0) * (l.quantite || 0)) + '</div>';
     if (sorte === 'temporaire') {
       h += '<div class="actions">';
-      h += '<button type="button" class="boutons boutons-petit' + (rep === 'garder' ? ' boutons-accent' : ' boutons-contour') + '" data-action="garder" data-cle="' + esc(cle) + '">Garder</button>';
+      h += '<button type="button" class="boutons boutons-petit' + (rep === 'garder' ? ' boutons-vert' : ' boutons-contour') + '" data-action="garder" data-cle="' + esc(cle) + '">Garder</button>';
       h += '<button type="button" class="boutons boutons-petit' + (rep === 'laisser' ? ' boutons-rouge' : ' boutons-contour') + '" data-action="laisser" data-cle="' + esc(cle) + '">Laisser tomber</button>';
       h += '</div>';
     }

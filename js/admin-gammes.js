@@ -311,17 +311,17 @@ function rafraichirListeGammesIngs() {
     const inciVal    = (listesDropdown.fullData.find(d => d.nom_UC === ing.nom) || {}).inci || '';
     return `
     <div class="ingredient-rangee">
-      <select class="form-ctrl ing-type" onchange="gammesIngs[${i}].type=this.value; gammesIngs[${i}].nom=''; rafraichirListeGammesIngs()">
+      <select class="controle ing-type" onchange="gammesIngs[${i}].type=this.value; gammesIngs[${i}].nom=''; rafraichirListeGammesIngs()">
         <option value="">— Type —</option>
         ${cats.map(t => `<option value="${t}" ${ing.type===t?'selected':''}>${listesDropdown.categoriesMap?.[t]||t}</option>`).join('')}
       </select>
-      <select class="form-ctrl ing-nom" onchange="gammesIngs[${i}].nom=this.value; gammesIngs[${i}].ing_id=(listesDropdown.fullData.find(d=>d.nom_UC===this.value)||{}).ing_id||''; rafraichirListeGammesIngs()">
+      <select class="controle ing-nom" onchange="gammesIngs[${i}].nom=this.value; gammesIngs[${i}].ing_id=(listesDropdown.fullData.find(d=>d.nom_UC===this.value)||{}).ing_id||''; rafraichirListeGammesIngs()">
         <option value="">— Ingrédient —</option>
         ${ingsDeType.map(d => `<option value="${d.nom_UC}" ${ing.nom===d.nom_UC?'selected':''}>${d.nom_UC}</option>`).join('')}
       </select>
-      <input type="text" class="form-ctrl ing-inci" readonly placeholder="INCI" value="${inciVal}">
-      <input type="text" inputmode="decimal" class="form-ctrl ing-qte" value="${ing.quantite||''}" placeholder="g" onchange="gammesIngs[${i}].quantite=nombreSaisi(this.value)">
-      <button class="bouton bouton-petit bouton-rouge" onclick="supprimerGammeIng(${i})">✕</button>
+      <input type="text" class="controle ing-inci" readonly placeholder="INCI" value="${inciVal}">
+      <input type="text" inputmode="decimal" class="controle ing-qte" value="${ing.quantite||''}" placeholder="g" onchange="gammesIngs[${i}].quantite=nombreSaisi(this.value)">
+      <button class="boutons boutons-petit boutons-rouge" onclick="supprimerGammeIng(${i})">✕</button>
     </div>`;
   }).join('');
 }

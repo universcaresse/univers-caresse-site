@@ -112,7 +112,7 @@
       <div class="hero-left">
         <p class="hero-eyebrow fade-in" id="contenu-accueil-eyebrow"></p>
         <img src="https://res.cloudinary.com/dfasrauyy/image/upload/v1779274322/Logofinal_kphpp9.png" alt="Univers Caresse" class="hero-logo-img fade-in-lent">
-        <a href="#catalogue" class="bouton bouton-grand fade-in-doux delay-4 invisible"
+        <a href="#catalogue" class="boutons boutons-grand fade-in-doux delay-4 invisible"
 		onclick="naviguer('catalogue')">
           <span id="contenu-accueil-cta"></span>
        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="5 12 12 19 19 12"/></svg>
@@ -853,21 +853,21 @@
         <div id="formulaire-contact">
           <div class="form-row-2">
             <div class="form-group">
-              <label class="form-label">Prénom <span>*</span></label>
-              <input type="text" class="form-control" id="prenom">
+              <label class="libelle">Prénom <span>*</span></label>
+              <input type="text" class="controle" id="prenom">
             </div>
             <div class="form-group">
-              <label class="form-label">Nom <span>*</span></label>
-              <input type="text" class="form-control" id="nom">
+              <label class="libelle">Nom <span>*</span></label>
+              <input type="text" class="controle" id="nom">
             </div>
           </div>
           <div class="form-group">
-            <label class="form-label">Courriel <span>*</span></label>
-            <input type="email" class="form-control" id="courriel">
+            <label class="libelle">Courriel <span>*</span></label>
+            <input type="email" class="controle" id="courriel">
           </div>
           <div class="form-group">
-            <label class="form-label">Sujet</label>
-            <select class="form-control" id="sujet">
+            <label class="libelle">Sujet</label>
+            <select class="controle" id="sujet">
               <option value="">— Choisir un sujet —</option>
               <option value="Information produit">Information sur un produit</option>
                          <option value="Commande spéciale">Commande spéciale / personnalisée</option>
@@ -876,11 +876,11 @@
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label">Message <span>*</span></label>
-            <textarea class="form-control" id="message" maxlength="5000"></textarea>
+            <label class="libelle">Message <span>*</span></label>
+            <textarea class="controle" id="message" maxlength="5000"></textarea>
           </div>
           <div class="form-submit">
-            <button class="bouton bouton-grand" id="btn-envoyer" onclick="envoyerFormulaire()">
+            <button class="boutons boutons-grand" id="btn-envoyer" onclick="envoyerFormulaire()">
               Envoyer le message
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
@@ -936,7 +936,7 @@
       <!-- DROITE : logo + bouton + stats (comme l'accueil) -->
       <div class="hero-left">
         <img src="https://res.cloudinary.com/dfasrauyy/image/upload/v1779274322/Logofinal_kphpp9.png" alt="Univers Caresse" class="hero-logo-img">
-        <a href="#accueil" class="bouton bouton-grand" onclick="naviguer('accueil')">
+        <a href="#accueil" class="boutons boutons-grand" onclick="naviguer('accueil')">
           Retour à l'accueil
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
            </a>

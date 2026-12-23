@@ -133,19 +133,20 @@ function medFiltrer() {
 
 // Suppression par l'adresse de la photo (19 nov. 2026) : avant, par son rang dans la feuille, qui pouvait
 // avoir bougé depuis le chargement (la mauvaise photo partait, aussi chez Cloudinary).
-async function medSupprimerPhoto(idx) {
+function medSupprimerPhoto(idx) {
   const photo = _medGrille[idx];
   if (!photo) return;
-  if (!confirm('Supprimer "' + (photo.nom || '') + '" définitivement (feuille + Cloudinary) ?')) return;
-  afficherMsg('mediatheque', 'Suppression en cours…');
-  const res = await appelAPIPost('supprimerMediatheque', { url: photo.url });
-  if (!res || !res.success) {
-    afficherMsg('mediatheque', '❌ Erreur : ' + (res?.message || 'inconnue'), 'erreur');
-    return;
-  }
-  afficherMsg('mediatheque', '✅ Photo supprimée.');
-  _mediathequeDonnees = null;
-  chargerMediatheque();
+  confirmerAction('Supprimer "' + (photo.nom || '') + '" définitivement (feuille + Cloudinary) ?', async () => {
+    afficherMsg('mediatheque', 'Suppression en cours…');
+    const res = await appelAPIPost('supprimerMediatheque', { url: photo.url });
+    if (!res || !res.success) {
+      afficherMsg('mediatheque', '❌ Erreur : ' + (res?.message || 'inconnue'), 'erreur');
+      return;
+    }
+    afficherMsg('mediatheque', '✅ Photo supprimée.');
+    _mediathequeDonnees = null;
+    chargerMediatheque();
+  }, 'Supprimer');
 }
 
 // ─── MÉDIATHÈQUE — SÉLECTEUR ───
@@ -169,7 +170,7 @@ async function ouvrirMediatheque(champId, previewId, categorie) {
   document.getElementById('mediatheque-filtre-nom').value = '';
   peuplerFiltresCategoriesMediatheque();
   filtrerMediatheque();
-  const modalContenu = overlay.querySelector('.modal-admin');
+  const modalContenu = overlay.querySelector('.modale');
   if (modalContenu) modalContenu.scrollTop = 0;
 }
 
@@ -350,7 +351,7 @@ function ajoutApercu() {
         div.style.cssText = 'display:flex;flex-direction:column;gap:8px;width:180px';
         div.innerHTML = `
           <img src="${canvas2.toDataURL('image/jpeg', 0.85)}" style="width:180px;height:180px;object-fit:cover;border-radius:8px">
-          <input type="text" class="form-ctrl" value="${echapperHtml(_ajoutPhotos[idx].nom)}"
+          <input type="text" class="controle" value="${echapperHtml(_ajoutPhotos[idx].nom)}"
             oninput="_ajoutPhotos[${idx}].nom=this.value" placeholder="Nom de la photo">
         `;
         zone.appendChild(div);

@@ -83,10 +83,10 @@ function jgLigneHtml(compte, cote, montant) {
   const vCredit = (cote === 'credit') ? m : '';
   return ''
     + '<div class="jg-ligne" style="display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap">'
-    +   '<select class="form-ctrl jg-compte" style="flex:1;min-width:170px" onchange="jgRecalculerBalance()">' + jgOptionsComptes(compte || '') + '</select>'
-    +   '<input type="text" inputmode="decimal" data-argent class="form-ctrl jg-debit" style="max-width:120px" placeholder="Débit" value="' + vDebit + '" oninput="jgSaisieMontant(this, \'debit\')">'
-    +   '<input type="text" inputmode="decimal" data-argent class="form-ctrl jg-credit" style="max-width:120px" placeholder="Crédit" value="' + vCredit + '" oninput="jgSaisieMontant(this, \'credit\')">'
-    +   '<button class="bouton bouton-petit bouton-rouge" onclick="jgSupprimerLigne(this)" title="Retirer la ligne">✕</button>'
+    +   '<select class="controle jg-compte" style="flex:1;min-width:170px" onchange="jgRecalculerBalance()">' + jgOptionsComptes(compte || '') + '</select>'
+    +   '<input type="text" inputmode="decimal" data-argent class="controle jg-debit" style="max-width:120px" placeholder="Débit" value="' + vDebit + '" oninput="jgSaisieMontant(this, \'debit\')">'
+    +   '<input type="text" inputmode="decimal" data-argent class="controle jg-credit" style="max-width:120px" placeholder="Crédit" value="' + vCredit + '" oninput="jgSaisieMontant(this, \'credit\')">'
+    +   '<button class="boutons boutons-petit boutons-rouge" onclick="jgSupprimerLigne(this)" title="Retirer la ligne">✕</button>'
     + '</div>';
 }
 
@@ -227,7 +227,7 @@ function jgAfficherJournal(ecritures) {
     }).join('');
 
     const bouton = e.annulable
-      ? '<button class="bouton bouton-petit bouton-contour" onclick="jgAnnuler(\'' + echapperHtml(e.reference) + '\')">Annuler</button>'
+      ? '<button class="boutons boutons-petit boutons-contour" onclick="jgAnnuler(\'' + echapperHtml(e.reference) + '\')">Annuler</button>'
       : '';
 
     return ''
@@ -294,8 +294,8 @@ function jgAfficherModeles(items) {
       +     '<div style="font-size:0.85rem;color:' + s.couleur + '">' + s.texte + '</div>'
       +   '</div>'
       +   '<div style="display:flex;gap:6px">'
-      +     '<button class="bouton bouton-petit" onclick="jgUtiliserModele(\'' + echapperHtml(m.modele_id) + '\')">Utiliser</button>'
-      +     '<button class="bouton bouton-petit bouton-rouge" onclick="jgSupprimerModele(\'' + echapperHtml(m.modele_id) + '\')" title="Supprimer le modèle">✕</button>'
+      +     '<button class="boutons boutons-petit" onclick="jgUtiliserModele(\'' + echapperHtml(m.modele_id) + '\')">Utiliser</button>'
+      +     '<button class="boutons boutons-petit boutons-rouge" onclick="jgSupprimerModele(\'' + echapperHtml(m.modele_id) + '\')" title="Supprimer le modèle">✕</button>'
       +   '</div>'
       + '</div>';
   }).join('');
@@ -344,10 +344,10 @@ function jgOuvrirSaveModele() {
 
   zone.innerHTML = ''
     + '<div class="form-grille">'
-    +   '<div class="form-groupe col-demi"><label class="form-label">Nom du modèle</label>'
-    +     '<input type="text" class="form-ctrl" id="jg-modele-nom" value="' + echapperHtml(nomPropose) + '" placeholder="Ex. Dépôt Square"></div>'
-    +   '<div class="form-groupe col-demi"><label class="form-label">Rythme</label>'
-    +     '<select class="form-ctrl" id="jg-modele-rythme" onchange="jgChangerRythmeSave()">'
+    +   '<div class="form-groupe col-demi"><label class="libelle">Nom du modèle</label>'
+    +     '<input type="text" class="controle" id="jg-modele-nom" value="' + echapperHtml(nomPropose) + '" placeholder="Ex. Dépôt Square"></div>'
+    +   '<div class="form-groupe col-demi"><label class="libelle">Rythme</label>'
+    +     '<select class="controle" id="jg-modele-rythme" onchange="jgChangerRythmeSave()">'
     +       '<option value="sur-demande">Sur demande (pas de date)</option>'
     +       '<option value="hebdo">Chaque semaine</option>'
     +       '<option value="2-semaines">Aux 2 semaines</option>'
@@ -355,12 +355,12 @@ function jgOuvrirSaveModele() {
     +       '<option value="trimestriel">Chaque trimestre</option>'
     +       '<option value="annuel">Chaque année</option>'
     +     '</select></div>'
-    +   '<div class="form-groupe col-demi cache" id="jg-modele-date-groupe"><label class="form-label">Prochaine date</label>'
-    +     '<input type="date" class="form-ctrl" id="jg-modele-date" value="' + jgAujourdhui() + '"></div>'
+    +   '<div class="form-groupe col-demi cache" id="jg-modele-date-groupe"><label class="libelle">Prochaine date</label>'
+    +     '<input type="date" class="controle" id="jg-modele-date" value="' + jgAujourdhui() + '"></div>'
     + '</div>'
     + '<div class="form-actions">'
-    +   '<button class="bouton" onclick="jgConfirmerSaveModele()">Créer le modèle</button>'
-    +   '<button class="bouton bouton-contour" onclick="jgFermerSaveModele()">Annuler</button>'
+    +   '<button class="boutons" onclick="jgConfirmerSaveModele()">Créer le modèle</button>'
+    +   '<button class="boutons boutons-contour" onclick="jgFermerSaveModele()">Annuler</button>'
     + '</div>';
   zone.classList.remove('cache');
 }
@@ -402,18 +402,18 @@ async function jgConfirmerSaveModele() {
   await jgRechargerListes();
 }
 
-async function jgSupprimerModele(modele_id) {
+function jgSupprimerModele(modele_id) {
   const m = jgModeles.find(x => String(x.modele_id) === String(modele_id));
-  if (!confirm('Supprimer le modèle « ' + (m ? m.nom : modele_id) + ' » ? Les écritures déjà passées ne bougent pas.')) return;
-
-  const res = await appelAPIPost('deleteModele', { modele_id });
-  if (!res || !res.success) {
-    afficherMsg('journal-general', (res && res.message) ? res.message : 'Suppression refusée.', 'erreur');
-    return;
-  }
-  if (jgModeleEnCours === modele_id) jgModeleEnCours = null;
-  afficherMsg('journal-general', '✅ Modèle supprimé.');
-  await jgRechargerListes();
+  confirmerAction('Supprimer le modèle « ' + (m ? m.nom : modele_id) + ' » ? Les écritures déjà passées ne bougent pas.', async () => {
+    const res = await appelAPIPost('deleteModele', { modele_id });
+    if (!res || !res.success) {
+      afficherMsg('journal-general', (res && res.message) ? res.message : 'Suppression refusée.', 'erreur');
+      return;
+    }
+    if (jgModeleEnCours === modele_id) jgModeleEnCours = null;
+    afficherMsg('journal-general', '✅ Modèle supprimé.');
+    await jgRechargerListes();
+  }, 'Supprimer');
 }
 
 // ═══════════════════════════════════════
@@ -446,7 +446,7 @@ function jgAfficherDepots(items) {
   zone.innerHTML = items.map(d => {
     const action = d.deja_inscrit
       ? '<span class="texte-secondaire">déjà inscrit</span>'
-      : '<button class="bouton bouton-petit" onclick="jgInscrireDepot(\'' + echapperHtml(d.payout_id) + '\',\'' + echapperHtml(d.date) + '\')">Inscrire l\'écriture</button>';
+      : '<button class="boutons boutons-petit" onclick="jgInscrireDepot(\'' + echapperHtml(d.payout_id) + '\',\'' + echapperHtml(d.date) + '\')">Inscrire l\'écriture</button>';
     return ''
       + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--beige);flex-wrap:wrap">'
       +   '<div>'
@@ -500,7 +500,7 @@ function jgAfficherFraisExpedition(items) {
     + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--beige);flex-wrap:wrap">'
     +   '<div><strong>' + echapperHtml(f.cmd_id) + '</strong>'
     +     (f.client ? ' <span class="texte-secondaire">— ' + echapperHtml(f.client) + '</span>' : '') + '</div>'
-    +   '<button class="bouton bouton-petit" onclick="jgInscrireFraisExpedition(\'' + echapperHtml(f.cmd_id) + '\')">Inscrire le frais</button>'
+    +   '<button class="boutons boutons-petit" onclick="jgInscrireFraisExpedition(\'' + echapperHtml(f.cmd_id) + '\')">Inscrire le frais</button>'
     + '</div>').join('');
 }
 
@@ -546,7 +546,7 @@ function jgAfficherRemboursementsEtiquette(items) {
     +   '<div><strong>' + echapperHtml(r.cmd_id) + '</strong>'
     +     (r.client ? ' <span class="texte-secondaire">— ' + echapperHtml(r.client) + '</span>' : '')
     +     '<div class="texte-secondaire" style="font-size:0.85rem">billet nº ' + echapperHtml(r.billet) + '</div></div>'
-    +   '<button class="bouton bouton-petit" onclick="jgConfirmerRemboursementEtiquette(\'' + echapperHtml(r.cmd_id) + '\')">Crédit reçu</button>'
+    +   '<button class="boutons boutons-petit" onclick="jgConfirmerRemboursementEtiquette(\'' + echapperHtml(r.cmd_id) + '\')">Crédit reçu</button>'
     + '</div>').join('');
 }
 
@@ -561,16 +561,16 @@ async function jgConfirmerRemboursementEtiquette(cmd_id) {
   await jgRechargerListes();
 }
 
-async function jgAnnuler(reference) {
-  if (!confirm('Annuler l\'écriture ' + reference + ' ? Une contre-passation (l\'inverse) sera inscrite — rien n\'est effacé.')) return;
+function jgAnnuler(reference) {
+  confirmerAction('Annuler l\'écriture ' + reference + ' ? Une contre-passation (l\'inverse) sera inscrite — rien n\'est effacé.', async () => {
+    const res = await appelAPIPost('annulerEcritureManuelle', { reference });
+    if (!res || !res.success) {
+      afficherMsg('journal-general', (res && res.message) ? res.message : 'Annulation refusée.', 'erreur');
+      return;
+    }
+    afficherMsg('journal-general', '✅ Écriture ' + reference + ' annulée (contre-passée).');
 
-  const res = await appelAPIPost('annulerEcritureManuelle', { reference });
-  if (!res || !res.success) {
-    afficherMsg('journal-general', (res && res.message) ? res.message : 'Annulation refusée.', 'erreur');
-    return;
-  }
-  afficherMsg('journal-general', '✅ Écriture ' + reference + ' annulée (contre-passée).');
-
-  const resJournal = await appelAPI('getJournal');
-  if (resJournal && resJournal.success) jgAfficherJournal(resJournal.ecritures || []);
+    const resJournal = await appelAPI('getJournal');
+    if (resJournal && resJournal.success) jgAfficherJournal(resJournal.ecritures || []);
+  }, 'Annuler l\'écriture');
 }

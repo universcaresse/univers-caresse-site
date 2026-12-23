@@ -181,7 +181,7 @@ document.addEventListener('click', function(e) {
   }
 });
 function appliquerCouleursHex() {
-  document.querySelectorAll('input.form-ctrl:not(#fr-couleur-visible)').forEach(input => {
+  document.querySelectorAll('input.controle:not(#fr-couleur-visible)').forEach(input => {
     const val = (input.value || '').trim();
     if (/^#[0-9a-fA-F]{6}$/.test(val)) {
       input.style.background = val;
@@ -352,6 +352,14 @@ function afficherMsg(zone, texte, type = 'succes') {
   setTimeout(() => toast.classList.add('visible'), 10);
   setTimeout(() => toast.classList.remove('visible'), 3000);
 }
+// ─── STATUTS ───
+// Une seule façon de montrer un statut : jaune, ça attend; vert, c'est réglé; gris, c'est fermé.
+function etiquetteStatut(statut, texte) {
+  const s = String(statut || '').toLowerCase();
+  const classe = /^(terminée?|payée?|finalisée?|public|remboursée?)$/.test(s) ? ' statut-regle' : /^(annulée?|archivée?|archive)$/.test(s) ? ' statut-ferme' : '';
+  return '<span class="statut' + classe + '">' + echapperHtml(texte || statut || '—') + '</span>';
+}
+
 // ─── COULEUR PAR NOM ───
 function couleurTexteContraste(hex) {
   if (!hex || !hex.startsWith('#')) return 'carte-infos-clair';

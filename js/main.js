@@ -275,7 +275,7 @@ async function afficherFacturePublique(numeroF, jetonF) {
   voile.id = 'facture-publique';
   voile.style.cssText = 'position:fixed;inset:0;background:#f9f7f4;z-index:9999;display:flex;flex-direction:column';
   voile.innerHTML = '<div style="padding:10px;text-align:center;background:#fff;border-bottom:1px solid #e0d4c0">' +
-    '<button type="button" class="bouton" onclick="document.getElementById(\'facture-iframe\').contentWindow.print()">Imprimer</button></div>' +
+    '<button type="button" class="boutons" onclick="document.getElementById(\'facture-iframe\').contentWindow.print()">Imprimer</button></div>' +
     '<iframe id="facture-iframe" style="flex:1;border:0;width:100%"></iframe>';
   document.body.appendChild(voile);
   const iframe = document.getElementById('facture-iframe');
@@ -1254,7 +1254,7 @@ function appliquerContenu(c) {
     set('contenu-accueil-cta', c.accueil_cta);
 const ctaSpan = document.getElementById('contenu-accueil-cta');
 if (ctaSpan) setTimeout(() => { ctaSpan.classList.add('visible'); }, 50);
-    const ctaBouton = document.querySelector('a.bouton.invisible');
+    const ctaBouton = document.querySelector('a.boutons.invisible');
     if (ctaBouton) ctaBouton.classList.remove('invisible');
     set('contenu-accueil-stat-label', c.accueil_stat_label);
     set('contenu-accueil-stat-valeur', c.accueil_stat_valeur);

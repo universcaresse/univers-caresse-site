@@ -433,11 +433,11 @@ function efRendreLigneSaisie() {
       .join('');
 
     colFournHtml =
-      '<select class="form-ctrl" id="ef-cat-fourn" onchange="efOnChangeCatFourn()">' +
+      '<select class="controle" id="ef-cat-fourn" onchange="efOnChangeCatFourn()">' +
         '<option value="">— Catégorie fourn. —</option>' + optsCatFourn +
         '<option value="__nouveau__">+ Nouvelle catégorie…</option>' +
       '</select>' +
-      '<select class="form-ctrl" id="ef-nom-fourn" onchange="efOnChangeNomFourn()" style="margin-top:4px">' +
+      '<select class="controle" id="ef-nom-fourn" onchange="efOnChangeNomFourn()" style="margin-top:4px">' +
         '<option value="">— Nom fourn. —</option>' +
       '</select>';
   } else {
@@ -445,10 +445,10 @@ function efRendreLigneSaisie() {
   }
 
   var colUCHtml =
-    '<select class="form-ctrl" id="ef-cat-uc" onchange="efOnChangeCatUC()">' +
+    '<select class="controle" id="ef-cat-uc" onchange="efOnChangeCatUC()">' +
       '<option value="">— Cat. UC —</option>' + optsCatUC +
     '</select>' +
-    '<select class="form-ctrl" id="ef-nom-uc" onchange="efOnChangeNomUC()" style="margin-top:4px">' +
+    '<select class="controle" id="ef-nom-uc" onchange="efOnChangeNomUC()" style="margin-top:4px">' +
       '<option value="">— Nom UC —</option>' +
     '</select>';
 
@@ -458,17 +458,17 @@ function efRendreLigneSaisie() {
     '<td>' + colFournHtml + '</td>' +
     '<td>' + colUCHtml + '</td>' +
     '<td>' +
-      '<select class="form-ctrl" id="ef-format" onchange="efOnChangeFormat()">' +
+      '<select class="controle" id="ef-format" onchange="efOnChangeFormat()">' +
         '<option value="">— Format —</option>' +
         '<option value="__nouveau__">+ Nouveau format…</option>' +
       '</select>' +
     '</td>' +
-    '<td><input type="text" inputmode="decimal" class="form-ctrl" id="ef-qte" placeholder="Qté" oninput="efMajLigneTotal()"></td>' +
-    '<td><input type="text" inputmode="decimal" class="form-ctrl" data-argent id="ef-prix" placeholder="Prix $" oninput="efMajLigneTotal()"></td>' +
+    '<td><input type="text" inputmode="decimal" class="controle" id="ef-qte" placeholder="Qté" oninput="efMajLigneTotal()"></td>' +
+    '<td><input type="text" inputmode="decimal" class="controle" data-argent id="ef-prix" placeholder="Prix $" oninput="efMajLigneTotal()"></td>' +
     '<td id="ef-total-ligne">—</td>' +
     '<td>' +
-      '<button class="bouton bouton-petit" id="ef-btn-ajouter" onclick="efAjouterLigne()" title="Ajouter">+</button>' +
-      '<button class="bouton bouton-petit bouton-secondaire cache" id="ef-btn-annuler-edit" onclick="efAnnulerEdit()" title="Annuler">✕</button>' +
+      '<button class="boutons boutons-petit" id="ef-btn-ajouter" onclick="efAjouterLigne()" title="Ajouter">+</button>' +
+      '<button class="boutons boutons-petit cache" id="ef-btn-annuler-edit" onclick="efAnnulerEdit()" title="Annuler">✕</button>' +
     '</td>';
   tbody.appendChild(tr);
 }
@@ -794,8 +794,8 @@ function efRendreLignesSauvegardees() {
       '<td>' + formaterPrix(l.prixTotal) + '</td>' +
       '<td>' +
         '<div style="display:flex;flex-direction:column;gap:4px;align-items:center">' +
-          '<button class="bouton bouton-petit bouton-secondaire" onclick="efEditerLigne(' + idx + ')" style="width:100%">✏️</button>' +
-          '<button class="bouton bouton-petit bouton-rouge" onclick="efSupprimerLigne(' + idx + ')" style="width:100%">✕</button>' +
+          '<button class="boutons boutons-petit" onclick="efEditerLigne(' + idx + ')" style="width:100%">✏️</button>' +
+          '<button class="boutons boutons-petit boutons-rouge" onclick="efSupprimerLigne(' + idx + ')" style="width:100%">✕</button>' +
         '</div>' +
       '</td>';
     if (ligneSaisie) tbody.insertBefore(tr, ligneSaisie);

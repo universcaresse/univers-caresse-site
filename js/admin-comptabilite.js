@@ -98,28 +98,28 @@ async function pcVoirRattrapage() {
 
   html += '<div class="texte-secondaire" style="font-size:0.85rem;margin-bottom:10px">'
     + 'Chaque écriture sera inscrite à <strong>sa date d\'origine</strong>. Celles qui existent déjà sont sautées — aucun doublon possible.</div>'
-    + '<button class="bouton bouton-petit" onclick="pcLancerRattrapage()">Inscrire ces ' + total + ' écritures</button>'
+    + '<button class="boutons boutons-petit" onclick="pcLancerRattrapage()">Inscrire ces ' + total + ' écritures</button>'
     + '</div>';
 
   zone.innerHTML = html;
 }
 
-async function pcLancerRattrapage() {
-  if (!confirm('Inscrire les écritures manquantes au journal ?\n\nChacune portera sa date d\'origine. Rien ne sera effacé, et ce qui a déjà son écriture est sauté.')) return;
+function pcLancerRattrapage() {
+  confirmerAction('Inscrire les écritures manquantes au journal ? Chacune portera sa date d\'origine. Rien ne sera effacé, et ce qui a déjà son écriture est sauté.', async () => {
+    const zone = document.getElementById('rattrapage-resultat');
+    if (zone) zone.innerHTML = '<div class="texte-secondaire">J\'inscris…</div>';
 
-  const zone = document.getElementById('rattrapage-resultat');
-  if (zone) zone.innerHTML = '<div class="texte-secondaire">J\'inscris…</div>';
+    const res = await appelAPIPost('lancerRattrapageComptable');
+    if (!res || !res.success) {
+      afficherMsg('plan-comptable', (res && res.message) ? res.message : 'Rattrapage refusé.', 'erreur');
+      if (zone) zone.innerHTML = '';
+      return;
+    }
 
-  const res = await appelAPIPost('lancerRattrapageComptable');
-  if (!res || !res.success) {
-    afficherMsg('plan-comptable', (res && res.message) ? res.message : 'Rattrapage refusé.', 'erreur');
+    afficherMsg('plan-comptable', '✅ ' + res.inscrites + ' écriture' + (res.inscrites > 1 ? 's' : '') + ' inscrite' + (res.inscrites > 1 ? 's' : '') + ' au journal.');
     if (zone) zone.innerHTML = '';
-    return;
-  }
-
-  afficherMsg('plan-comptable', '✅ ' + res.inscrites + ' écriture' + (res.inscrites > 1 ? 's' : '') + ' inscrite' + (res.inscrites > 1 ? 's' : '') + ' au journal.');
-  if (zone) zone.innerHTML = '';
-  chargerPlanComptable(); // recharge l'alarme, qui devrait s'être vidée
+    chargerPlanComptable(); // recharge l'alarme, qui devrait s'être vidée
+  }, 'Inscrire');
 }
 
 // Nom de la classe selon le premier chiffre du numéro
@@ -914,7 +914,7 @@ function glAfficher() {
     });
 
     html += '<div class="bloc" style="margin-bottom:18px">' +
-      '<div class="accroche">' + echapperHtml(String(c.numero) + ' — ' + (c.nom || '')) + '</div>' +
+      '<div class="section-label">' + echapperHtml(String(c.numero) + ' — ' + (c.nom || '')) + '</div>' +
       corps +
       '<div class="lignetotal"><span class="lignetotal-libelle moyen">Solde au ' + echapperHtml(fin) + '</span><span>' + formaterPrix(solde) + '</span></div>' +
       '</div>';

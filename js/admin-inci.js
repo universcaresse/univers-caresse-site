@@ -85,11 +85,11 @@ const filtreStatut = document.querySelector('[data-filtre-statut].actif')?.datas
     bloc.dataset.cat = cat;
     bloc.innerHTML = `
       <div class="form-panel-header" onclick="inciToggleAccordeon(this)" style="cursor:pointer">
-        <div class="form-panel-titre">${cat}</div>
+        <div class="titre">${cat}</div>
         <div style="display:flex;gap:8px;align-items:center">
-          ${nbSansInci > 0 ? `<span class="badge-statut-cours">${nbSansInci} 🔴</span>` : ''}
-          ${nbSansPrix > 0 ? `<span class="badge-statut-cours">${nbSansPrix} 💲</span>` : ''}
-          <span class="badge-statut-ok">${nbInci} ✅</span>
+          ${nbSansInci > 0 ? `<span class="statut">${nbSansInci} 🔴</span>` : ''}
+          ${nbSansPrix > 0 ? `<span class="statut">${nbSansPrix} 💲</span>` : ''}
+          <span class="statut statut-regle">${nbInci} ✅</span>
         </div>
       </div>
       <div class="form-body inci-accord-body cache">
@@ -122,25 +122,25 @@ function inciRendreLigne(l, cat, uid) {
     <tr class="accordeon-detail cache" id="${id}-detail" data-ing-id="${l.ing_id || ''}">
       <td colspan="5">
         <div class="form-groupe">
-          <label class="form-label">INCI</label>
-          <textarea class="form-ctrl" id="${id}-inci" rows="3">${(l.inci || '').replace(/</g, '&lt;')}</textarea>
+          <label class="libelle">INCI</label>
+          <textarea class="controle" id="${id}-inci" rows="3">${(l.inci || '').replace(/</g, '&lt;')}</textarea>
         </div>
         <div class="form-groupe">
-          <label class="form-label">Nom botanique</label>
-          <input type="text" class="form-ctrl" id="${id}-bot" value="${(l.nom_botanique || '').replace(/"/g, '&quot;')}">
+          <label class="libelle">Nom botanique</label>
+          <input type="text" class="controle" id="${id}-bot" value="${(l.nom_botanique || '').replace(/"/g, '&quot;')}">
         </div>
         <div class="form-groupe">
-          <label class="form-label">Note olfactive</label>
-          <input type="text" class="form-ctrl" id="${id}-note" value="${(l.note_olfactive || '').replace(/"/g, '&quot;')}">
+          <label class="libelle">Note olfactive</label>
+          <input type="text" class="controle" id="${id}-note" value="${(l.note_olfactive || '').replace(/"/g, '&quot;')}">
         </div>
         ${l.source ? `<div class="form-groupe">
-          <label class="form-label">Données fournisseur</label>
-          <textarea class="form-ctrl" id="${id}-scraping" rows="4" readonly placeholder="Chargement…"></textarea>
+          <label class="libelle">Données fournisseur</label>
+          <textarea class="controle" id="${id}-scraping" rows="4" readonly placeholder="Chargement…"></textarea>
         </div>` : ''}
         <hr class="separateur">
         <div class="form-actions">
           <span></span>
-          <button class="bouton bouton-petit" onclick="inciValider('${id}','${nomSafe}','${catSafe}','${l.ing_id||''}')">Sauvegarder</button>
+          <button class="boutons boutons-petit" onclick="inciValider('${id}','${nomSafe}','${catSafe}','${l.ing_id||''}')">Sauvegarder</button>
         </div>
       </td>
     </tr>`;

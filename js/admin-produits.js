@@ -284,13 +284,12 @@ async function afficherProduits(conserverFiltre) {
 
           // Badge de statut 
           var badgeStatut = 'Test';
-          var badgeClass = 'test';
-          if (pro.statut === 'public') { badgeStatut = 'Public'; badgeClass = ''; }
-          else if (pro.statut === 'archive') { badgeStatut = 'Archivé'; badgeClass = 'archive'; }
+          if (pro.statut === 'public') badgeStatut = 'Public';
+          else if (pro.statut === 'archive') badgeStatut = 'Archivé';
 
           div.innerHTML =
             '<div class="carte-visuel">' +
-              '<span class="carte-statut-badge' + (badgeClass ? ' ' + badgeClass : '') + '">' + badgeStatut + '</span>' +
+              '<div class="statut-sur-photo">' + etiquetteStatut(pro.statut, badgeStatut) + '</div>' +
               '<div class="carte-couleur">' +
                 (pro.image_url
                   ? '<img src="' + pro.image_url + '" alt="' + pro.nom + '" onerror="this.style.display=\'none\'">'
@@ -349,7 +348,7 @@ function injecterBoutonActualiser() {
   if (!btnNouveau || !btnNouveau.parentNode) return;
   var btn = document.createElement('button');
   btn.id = 'btn-actualiser-produits';
-  btn.className = 'bouton2';
+  btn.className = 'boutons boutons-contour';
   btn.style.marginRight = '8px';
   btn.textContent = '↺ Actualiser';
   btn.onclick = actualiserProduits;
@@ -586,24 +585,24 @@ function ouvrirFicheProduit(pro_id) {
     '<div class="fiche-grille">' +
       '<div class="fiche-champ"><span class="fiche-label">Collection</span><span class="fiche-valeur">' + ((col && col.nom) || '—') + '</span></div>' +
       '<div class="fiche-champ"><span class="fiche-label">Gamme</span><span class="fiche-valeur">' + ((gam && gam.nom) || '—') + '</span></div>' +
-      '<div class="fiche-champ"><span class="fiche-label">Statut</span><span class="fiche-valeur">' + (pro.statut || 'test') + '</span></div>' +
+      '<div class="fiche-champ"><span class="fiche-label">Statut</span><span class="fiche-valeur">' + etiquetteStatut(pro.statut, { public: 'Public', archive: 'Archivé' }[pro.statut] || 'Test') + '</span></div>' +
       '<div class="fiche-champ"><span class="fiche-label">Cure</span><span class="fiche-valeur">' + cureAffichage + '</span></div>' +
       '<div class="fiche-champ"><span class="fiche-label">Surgras</span><span class="fiche-valeur">' + surgrasAffichage + '</span></div>' +
       '<div class="fiche-champ"><span class="fiche-label">Couleur HEX</span><span class="fiche-valeur">' + (pro.couleur_hex || '—') + '</span></div>' +
     '</div>' +
-    '<div class="fiche-section-titre">Description</div>' +
+    '<div class="section-label">Description</div>' +
     '<div class="fiche-texte">' + (pro.description || '—') + '</div>' +
-    '<div class="fiche-section-titre">Description pour emballage</div>' +
+    '<div class="section-label">Description pour emballage</div>' +
     '<div class="fiche-texte">' + (pro.desc_emballage || '—') + '</div>' +
-    '<div class="fiche-section-titre">Avertissement</div>' +
+    '<div class="section-label">Avertissement</div>' +
     '<div class="fiche-texte">' + (pro.avertissement || '—') + '</div>' +
-    '<div class="fiche-section-titre">Mode d\'emploi</div>' +
+    '<div class="section-label">Mode d\'emploi</div>' +
     '<div class="fiche-texte">' + (pro.mode_emploi || '—') + '</div>' +
-    '<div class="fiche-section-titre">Instructions</div>' +
+    '<div class="section-label">Instructions</div>' +
     '<div class="fiche-texte">' + (pro.instructions || '—') + '</div>' +
-    '<div class="fiche-section-titre">Notes</div>' +
+    '<div class="section-label">Notes</div>' +
     '<div class="fiche-texte">' + (pro.notes || '—') + '</div>' +
-    '<div class="fiche-section-titre">Ingrédients</div>' +
+    '<div class="section-label">Ingrédients</div>' +
     '<div class="fiche-ingredient fiche-ingredient-labels">' +
       '<span class="fiche-ing-nom">Nom</span>' +
       '<span class="fiche-ing-inci">INCI</span>' +
@@ -611,28 +610,28 @@ function ouvrirFicheProduit(pro_id) {
       '<span class="fiche-ing-qte">Prix</span>' +
     '</div>' +
     '<div class="fiche-ingredients">' + ingsHtml + '</div>' +
-    '<div class="fiche-section-titre">Liste INCI pour étiquette</div>' +
+    '<div class="section-label">Liste INCI pour étiquette</div>' +
     '<div class="fiche-inci-etiquette">' + inciLabelHtml + '</div>' +
-    '<div class="fiche-section-titre">Formats disponibles</div>' +
+    '<div class="section-label">Formats disponibles</div>' +
     formatsHtml +
     '';
 
   // Le bouton rouge (Supprimer ou Archiver) seulement quand c'est possible; l'état est relu au serveur en arrière-plan
   afficherBoutonRougeProduit(pro_id);
   appelAPI('getEtatProduits').then(function(r) { majEtatsProduits(r); afficherBoutonRougeProduit(pro_id); });
-  var btnSupp = document.querySelector('#fiche-recette .form-actions .bouton-rouge');
+  var btnSupp = document.querySelector('#fiche-recette .form-actions .boutons-rouge');
   if (btnSupp) {
     var conteneurActions = btnSupp.parentElement;
     if (conteneurActions && !conteneurActions.querySelector('[data-bouton-export]')) {
       var btnGraphiste = document.createElement('button');
-      btnGraphiste.className = 'bouton bouton-vert-pale';
+      btnGraphiste.className = 'boutons boutons-gris';
       btnGraphiste.dataset.boutonExport = 'graphiste';
       btnGraphiste.textContent = 'Pour graphiste';
       btnGraphiste.onclick = ouvrirModalExportGraphiste;
       conteneurActions.appendChild(btnGraphiste);
 
       var btnPdf = document.createElement('button');
-      btnPdf.className = 'bouton bouton-vert-pale';
+      btnPdf.className = 'boutons boutons-gris';
       btnPdf.dataset.boutonExport = 'pdf';
       btnPdf.textContent = 'Fiche recette (PDF)';
       btnPdf.onclick = ouvrirModalExportPdf;
@@ -782,7 +781,7 @@ function actionRougeProduit(pro_id) {
 }
 
 function afficherBoutonRougeProduit(pro_id) {
-  var btn = document.querySelector('#fiche-recette .form-actions .bouton-rouge');
+  var btn = document.querySelector('#fiche-recette .form-actions .boutons-rouge');
   if (!btn || !produitActif || produitActif.pro_id !== pro_id) return;
   var action = actionRougeProduit(pro_id);
   btn.textContent = action === 'archiver' ? 'Archiver' : 'Supprimer';
@@ -791,7 +790,7 @@ function afficherBoutonRougeProduit(pro_id) {
   var btnDes = btn.parentElement.querySelector('[data-bouton-desarchiver]');
   if (!btnDes) {
     btnDes = document.createElement('button');
-    btnDes.className = 'bouton';
+    btnDes.className = 'boutons';
     btnDes.dataset.boutonDesarchiver = '1';
     btnDes.textContent = 'Désarchiver';
     btnDes.onclick = function() { if (produitActif) desarchiverProduit(produitActif.pro_id); };
@@ -1378,22 +1377,22 @@ function rafraichirListeIngredientsRecette() {
                   (listesDropdown.fullData || []).find(function(d) { return d.nom_UC === ing.nom; }) || {};
     var inciVal = (inciObj.inci || '').trim();
     return '<div class="ingredient-rangee">' +
-      '<select class="form-ctrl ing-type" onchange="onChangeIngredientType(' + i + ', this.value)">' +
+      '<select class="controle ing-type" onchange="onChangeIngredientType(' + i + ', this.value)">' +
         '<option value="">— Type —</option>' +
         cats.map(function(t) {
           return '<option value="' + t + '" ' + (ing.type === t ? 'selected' : '') + '>' + ((listesDropdown.categoriesMap || {})[t] || t) + '</option>';
         }).join('') +
         '</select>' +
-      '<select class="form-ctrl ing-nom" onchange="onChangeIngredientNom(' + i + ', this.value)">' +
+      '<select class="controle ing-nom" onchange="onChangeIngredientNom(' + i + ', this.value)">' +
         '<option value="">— Ingrédient —</option>' +
         ingsDeType.map(function(d) {
           return '<option value="' + d.nom_UC + '" ' + (ing.nom === d.nom_UC ? 'selected' : '') + '>' + d.nom_UC + '</option>';
         }).join('') +
         '<option value="__nouvel_ing__">+ Nouvel ingrédient...</option>' +
       '</select>' +
-      '<input type="text" class="form-ctrl ing-inci' + (inciVal ? '' : ' ing-inci-manquant') + '" readonly placeholder="INCI manquant" value="' + inciVal + '">' +
-      '<input type="text" inputmode="decimal" class="form-ctrl ing-qte" value="' + (ing.quantite || '') + '" placeholder="g" onchange="ingredientsRecette[' + i + '].quantite=nombreSaisi(this.value)">' +
-      '<button class="bouton bouton-petit bouton-rouge" onclick="supprimerIngredientRecette(' + i + ')">✕</button>' +
+      '<input type="text" class="controle ing-inci' + (inciVal ? '' : ' ing-inci-manquant') + '" readonly placeholder="INCI manquant" value="' + inciVal + '">' +
+      '<input type="text" inputmode="decimal" class="controle ing-qte" value="' + (ing.quantite || '') + '" placeholder="g" onchange="ingredientsRecette[' + i + '].quantite=nombreSaisi(this.value)">' +
+      '<button class="boutons boutons-petit boutons-rouge" onclick="supprimerIngredientRecette(' + i + ')">✕</button>' +
     '</div>';
   }).join('');
 }
@@ -1566,28 +1565,28 @@ async function confirmerModalNouvelIngredient() {
 
 function creerModalNouvelIngredient() {
   var modal = document.createElement('div');
-  modal.className = 'modal-admin-overlay';
+  modal.className = 'voile';
   modal.id = 'modal-nouvel-ing-produit';
   modal.innerHTML =
-    '<div class="modal-admin">' +
-      '<div class="modal-admin-header">' +
-        '<div class="modal-admin-titre">Nouvel ingrédient</div>' +
-        '<button class="btn-fermer-panneau" onclick="fermerModalNouvelIngredient()" title="Fermer">✕</button>' +
+    '<div class="modale">' +
+      '<div class="modale-entete">' +
+        '<div class="titre">Nouvel ingrédient</div>' +
+        '<button class="boutons-fermer" onclick="fermerModalNouvelIngredient()" title="Fermer">✕</button>' +
       '</div>' +
-      '<div class="modal-admin-body">' +
+      '<div class="modale-corps">' +
         '<div class="form-groupe">' +
-          '<label class="form-label">Catégorie</label>' +
-          '<select class="form-ctrl" id="modal-nouvel-ing-cat"></select>' +
+          '<label class="libelle">Catégorie</label>' +
+          '<select class="controle" id="modal-nouvel-ing-cat"></select>' +
         '</div>' +
         '<div class="form-groupe">' +
-          '<label class="form-label">Nom de l\'ingrédient</label>' +
-          '<input type="text" class="form-ctrl" id="modal-nouvel-ing-nom" placeholder="Ex: Cire émulsifiante">' +
+          '<label class="libelle">Nom de l\'ingrédient</label>' +
+          '<input type="text" class="controle" id="modal-nouvel-ing-nom" placeholder="Ex: Cire émulsifiante">' +
         '</div>' +
       '</div>' +
-      '<div class="modal-admin-body">' +
+      '<div class="modale-corps">' +
         '<div class="form-actions">' +
-          '<button class="bouton bouton-petit bouton-contour" onclick="fermerModalNouvelIngredient()">Annuler</button>' +
-          '<button class="bouton bouton-petit" onclick="confirmerModalNouvelIngredient()">Confirmer</button>' +
+          '<button class="boutons boutons-petit boutons-contour" onclick="fermerModalNouvelIngredient()">Annuler</button>' +
+          '<button class="boutons boutons-petit" onclick="confirmerModalNouvelIngredient()">Confirmer</button>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -1700,48 +1699,48 @@ function rafraichirListeFormatsRecette() {
       var catEmb = e.cat_id || '';
       var ingsDecat = catEmb ? (listesDropdown.fullData || []).filter(function(d) { return d.cat_id === catEmb; }) : [];
       return '<div class="ingredient-rangee">' +
-        '<select class="form-ctrl" onchange="emballagesRecette[\'' + fid + '\'][' + j + '].cat_id=this.value; emballagesRecette[\'' + fid + '\'][' + j + '].ing_id=\'\'; emballagesRecette[\'' + fid + '\'][' + j + '].nom=\'\'; rafraichirListeFormatsRecette()">' +
+        '<select class="controle" onchange="emballagesRecette[\'' + fid + '\'][' + j + '].cat_id=this.value; emballagesRecette[\'' + fid + '\'][' + j + '].ing_id=\'\'; emballagesRecette[\'' + fid + '\'][' + j + '].nom=\'\'; rafraichirListeFormatsRecette()">' +
           '<option value="">— Catégorie —</option>' +
           catsEmb.map(function(c) { return '<option value="' + c + '" ' + (catEmb === c ? 'selected' : '') + '>' + ((listesDropdown.categoriesMap || {})[c] || c) + '</option>'; }).join('') +
         '</select>' +
-        '<select class="form-ctrl" onchange="onChangeEmballageNom(\'' + fid + '\',' + j + ', this.value)">' +
+        '<select class="controle" onchange="onChangeEmballageNom(\'' + fid + '\',' + j + ', this.value)">' +
           '<option value="">— Nom UC —</option>' +
           ingsDecat.map(function(d) { return '<option value="' + d.ing_id + '" ' + (d.ing_id === e.ing_id ? 'selected' : '') + '>' + d.nom_UC + '</option>'; }).join('') +
           '<option value="__nouvel_ing__">+ Nouvel ingrédient...</option>' +
         '</select>' +
-        '<button class="bouton bouton-petit bouton-rouge" onclick="supprimerEmballageFormat(\'' + fid + '\',' + j + ')">✕</button>' +
+        '<button class="boutons boutons-petit boutons-rouge" onclick="supprimerEmballageFormat(\'' + fid + '\',' + j + ')">✕</button>' +
       '</div>';
     }).join('');
 
     return '<div class="form-panel visible">' +
       '<div class="form-panel-header">' +
-        '<span class="form-panel-titre">Format ' + (i + 1) + '</span>' +
-        '<label class="form-label"><input type="checkbox" ' + (f.actif !== false ? 'checked' : '') + ' onchange="formatsRecette[' + i + '].actif=this.checked"> En vente</label>' +
-        '<button class="bouton bouton-petit bouton-rouge" onclick="supprimerFormatRecette(' + i + ')">✕</button>' +
+        '<span class="titre">Format ' + (i + 1) + '</span>' +
+        '<label class="libelle"><input type="checkbox" ' + (f.actif !== false ? 'checked' : '') + ' onchange="formatsRecette[' + i + '].actif=this.checked"> En vente</label>' +
+        '<button class="boutons boutons-petit boutons-rouge" onclick="supprimerFormatRecette(' + i + ')">✕</button>' +
       '</div>' +
       '<div class="form-body">' +
       '<div class="ingredient-rangee" style="margin-bottom:4px">' +
-  '<span class="form-label" style="flex:1">Contenu net</span>' +
-  '<span class="form-label" style="flex:1">Unité</span>' +
-  '<span class="form-label" style="flex:1">Nb unités produites</span>' +
-  '<span class="form-label" style="flex:1">Prix de vente ($)</span>' +
-  '<span class="form-label" style="flex:1">Poids pour livraison</span>' +
+  '<span class="libelle" style="flex:1">Contenu net</span>' +
+  '<span class="libelle" style="flex:1">Unité</span>' +
+  '<span class="libelle" style="flex:1">Nb unités produites</span>' +
+  '<span class="libelle" style="flex:1">Prix de vente ($)</span>' +
+  '<span class="libelle" style="flex:1">Poids pour livraison</span>' +
   '<span style="width:32px"></span>' +
 '</div>' +
 '<div class="ingredient-rangee">' +
-  '<input type="text" inputmode="decimal" class="form-ctrl" value="' + (f.poids || '') + '" placeholder="Contenu net" onchange="formatsRecette[' + i + '].poids=this.value.trim() ? String(nombreSaisi(this.value)) : \'\'">' +
-          '<select class="form-ctrl" onchange="formatsRecette[' + i + '].unite=this.value">' +
+  '<input type="text" inputmode="decimal" class="controle" value="' + (f.poids || '') + '" placeholder="Contenu net" onchange="formatsRecette[' + i + '].poids=this.value.trim() ? String(nombreSaisi(this.value)) : \'\'">' +
+          '<select class="controle" onchange="formatsRecette[' + i + '].unite=this.value">' +
             '<option value="g" ' + (f.unite === 'g' ? 'selected' : '') + '>g</option>' +
             '<option value="ml" ' + (f.unite === 'ml' ? 'selected' : '') + '>ml</option>' +
             '<option value="unite" ' + (f.unite === 'unite' ? 'selected' : '') + '>unité</option>' +
           '</select>' +
-          '<input type="text" inputmode="numeric" class="form-ctrl" value="' + (f.nb_unites || '') + '" placeholder="Nb unités produits" onchange="formatsRecette[' + i + '].nb_unites=nombreSaisi(this.value)">' +
-          '<input type="text" inputmode="decimal" data-argent class="form-ctrl" value="' + (f.prix || '') + '" placeholder="Prix $" onchange="formatsRecette[' + i + '].prix=nombreSaisi(this.value)">' +
-          '<input type="text" inputmode="decimal" class="form-ctrl" value="' + (f.poste_gr || '') + '" placeholder="Poids réel (g)" onchange="formatsRecette[' + i + '].poste_gr=nombreSaisi(this.value)">' +
+          '<input type="text" inputmode="numeric" class="controle" value="' + (f.nb_unites || '') + '" placeholder="Nb unités produits" onchange="formatsRecette[' + i + '].nb_unites=nombreSaisi(this.value)">' +
+          '<input type="text" inputmode="decimal" data-argent class="controle" value="' + (f.prix || '') + '" placeholder="Prix $" onchange="formatsRecette[' + i + '].prix=nombreSaisi(this.value)">' +
+          '<input type="text" inputmode="decimal" class="controle" value="' + (f.poste_gr || '') + '" placeholder="Poids réel (g)" onchange="formatsRecette[' + i + '].poste_gr=nombreSaisi(this.value)">' +
         '</div>' +
         '<div class="section-label">Contenant et emballage par unité</div>' +
         lignesEmb +
-        '<button type="button" class="bouton bouton-petit bouton-vert-pale" onclick="ajouterEmballageFormat(\'' + fid + '\')">+ Ajouter un emballage</button>' +
+        '<button type="button" class="boutons boutons-petit boutons-gris" onclick="ajouterEmballageFormat(\'' + fid + '\')">+ Ajouter un emballage</button>' +
       '</div>' +
     '</div>';
   }).join('');
@@ -1867,28 +1866,28 @@ var inciLabel = ings
 
 function creerModalExportGraphiste() {
   var modal = document.createElement('div');
-  modal.className = 'modal-admin-overlay';
+  modal.className = 'voile';
   modal.id = 'modal-export-graphiste';
   modal.innerHTML =
-    '<div class="modal-admin">' +
-      '<div class="modal-admin-header">' +
-        '<div class="modal-admin-titre">Envoyer au graphiste</div>' +
-        '<button class="btn-fermer-panneau" onclick="fermerModalExportGraphiste()" title="Fermer">✕</button>' +
+    '<div class="modale">' +
+      '<div class="modale-entete">' +
+        '<div class="titre">Envoyer au graphiste</div>' +
+        '<button class="boutons-fermer" onclick="fermerModalExportGraphiste()" title="Fermer">✕</button>' +
       '</div>' +
-     '<div class="modal-admin-body">' +
+     '<div class="modale-corps">' +
         '<div class="form-groupe">' +
-          '<label class="form-label">Adresse courriel destinataire</label>' +
-          '<input type="text" class="form-ctrl" id="modal-export-graphiste-email" placeholder="exemple@domaine.com">' +
+          '<label class="libelle">Adresse courriel destinataire</label>' +
+          '<input type="text" class="controle" id="modal-export-graphiste-email" placeholder="exemple@domaine.com">' +
         '</div>' +
         '<div class="form-groupe">' +
-          '<label class="form-label">Commentaire / instructions</label>' +
-          '<textarea class="form-ctrl" id="modal-export-graphiste-commentaire" rows="3" placeholder="Ex: Modifier la photo, ajouter le slogan..."></textarea>' +
+          '<label class="libelle">Commentaire / instructions</label>' +
+          '<textarea class="controle" id="modal-export-graphiste-commentaire" rows="3" placeholder="Ex: Modifier la photo, ajouter le slogan..."></textarea>' +
         '</div>' +
       '</div>' +
-      '<div class="modal-admin-body">' +
+      '<div class="modale-corps">' +
         '<div class="form-actions">' +
-          '<button class="bouton bouton-petit bouton-contour" onclick="fermerModalExportGraphiste()">Annuler</button>' +
-          '<button class="bouton bouton-petit" id="btn-envoyer-graphiste" onclick="envoyerExportGraphiste()">Envoyer</button>' +
+          '<button class="boutons boutons-petit boutons-contour" onclick="fermerModalExportGraphiste()">Annuler</button>' +
+          '<button class="boutons boutons-petit" id="btn-envoyer-graphiste" onclick="envoyerExportGraphiste()">Envoyer</button>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -2015,7 +2014,7 @@ async function genererExportPdf() {
 
 function creerModalExportPdf() {
   var modal = document.createElement('div');
-  modal.className = 'modal-admin-overlay';
+  modal.className = 'voile';
   modal.id = 'modal-export-pdf';
   var champsHtml = CHAMPS_PDF_DISPONIBLES.map(function(c) {
     return '<label style="display:block;padding:6px 0;cursor:pointer">' +
@@ -2023,19 +2022,19 @@ function creerModalExportPdf() {
     '</label>';
   }).join('');
   modal.innerHTML =
-    '<div class="modal-admin" style="max-width:500px">' +
-      '<div class="modal-admin-header">' +
-        '<div class="modal-admin-titre">Exporter fiche recette (PDF)</div>' +
-        '<button class="btn-fermer-panneau" onclick="fermerModalExportPdf()" title="Fermer">✕</button>' +
+    '<div class="modale" style="max-width:500px">' +
+      '<div class="modale-entete">' +
+        '<div class="titre">Exporter fiche recette (PDF)</div>' +
+        '<button class="boutons-fermer" onclick="fermerModalExportPdf()" title="Fermer">✕</button>' +
       '</div>' +
-      '<div class="modal-admin-body">' +
+      '<div class="modale-corps">' +
         '<p style="font-size:0.85rem;color:var(--gris);margin-bottom:12px">Cochez les champs à inclure dans le PDF :</p>' +
         '<div style="max-height:400px;overflow-y:auto;border:1px solid var(--beige);padding:12px;border-radius:4px">' + champsHtml + '</div>' +
       '</div>' +
-      '<div class="modal-admin-body">' +
+      '<div class="modale-corps">' +
         '<div class="form-actions">' +
-          '<button class="bouton bouton-petit bouton-contour" onclick="fermerModalExportPdf()">Annuler</button>' +
-          '<button class="bouton bouton-petit" id="btn-generer-pdf" onclick="genererExportPdf()">Générer le PDF</button>' +
+          '<button class="boutons boutons-petit boutons-contour" onclick="fermerModalExportPdf()">Annuler</button>' +
+          '<button class="boutons boutons-petit" id="btn-generer-pdf" onclick="genererExportPdf()">Générer le PDF</button>' +
         '</div>' +
       '</div>' +
     '</div>';

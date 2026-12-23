@@ -55,8 +55,8 @@ async function chargerInventaire() {
     html += `
       <div class="form-panel visible">
         <div class="form-panel-header" onclick="inciToggleAccordeon(this)" style="cursor:pointer">
-          <div class="form-panel-titre">${nomCat}</div>
-          <span class="badge-statut-ok">${parCat[cat].length} ingrédient(s)</span>
+          <div class="titre">${nomCat}</div>
+          <span class="texte-secondaire">${parCat[cat].length} ingrédient(s)</span>
         </div>
         <div class="form-body inci-accord-body cache">
           <div class="tableau-wrap">
@@ -114,8 +114,8 @@ let html  = '';
     html += `
       <div class="form-panel visible">
         <div class="form-panel-header" onclick="inciToggleAccordeon(this)" style="cursor:pointer">
-          <div class="form-panel-titre">${nomCat}</div>
-          <span class="badge-statut-ok">${parCat[cat].length} ingrédient(s)</span>
+          <div class="titre">${nomCat}</div>
+          <span class="texte-secondaire">${parCat[cat].length} ingrédient(s)</span>
         </div>
         <div class="form-body inci-accord-body cache">
           <div class="tableau-wrap">
