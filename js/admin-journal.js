@@ -147,7 +147,7 @@ function jgRecalculerBalance() {
     if (balance)            txt += '  ·  ✅ balancé';
     else if (totalDebit || totalCredit) txt += '  ·  écart ' + formaterPrix(Math.abs(ecart));
     zone.textContent = txt;
-    zone.style.color = balance ? 'var(--vert, #4a7)' : 'var(--rouge)';
+    zone.style.color = balance ? 'var(--primaire)' : 'var(--rouge)';
   }
 
   const btn = document.getElementById('jg-enregistrer');
@@ -231,7 +231,7 @@ function jgAfficherJournal(ecritures) {
       : '';
 
     return ''
-      + '<div style="border-bottom:1px solid var(--beige);padding:12px 0">'
+      + '<div style="border-bottom:1px solid var(--sable);padding:12px 0">'
       +   '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px">'
       +     '<div><strong>J-' + echapperHtml(e.no_ecriture) + '</strong> · ' + echapperHtml(e.date) + ' · ' + echapperHtml(e.libelle)
       +       (e.beneficiaire ? ' <span class="texte-secondaire">— ' + echapperHtml(e.beneficiaire) + '</span>' : '') + '</div>'
@@ -262,12 +262,12 @@ function jgDateCourte(d) {
 // rang : sert à remonter ce qui presse en haut de la liste
 function jgStatutModele(m) {
   if (m.rythme === 'sur-demande' || !m.prochaine_date) {
-    return { texte: 'sur demande', couleur: 'var(--gris)', rang: 3 };
+    return { texte: 'sur demande', couleur: 'var(--grise)', rang: 3 };
   }
   const auj = jgAujourdhui();
   if (m.prochaine_date <  auj) return { texte: 'en retard depuis le ' + jgDateCourte(m.prochaine_date), couleur: 'var(--rouge)', rang: 0 };
   if (m.prochaine_date === auj) return { texte: 'à faire aujourd\'hui', couleur: 'var(--rouge)', rang: 1 };
-  return { texte: 'à venir le ' + jgDateCourte(m.prochaine_date), couleur: 'var(--gris)', rang: 2 };
+  return { texte: 'à venir le ' + jgDateCourte(m.prochaine_date), couleur: 'var(--grise)', rang: 2 };
 }
 
 function jgAfficherModeles(items) {
@@ -288,7 +288,7 @@ function jgAfficherModeles(items) {
   zone.innerHTML = tries.map(m => {
     const s = jgStatutModele(m);
     return ''
-      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--beige);flex-wrap:wrap">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sable);flex-wrap:wrap">'
       +   '<div>'
       +     '<div><strong>' + echapperHtml(m.nom) + '</strong> <span class="texte-secondaire">· ' + jgRythmeLabel(m.rythme) + '</span></div>'
       +     '<div style="font-size:0.85rem;color:' + s.couleur + '">' + s.texte + '</div>'
@@ -448,7 +448,7 @@ function jgAfficherDepots(items) {
       ? '<span class="texte-secondaire">déjà inscrit</span>'
       : '<button class="boutons boutons-petit" onclick="jgInscrireDepot(\'' + echapperHtml(d.payout_id) + '\',\'' + echapperHtml(d.date) + '\')">Inscrire l\'écriture</button>';
     return ''
-      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--beige);flex-wrap:wrap">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sable);flex-wrap:wrap">'
       +   '<div>'
       +     '<div><strong>' + echapperHtml(jgDateCourte(d.date)) + '</strong> — net déposé ' + formaterPrix(d.net) + '</div>'
       +     '<div class="texte-secondaire" style="font-size:0.85rem">brut ' + formaterPrix(d.brut) + ' · frais ' + formaterPrix(d.frais)
@@ -497,7 +497,7 @@ function jgAfficherFraisExpedition(items) {
     return;
   }
   zone.innerHTML = items.map(f => ''
-    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--beige);flex-wrap:wrap">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sable);flex-wrap:wrap">'
     +   '<div><strong>' + echapperHtml(f.cmd_id) + '</strong>'
     +     (f.client ? ' <span class="texte-secondaire">— ' + echapperHtml(f.client) + '</span>' : '') + '</div>'
     +   '<button class="boutons boutons-petit" onclick="jgInscrireFraisExpedition(\'' + echapperHtml(f.cmd_id) + '\')">Inscrire le frais</button>'
@@ -542,7 +542,7 @@ function jgAfficherRemboursementsEtiquette(items) {
     return;
   }
   zone.innerHTML = items.map(r => ''
-    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--beige);flex-wrap:wrap">'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sable);flex-wrap:wrap">'
     +   '<div><strong>' + echapperHtml(r.cmd_id) + '</strong>'
     +     (r.client ? ' <span class="texte-secondaire">— ' + echapperHtml(r.client) + '</span>' : '')
     +     '<div class="texte-secondaire" style="font-size:0.85rem">billet nº ' + echapperHtml(r.billet) + '</div></div>'

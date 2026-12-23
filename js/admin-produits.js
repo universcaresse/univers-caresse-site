@@ -251,7 +251,7 @@ async function afficherProduits(conserverFiltre) {
         if (famData.nom) {
           var titreFam = document.createElement('div');
           titreFam.className = 'recette-famille-titre';
-          titreFam.style.cssText = 'font-size:0.85rem;letter-spacing:0.08em;color:var(--gris);margin:14px 0 6px;text-transform:uppercase;font-weight:500';
+          titreFam.style.cssText = 'font-size:0.85rem;letter-spacing:0.08em;color:var(--grise);margin:14px 0 6px;text-transform:uppercase;font-weight:500';
           titreFam.textContent = famData.nom;
           secGam.appendChild(titreFam);
         }
@@ -544,7 +544,7 @@ function ouvrirFicheProduit(pro_id) {
     if ((!inciObj || !inciObj.inci) && catRequiertInci(inciObj ? inciObj.cat_id : '')) nbSansInci++;
   });
   var avertissementInciHtml = nbSansInci > 0
-    ? '<div class="avertissement-inci" style="background:#fff4e6;border-left:4px solid var(--or);padding:14px 18px;margin:0 0 20px;border-radius:4px;color:var(--gris-fonce);font-size:0.9rem">' +
+    ? '<div class="avertissement-inci" style="background:#fff4e6;border-left:4px solid var(--secondaire);padding:14px 18px;margin:0 0 20px;border-radius:4px;color:var(--grise-foncee);font-size:0.9rem">' +
       '⚠ Cette recette a <strong>' + nbSansInci + ' ingrédient' + (nbSansInci > 1 ? 's' : '') + ' sans code INCI</strong>. Cliquez sur l\'ingrédient concerné pour le compléter.' +
       '</div>'
     : '';
@@ -580,7 +580,7 @@ function ouvrirFicheProduit(pro_id) {
     '<div class="fiche-visuel">' +
       (pro.image_url ? '<img src="' + pro.image_url + '" class="fiche-visuel-photo">' : '') +
       (pro.image_noel_url ? '<img src="' + pro.image_noel_url + '" class="fiche-visuel-photo">' : '') +
-      '<div class="fiche-visuel-hex" style="background:' + (pro.couleur_hex || 'var(--beige)') + '"></div>' +
+      '<div class="fiche-visuel-hex" style="background:' + (pro.couleur_hex || 'var(--sable)') + '"></div>' +
     '</div>' +
     '<div class="fiche-grille">' +
       '<div class="fiche-champ"><span class="fiche-label">Collection</span><span class="fiche-valeur">' + ((col && col.nom) || '—') + '</span></div>' +
@@ -665,30 +665,30 @@ function construireTableauFormats(formats, embItems, stock, coutIngsTotal, CAT_C
     var marge = (f.prix_vente && coutTotal > 0)
       ? ((f.prix_vente - coutTotal) / f.prix_vente * 100).toFixed(1) + ' %' : '—';
     var margeNum = (f.prix_vente && coutTotal > 0) ? (f.prix_vente - coutTotal) / f.prix_vente * 100 : null;
-    var margeCouleur = margeNum === null ? '' : margeNum >= 50 ? 'color:var(--vert)' : margeNum >= 30 ? 'color:var(--or)' : 'color:var(--rouge)';
-    return '<tr style="border-bottom:1px solid var(--beige)">' +
+    var margeCouleur = margeNum === null ? '' : margeNum >= 50 ? 'color:var(--primaire)' : margeNum >= 30 ? 'color:var(--secondaire)' : 'color:var(--rouge)';
+    return '<tr style="border-bottom:1px solid var(--sable)">' +
       '<td style="padding:14px 8px;font-weight:500">' + formaterFormat(f.poids, f.unite) + '</td>' +
-      '<td style="padding:14px 8px;text-align:right;color:var(--gris)">' + (nbUnites || '—') + '</td>' +
+      '<td style="padding:14px 8px;text-align:right;color:var(--grise)">' + (nbUnites || '—') + '</td>' +
       '<td style="padding:14px 8px;text-align:right">' + (coutIngParUnite > 0 ? formaterPrix(coutIngParUnite) : '—') + '</td>' +
       '<td style="padding:14px 8px;text-align:right">' + (coutContenant > 0 ? formaterPrix(coutContenant) : '—') + '</td>' +
       '<td style="padding:14px 8px;text-align:right">' + (coutEmballage > 0 ? formaterPrix(coutEmballage) : '—') + '</td>' +
       '<td style="padding:14px 8px;text-align:right;font-weight:500">' + (coutLot > 0 ? formaterPrix(coutLot) : '—') + '</td>' +
       '<td style="padding:14px 8px;text-align:right">' + (coutTotal > 0 ? formaterPrix(coutTotal) : '—') + '</td>' +
-      '<td style="padding:14px 8px;text-align:right;color:var(--primary);font-weight:500">' + (f.prix_vente ? formaterPrix(f.prix_vente) : '—') + '</td>' +
+      '<td style="padding:14px 8px;text-align:right;color:var(--primaire);font-weight:500">' + (f.prix_vente ? formaterPrix(f.prix_vente) : '—') + '</td>' +
       '<td style="padding:14px 8px;text-align:right;font-weight:500;' + margeCouleur + '">' + marge + '</td>' +
     '</tr>';
   }).join('');
   return '<table style="width:100%;border-collapse:collapse;margin-top:8px"><thead>' +
-    '<tr style="border-bottom:2px solid var(--beige-fonce)">' +
-    '<th style="text-align:left;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--gris);font-weight:500">FORMAT</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--gris);font-weight:500">NB UNITÉS</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--gris);font-weight:500">COÛT ING.</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--gris);font-weight:500">CONTENANT</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--gris);font-weight:500">EMBALLAGE</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--gris);font-weight:500">COÛT TOTAL</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--gris);font-weight:500">COÛT/UNITÉ</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--gris);font-weight:500">PRIX VENTE</th>' +
-    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--gris);font-weight:500">MARGE</th>' +
+    '<tr style="border-bottom:2px solid var(--sable)">' +
+    '<th style="text-align:left;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">FORMAT</th>' +
+    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">NB UNITÉS</th>' +
+    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">COÛT ING.</th>' +
+    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">CONTENANT</th>' +
+    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">EMBALLAGE</th>' +
+    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">COÛT TOTAL</th>' +
+    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">COÛT/UNITÉ</th>' +
+    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">PRIX VENTE</th>' +
+    '<th style="text-align:right;padding:12px 8px;font-size:0.7rem;letter-spacing:0.1em;color:var(--grise);font-weight:500">MARGE</th>' +
     '</tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
@@ -1754,7 +1754,7 @@ function apercuCouleurRecette(input) {
   input.value = val;
   var hexComplet = /^[0-9a-fA-F]{6}$/.test(val) ? '#' + val : '';
   var apercu = document.getElementById('fr-couleur-apercu');
-  if (apercu) apercu.style.background = hexComplet || 'var(--beige)';
+  if (apercu) apercu.style.background = hexComplet || 'var(--sable)';
   var elHex = document.getElementById('fr-couleur');
   if (elHex) elHex.value = hexComplet;
 }
@@ -2028,8 +2028,8 @@ function creerModalExportPdf() {
         '<button class="boutons-fermer" onclick="fermerModalExportPdf()" title="Fermer">✕</button>' +
       '</div>' +
       '<div class="modale-corps">' +
-        '<p style="font-size:0.85rem;color:var(--gris);margin-bottom:12px">Cochez les champs à inclure dans le PDF :</p>' +
-        '<div style="max-height:400px;overflow-y:auto;border:1px solid var(--beige);padding:12px;border-radius:4px">' + champsHtml + '</div>' +
+        '<p style="font-size:0.85rem;color:var(--grise);margin-bottom:12px">Cochez les champs à inclure dans le PDF :</p>' +
+        '<div style="max-height:400px;overflow-y:auto;border:1px solid var(--sable);padding:12px;border-radius:4px">' + champsHtml + '</div>' +
       '</div>' +
       '<div class="modale-corps">' +
         '<div class="form-actions">' +

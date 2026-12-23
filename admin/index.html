@@ -1049,14 +1049,14 @@
               <div class="form-groupe">
                 <label class="libelle">Cure (jours)</label>
                 <input type="text" inputmode="numeric" class="controle" id="fr-cure">
-                <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:0.85rem;color:var(--gris);cursor:pointer">
+                <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:0.85rem;color:var(--grise);cursor:pointer">
                   <input type="checkbox" id="fr-cure-na" onchange="appliquerCureNA()"> Pas applicable
                 </label>
               </div>
               <div class="form-groupe">
                 <label class="libelle">Surgras (%)</label>
                 <input type="text" class="controle" id="fr-surgras">
-                <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:0.85rem;color:var(--gris);cursor:pointer">
+                <label style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:0.85rem;color:var(--grise);cursor:pointer">
                   <input type="checkbox" id="fr-surgras-na" onchange="appliquerSurgrasNA()"> Pas applicable
                 </label>
               </div>
@@ -1101,21 +1101,21 @@
            <div style="display:grid;grid-template-columns:200px 200px 200px;gap:20px;margin-top:8px;justify-content:start">
               <div class="form-groupe">
                 <label class="libelle">Photo principale</label>
-                <div id="fr-image-preview" style="margin-bottom:8px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:0.85rem">Aucune photo</div>
+                <div id="fr-image-preview" style="margin-bottom:8px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--grise);font-size:0.85rem">Aucune photo</div>
                 <button type="button" class="boutons" onclick="ouvrirMediatheque('fr-image-url', 'fr-image-preview', 'Recette')">médiathèque</button>
                 <input type="hidden" id="fr-image-url">
               </div>
               <div class="form-groupe">
                 <label class="libelle">Photo saisonnière</label>
-                <div id="fr-image-preview-noel" style="margin-bottom:8px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:0.85rem">Aucune photo</div>
+                <div id="fr-image-preview-noel" style="margin-bottom:8px;min-height:120px;display:flex;align-items:center;justify-content:center;color:var(--grise);font-size:0.85rem">Aucune photo</div>
                 <button type="button" class="boutons" onclick="ouvrirMediatheque('fr-image-url-noel', 'fr-image-preview-noel', 'Recette Noël')">médiathèque</button>
                 <input type="hidden" id="fr-image-url-noel">
               </div>
               <div class="form-groupe">
                 <label class="libelle">Couleur HEX</label>
-                <div id="fr-couleur-apercu" style="width:120px;height:120px;border:1px solid var(--beige);margin-bottom:8px"></div>
+                <div id="fr-couleur-apercu" style="width:120px;height:120px;border:1px solid var(--sable);margin-bottom:8px"></div>
                 <div style="display:flex;align-items:center;gap:6px">
-                  <span style="font-size:1.1rem;color:var(--gris)">#</span>
+                  <span style="font-size:1.1rem;color:var(--grise)">#</span>
                   <input type="text" class="controle" id="fr-couleur-visible" maxlength="6" placeholder="6 caractères" oninput="apercuCouleurRecette(this)" style="font-family:monospace;letter-spacing:0.05em;text-transform:uppercase">
                 </div>
               </div>
@@ -1178,7 +1178,7 @@
         <!-- Bandeau reprise facture en cours -->
         <div id="ef-bandeau-reprise" class="facture-active-banner cache" style="margin-bottom:16px">
           <div>
-            <div class="facture-active-titre" style="color:var(--gris-fonce)">Facture en cours</div>
+            <div class="facture-active-titre" style="color:var(--grise-foncee)">Facture en cours</div>
             <div class="facture-active-info" id="ef-bandeau-reprise-texte"></div>
           </div>
           <div class="form-actions">
@@ -1253,8 +1253,8 @@
           <!-- Bannière -->
           <div id="ef-banniere" class="facture-active-banner" style="margin-bottom:16px">
             <div>
-              <div class="facture-active-titre" style="color:var(--gris-fonce)">
-                Facture <span id="ef-banniere-numero" style="color:var(--primary)"></span>
+              <div class="facture-active-titre" style="color:var(--grise-foncee)">
+                Facture <span id="ef-banniere-numero" style="color:var(--primaire)"></span>
               </div>
               <div class="facture-active-info"><span id="ef-banniere-fournisseur"></span></div>
             </div>
@@ -1868,7 +1868,7 @@
                 <label class="libelle" id="ven-rabais-libre-label">Rabais</label>
                 <input type="text" inputmode="decimal" class="controle" data-argent id="ven-rabais-libre" placeholder="" oninput="venCalculerTotal()">
               </div>
-              <div id="ven-promo-info" style="display:none;margin-top:12px;padding:12px;background:var(--primary-06);border-left:3px solid var(--primary);font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--gris-fonce)"></div>
+              <div id="ven-promo-info" style="display:none;margin-top:12px;padding:12px;background:var(--primaire-06);border-left:3px solid var(--primaire);font-family:'DM Sans',sans-serif;font-size:0.85rem;color:var(--grise-foncee)"></div>
             </div>
           </div>
 
@@ -2482,7 +2482,7 @@
         <button class="boutons" id="jg-enregistrer" onclick="jgEnregistrer()">Enregistrer l'écriture</button>
         <button class="boutons boutons-contour" onclick="jgOuvrirSaveModele()">Sauvegarder comme modèle</button>
       </div>
-      <div id="jg-modele-save" class="cache" style="margin-top:12px;border-top:1px solid var(--beige);padding-top:12px"></div>
+      <div id="jg-modele-save" class="cache" style="margin-top:12px;border-top:1px solid var(--sable);padding-top:12px"></div>
     </div>
   </div>
 
@@ -3392,7 +3392,7 @@
   <div class="chargement cache" id="loading-references"><span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>Chargement...</div>
   <div id="contenu-references" class="cache">
     <div style="display:flex;gap:0;align-items:flex-start">
-      <div id="ref-liste" style="min-width:220px;border-right:1px solid var(--beige-fonce);padding-right:16px;margin-right:24px"></div>
+      <div id="ref-liste" style="min-width:220px;border-right:1px solid var(--sable);padding-right:16px;margin-right:24px"></div>
       <div id="ref-detail" style="flex:1"></div>
     </div>
   </div>
@@ -3750,7 +3750,7 @@
       <div class="form-actions-vertical" id="fv-boutons">
   <div id="fv-spinner" class="cache" style="text-align:center;padding:16px">
     <span class="spinner"><span></span><span></span><span></span><span></span><span></span></span>
-    <div style="margin-top:8px;font-size:0.85rem;color:var(--gris)">Ouverture de Square…</div>
+    <div style="margin-top:8px;font-size:0.85rem;color:var(--grise)">Ouverture de Square…</div>
   </div>
   
 <div id="fv-boutons-paiement" class="fv-boutons-paiement">
@@ -3821,7 +3821,7 @@
       <div class="titre">Paiement Square complété?</div>
     </div>
     <div class="modale-corps">
-      <p style="text-align:center;font-family:'DM Sans',sans-serif;color:var(--gris);margin-bottom:20px">Confirmer manuellement le résultat du paiement Square</p>
+      <p style="text-align:center;font-family:'DM Sans',sans-serif;color:var(--grise);margin-bottom:20px">Confirmer manuellement le résultat du paiement Square</p>
       <div class="form-actions-vertical">
         <button class="boutons boutons-pleine-largeur fv-btn-comptant" onclick="confirmerPaiementSquareManuel('oui')">OUI — paiement reçu</button>
         <button class="boutons boutons-pleine-largeur boutons-rouge" onclick="confirmerPaiementSquareManuel('non')">NON — annuler</button>

@@ -264,7 +264,7 @@ function remAfficherArticles() {
     const epuise    = a.disponible <= 0;
     const sousTotal = (parseInt(a.qte_rendue) || 0) * (a.prix_rembourse || 0);
     return ''
-      + '<div class="ven-panier-item" style="display:block;padding:10px 0;border-bottom:1px solid var(--beige)">'
+      + '<div class="ven-panier-item" style="display:block;padding:10px 0;border-bottom:1px solid var(--sable)">'
       +   '<div class="ven-panier-nom">' + echapperHtml(a.nom) + ' — ' + echapperHtml(a.format_poids) + ' ' + echapperHtml(a.format_unite) + '</div>'
       +   '<div class="texte-secondaire" style="margin:4px 0">Vendu ' + a.quantite_vendue + ' · déjà remboursé ' + a.quantite_remboursee + ' · disponible ' + a.disponible + '</div>'
       +   (epuise
@@ -527,9 +527,9 @@ async function voirDetailRemboursement(rem_id) {
   (res.items || []).forEach(l => {
     if (l.type === 'produit') {
       const nom = donneesProduits.find(p => p.pro_id === l.pro_id)?.nom || l.pro_id;
-      lignesHtml += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--beige)"><span>${echapperHtml(nom)} (${echapperHtml(l.format_poids)} ${echapperHtml(l.format_unite)}) × ${l.quantite}</span><span>${formaterPrix(l.prix_unitaire * l.quantite)}</span></div>`;
+      lignesHtml += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--sable)"><span>${echapperHtml(nom)} (${echapperHtml(l.format_poids)} ${echapperHtml(l.format_unite)}) × ${l.quantite}</span><span>${formaterPrix(l.prix_unitaire * l.quantite)}</span></div>`;
     } else {
-      lignesHtml += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--beige)"><span>${echapperHtml(l.description)}</span><span>${formaterPrix(l.montant)}</span></div>`;
+      lignesHtml += `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--sable)"><span>${echapperHtml(l.description)}</span><span>${formaterPrix(l.montant)}</span></div>`;
     }
   });
 
@@ -545,11 +545,11 @@ async function voirDetailRemboursement(rem_id) {
         '<button type="button" class="boutons-fermer" id="detail-remb-fermer">✕</button>' +
       '</div>' +
       '<div class="modale-corps">' +
-        '<div style="margin-bottom:12px;font-size:0.9rem;color:var(--gris)">Date : ' + echapperHtml(r.date) + '<br>Client : ' + echapperHtml(r.client || '—') + '</div>' +
+        '<div style="margin-bottom:12px;font-size:0.9rem;color:var(--grise)">Date : ' + echapperHtml(r.date) + '<br>Client : ' + echapperHtml(r.client || '—') + '</div>' +
         '<div class="libelle">Lignes</div>' +
         lignesHtml +
-        '<div style="display:flex;justify-content:space-between;padding:8px 0;margin-top:6px;border-top:2px solid var(--primary);font-weight:600"><span>Total</span><span>' + formaterPrix(r.total) + '</span></div>' +
-        '<div style="margin-top:8px;font-size:0.9rem;color:var(--gris)">Mode : ' + echapperHtml(r.mode_paiement || '—') + '<br>' + etiquetteStatut(r.statut) + '</div>' +
+        '<div style="display:flex;justify-content:space-between;padding:8px 0;margin-top:6px;border-top:2px solid var(--primaire);font-weight:600"><span>Total</span><span>' + formaterPrix(r.total) + '</span></div>' +
+        '<div style="margin-top:8px;font-size:0.9rem;color:var(--grise)">Mode : ' + echapperHtml(r.mode_paiement || '—') + '<br>' + etiquetteStatut(r.statut) + '</div>' +
       '</div>' +
     '</div>';
   document.body.appendChild(overlay);

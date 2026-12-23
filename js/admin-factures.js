@@ -259,10 +259,10 @@ async function voirDetailFacture(ach_id) {
     html += `
       <tr>
         <td style="font-weight:500">${ing?.nom_UC || l.ing_id}</td>
-        <td style="color:var(--gris);font-size:0.78rem">${l.format_qte} ${l.format_unite}</td>
+        <td style="color:var(--grise);font-size:0.78rem">${l.format_qte} ${l.format_unite}</td>
         <td>${l.quantite}</td>
         <td>${formaterPrix(l.prix_unitaire)}</td>
-        <td style="color:var(--primary);font-weight:500">${formaterPrix(l.prix_total)}</td>
+        <td style="color:var(--primaire);font-weight:500">${formaterPrix(l.prix_total)}</td>
       </tr>`;
   });
   html += `</tbody></table></div>`;

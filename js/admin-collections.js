@@ -266,6 +266,6 @@ function apercuCouleurCollection(input) {
   const apercuId = input?.id === 'fc-couleur-hex' ? 'fc-couleur-apercu' : 'fc-couleur-apercu-ligne';
   const apercu  = document.getElementById(apercuId);
   if (!apercu) return;
-  apercu.style.background = /^#[0-9a-fA-F]{6}$/.test(val) ? val : 'var(--beige)';
+  apercu.style.background = /^#[0-9a-fA-F]{6}$/.test(val) ? val : 'var(--sable)';
 }
 

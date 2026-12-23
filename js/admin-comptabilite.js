@@ -48,7 +48,7 @@ function pcRendreAlarme(anomalies) {
       html += '<li>Écriture <strong>' + echapperHtml(a.id) + '</strong> (' + echapperHtml(a.famille) + ') — <strong>sans sa pièce</strong></li>';
     }
   });
-  html += '</ul><div style="margin-top:8px;font-size:0.82rem;color:var(--gris)">Rien ne se répare tout seul — à corriger à la main.</div></div>';
+  html += '</ul><div style="margin-top:8px;font-size:0.82rem;color:var(--grise)">Rien ne se répare tout seul — à corriger à la main.</div></div>';
   zone.innerHTML = html;
 }
 
@@ -75,7 +75,7 @@ async function pcVoirRattrapage() {
     return;
   }
 
-  let html = '<div style="border:1px solid var(--beige);border-radius:6px;padding:12px 14px">'
+  let html = '<div style="border:1px solid var(--sable);border-radius:6px;padding:12px 14px">'
     + '<div style="font-weight:600;margin-bottom:8px">Ce qui manque au journal</div>'
     + '<ul style="margin:0 0 10px 0;padding-left:20px;line-height:1.7">'
     + '<li><strong>' + res.nb_ventes + '</strong> vente' + (res.nb_ventes > 1 ? 's' : '') + ' — ' + formaterPrix(res.total_ventes) + '</li>'
@@ -852,7 +852,7 @@ function glAfficher() {
     const auCredit = net < 0 ? -net : 0;
     totDebit += auDebit; totCredit += auCredit;
     lignesBal +=
-      '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--beige);font-size:0.9rem">' +
+      '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--sable);font-size:0.9rem">' +
         '<span style="width:60px;flex:none" class="texte-secondaire">' + echapperHtml(String(c.numero)) + '</span>' +
         '<span style="flex:1;min-width:120px">' + echapperHtml(c.nom || '') + '</span>' +
         '<span style="width:100px;text-align:right;flex:none">' + (auDebit  ? formaterPrix(auDebit)  : '') + '</span>' +
@@ -862,7 +862,7 @@ function glAfficher() {
 
   const equilibre = Math.abs(totDebit - totCredit) < 0.005;
   let html = `<div class="titre separateur-haut">Balance de vérification au ${fin}</div>` +
-    '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:2px solid var(--primary);font-weight:600;font-size:0.85rem">' +
+    '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:2px solid var(--primaire);font-weight:600;font-size:0.85rem">' +
       '<span style="width:60px;flex:none">Nº</span>' +
       '<span style="flex:1;min-width:120px">Compte</span>' +
       '<span style="width:100px;text-align:right;flex:none">Débit</span>' +
@@ -890,7 +890,7 @@ function glAfficher() {
 
     let solde = ouverture, corps = '';
     corps +=
-      '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--beige);font-size:0.88rem;font-style:italic">' +
+      '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--sable);font-size:0.88rem;font-style:italic">' +
         '<span style="width:52px;flex:none"></span>' +
         '<span style="width:86px;flex:none">' + echapperHtml(finPrec) + '</span>' +
         '<span style="flex:1;min-width:110px">Solde reporté</span>' +
@@ -903,7 +903,7 @@ function glAfficher() {
       const desc = echapperHtml(e.libelle || '') +
         (e.beneficiaire ? ' <span class="texte-secondaire">— ' + echapperHtml(e.beneficiaire) + '</span>' : '');
       corps +=
-        '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--beige);font-size:0.88rem">' +
+        '<div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--sable);font-size:0.88rem">' +
           '<span style="width:52px;flex:none" class="texte-secondaire">J-' + echapperHtml(e.no_ecriture || '') + '</span>' +
           '<span style="width:86px;flex:none">' + echapperHtml(e.date) + '</span>' +
           '<span style="flex:1;min-width:110px">' + desc + '</span>' +
@@ -936,7 +936,7 @@ function imprimerDocumentComptable(zoneId, titre, sousTitre, cleMessage) {
   }
 
   const styles =
-    ':root{--beige:#d8d2c8;--primary:#8b8680;--gris:#8b8680;--rouge:#c44536}' +
+    ':root{--sable:#d8d2c8;--primaire:#8b8680;--grise:#8b8680;--rouge:#c44536}' +
     'body{font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;color:#000;margin:16mm 12mm}' +
     'h1{font-size:15pt;margin:0 0 2mm}' +
     '.sous{font-size:10pt;color:#555;margin:0 0 8mm}' +
@@ -948,7 +948,7 @@ function imprimerDocumentComptable(zoneId, titre, sousTitre, cleMessage) {
     '.texte-secondaire{color:#666}' +
     // Les lignes du bilan tiennent leur mise en page de ton CSS, absent ici : on la redonne
     '.rangeeitem{display:flex;align-items:baseline;justify-content:space-between;gap:6mm;' +
-      'padding:0.8mm 0;border-bottom:1px solid var(--beige)}' +
+      'padding:0.8mm 0;border-bottom:1px solid var(--sable)}' +
     '.rangeeitem-info{flex:1;min-width:0}' +
     '.rangeeitem-titre{display:flex;gap:3mm}' +
     '.numero{color:#666;min-width:13mm;display:inline-block}' +
@@ -1018,7 +1018,7 @@ function brVoirCompte(numero, mode) {
 
   if (mode === 'bilan') {
     corps +=
-      '<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--beige);font-size:0.9rem;font-style:italic">' +
+      '<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--sable);font-size:0.9rem;font-style:italic">' +
         '<span style="width:52px;flex:none"></span>' +
         '<span style="width:86px;flex:none">' + echapperHtml(finPrecedente) + '</span>' +
         '<span style="flex:1;min-width:120px">Solde reporté</span>' +
@@ -1034,7 +1034,7 @@ function brVoirCompte(numero, mode) {
       (e.beneficiaire ? ' <span class="texte-secondaire">— ' + echapperHtml(e.beneficiaire) + '</span>' : '') +
       (e.notes ? ' <span class="texte-secondaire">(' + echapperHtml(e.notes) + ')</span>' : '');
     corps +=
-      '<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--beige);font-size:0.9rem">' +
+      '<div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--sable);font-size:0.9rem">' +
         '<span style="width:52px;flex:none" class="texte-secondaire">J-' + echapperHtml(e.no_ecriture || '') + '</span>' +
         '<span style="width:86px;flex:none">' + echapperHtml(e.date) + '</span>' +
         '<span style="flex:1;min-width:120px">' + desc + '</span>' +
@@ -1049,7 +1049,7 @@ function brVoirCompte(numero, mode) {
   }
 
   const entete = (lignes.length || mode === 'bilan')
-    ? '<div style="display:flex;gap:10px;padding:6px 0;border-bottom:2px solid var(--primary);font-weight:600;font-size:0.85rem">' +
+    ? '<div style="display:flex;gap:10px;padding:6px 0;border-bottom:2px solid var(--primaire);font-weight:600;font-size:0.85rem">' +
         '<span style="width:52px;flex:none">Nº</span>' +
         '<span style="width:86px;flex:none">Date</span>' +
         '<span style="flex:1;min-width:120px">Description</span>' +

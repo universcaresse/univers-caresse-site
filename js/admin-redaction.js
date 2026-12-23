@@ -88,8 +88,8 @@ function redCliquer(el) {
   if (type === 'photo') {
     const url = redContenu[redCleActive] || '';
     body = `
-      <div id="red-photo-apercu" style="min-height:80px;background:var(--beige);display:flex;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden;">
-        ${url ? `<img src="${url}" style="max-width:100%;max-height:180px;object-fit:cover;">` : '<span style="color:var(--gris);font-size:0.8rem">Aucune photo</span>'}
+      <div id="red-photo-apercu" style="min-height:80px;background:var(--sable);display:flex;align-items:center;justify-content:center;margin-bottom:10px;overflow:hidden;">
+        ${url ? `<img src="${url}" style="max-width:100%;max-height:180px;object-fit:cover;">` : '<span style="color:var(--grise);font-size:0.8rem">Aucune photo</span>'}
       </div>
       <input type="text" class="controle" id="red-champ" value="${url}" oninput="redMettreAJour()" placeholder="URL de la photo" style="margin-bottom:8px">
       <button class="boutons boutons-gris" style="width:100%;margin-top:4px" onclick="redOuvrirMediatheque()">Choisir dans la médiathèque</button>`;
@@ -106,7 +106,7 @@ function redCliquer(el) {
   panneau.innerHTML = `
     <div class="red-panneau-header">
       <div class="red-panneau-label">${label}</div>
-      <button style="background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--gris);line-height:1" onclick="redFermerPanneau()">✕</button>
+      <button style="background:none;border:none;cursor:pointer;font-size:1.2rem;color:var(--grise);line-height:1" onclick="redFermerPanneau()">✕</button>
     </div>
     <div class="red-panneau-body">${body}</div>`;
   panneau.classList.add('ouvert');
@@ -136,7 +136,7 @@ function redMettreAJour() {
     const apercu = document.getElementById('red-photo-apercu');
     if (apercu) apercu.innerHTML = val
       ? `<img src="${val}" style="max-width:100%;max-height:180px;object-fit:cover;">`
-      : '<span style="color:var(--gris);font-size:0.8rem">Aucune photo</span>';
+      : '<span style="color:var(--grise);font-size:0.8rem">Aucune photo</span>';
   } else {
     redContenu[redCleActive] = val;
     document.querySelectorAll(`#red-apercu [data-key="${redCleActive}"]`).forEach(e => {
@@ -178,7 +178,7 @@ function redOuvrirMediatheque() {
         const apercuPanel = document.getElementById('red-photo-apercu');
         if (apercuPanel) apercuPanel.innerHTML = url
           ? `<img src="${url}" style="max-width:100%;max-height:180px;object-fit:cover;">`
-          : '<span style="color:var(--gris);font-size:0.8rem">Aucune photo</span>';
+          : '<span style="color:var(--grise);font-size:0.8rem">Aucune photo</span>';
         // Mise à jour aperçu preview
         const elActif = document.querySelector('#red-apercu .red-actif');
         if (elActif) {

@@ -483,15 +483,15 @@ function afficherTableauCommandes(items) {
 
     // Pastille paiement : rouge « trop payé / remboursé », orange « payé en partie »
     if (c && c.probleme_paiement) {
-      if (c.probleme_paiement.indexOf('Payé en partie') === 0) return 'var(--accent)';
-      return 'var(--danger)';
+      if (c.probleme_paiement.indexOf('Payé en partie') === 0) return 'var(--secondaire)';
+      return 'var(--rouge)';
     }
 
     // Pastille délai pour « Frais à payer » — 14 jours
     if (c && c.statut === 'Frais à payer' && c.date_frais) {
       const partsF = String(c.date_frais).split('/');
       const dateF  = new Date(partsF[2], partsF[1] - 1, partsF[0]);
-      return (Math.floor((new Date() - dateF) / 86400000) >= 14) ? 'var(--accent)' : '';
+      return (Math.floor((new Date() - dateF) / 86400000) >= 14) ? 'var(--secondaire)' : '';
     }
 
     // Pastille délai pour « En attente de paiement »
@@ -499,8 +499,8 @@ function afficherTableauCommandes(items) {
       const parts = c.date_proposition.split('/');
       const dateP = new Date(parts[2], parts[1] - 1, parts[0]);
       const jours = Math.floor((new Date() - dateP) / 86400000);
-      if (jours >= 14) return 'var(--danger)';
-      if (jours >= 7)  return 'var(--accent)';
+      if (jours >= 14) return 'var(--rouge)';
+      if (jours >= 7)  return 'var(--secondaire)';
       return '';
     }
 
@@ -519,9 +519,9 @@ function afficherTableauCommandes(items) {
       if (dispo < l.quantite) toutPlein = false;
       if (dispo > 0) toutVide  = false;
     }
-    if (toutPlein) return 'var(--primary)';
-    if (toutVide)  return 'var(--danger)';
-    return 'var(--accent)';
+    if (toutPlein) return 'var(--primaire)';
+    if (toutVide)  return 'var(--rouge)';
+    return 'var(--secondaire)';
   }
 
   function rendreBloc(titre, liste, actionHtml) {
@@ -612,8 +612,8 @@ async function voirDetailCommande(cmd_id) {
   document.getElementById('fiche-commande-titre').textContent = 'Commande' + c.cmd_id.replace('CMD-', '-');
 
   let html = `
-    <div style="margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--beige);font-size:0.92rem">
-      Date : <strong>${c.date}</strong>${c.ven_id_lien ? ` &nbsp;—&nbsp; Facture : <a href="#" onclick="event.preventDefault();voirDetailVente('${c.ven_id_lien}')" style="color:var(--primary);text-decoration:underline">${c.ven_id_lien}</a>` : ''}
+    <div style="margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--sable);font-size:0.92rem">
+      Date : <strong>${c.date}</strong>${c.ven_id_lien ? ` &nbsp;—&nbsp; Facture : <a href="#" onclick="event.preventDefault();voirDetailVente('${c.ven_id_lien}')" style="color:var(--primaire);text-decoration:underline">${c.ven_id_lien}</a>` : ''}
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
       <div style="flex:1 1 260px;min-width:260px">
@@ -622,7 +622,7 @@ async function voirDetailCommande(cmd_id) {
       <div>${echapperHtml(c.client) || '—'}</div>
       ${c.courriel ? `<div class="texte-secondaire">${echapperHtml(c.courriel)}</div>` : ''}
       ${c.telephone ? `<div class="texte-secondaire">${echapperHtml(c.telephone)}</div>` : ''}
-      ${c.code_postal ? `<div class="texte-secondaire"><a href="https://www.google.com/maps/dir/${encodeURIComponent(ORIGINE_POSTALE)}/${encodeURIComponent(c.code_postal)}" target="_blank" rel="noopener" style="color:var(--primary);text-decoration:underline" title="Distance depuis ${echapperHtml(ORIGINE_POSTALE)}">${echapperHtml(c.code_postal)}</a></div>` : ''}
+      ${c.code_postal ? `<div class="texte-secondaire"><a href="https://www.google.com/maps/dir/${encodeURIComponent(ORIGINE_POSTALE)}/${encodeURIComponent(c.code_postal)}" target="_blank" rel="noopener" style="color:var(--primaire);text-decoration:underline" title="Distance depuis ${echapperHtml(ORIGINE_POSTALE)}">${echapperHtml(c.code_postal)}</a></div>` : ''}
       ${(c.rue || c.ville || c.province) ? `<div class="texte-secondaire">${echapperHtml([c.rue, c.ville, c.province].filter(Boolean).join(', '))}</div>` : ''}
       <button class="boutons boutons-contour boutons-petit" style="margin-top:6px" onclick="modifierAdresseCommande('${c.cmd_id}')">Modifier l'adresse</button>
     </div>
@@ -633,15 +633,15 @@ async function voirDetailCommande(cmd_id) {
     <div style="margin-bottom:16px">
       <div class="libelle">Statut</div>
       <div>${etiquetteStatut(c.statut)}</div>
-      ${c.probleme_paiement ? `<div style="margin-top:4px;font-weight:500;color:${c.probleme_paiement.indexOf('Payé en partie') === 0 ? 'var(--accent)' : 'var(--danger)'}">⚠ ${echapperHtml(c.probleme_paiement)}</div>` : ''}
+      ${c.probleme_paiement ? `<div style="margin-top:4px;font-weight:500;color:${c.probleme_paiement.indexOf('Payé en partie') === 0 ? 'var(--secondaire)' : 'var(--rouge)'}">⚠ ${echapperHtml(c.probleme_paiement)}</div>` : ''}
     </div>
     ${c.no_tracage ? `<div style="margin-bottom:16px">
       <div class="libelle">Livraison</div>
       ${c.livraison_date
-        ? `<div style="font-weight:600;color:var(--primary)">✅ Livré le ${echapperHtml(String(c.livraison_date))}</div>`
+        ? `<div style="font-weight:600;color:var(--primaire)">✅ Livré le ${echapperHtml(String(c.livraison_date))}</div>`
         : `<div>${echapperHtml(c.livraison_etat || 'Pas encore vérifié')}</div>`}
       <div class="texte-secondaire" style="font-size:0.85rem">Suivi ${echapperHtml(String(c.no_tracage))}</div>
-      <a href="https://www.canadapost-postescanada.ca/track-reperage/fr#/details/${encodeURIComponent(String(c.no_tracage))}" target="_blank" style="color:var(--primary);text-decoration:underline;font-size:0.85rem">Voir chez Poste Canada</a>
+      <a href="https://www.canadapost-postescanada.ca/track-reperage/fr#/details/${encodeURIComponent(String(c.no_tracage))}" target="_blank" style="color:var(--primaire);text-decoration:underline;font-size:0.85rem">Voir chez Poste Canada</a>
     </div>` : ''}
     <div class="separateur-haut">
       <div class="libelle">Items commandés</div>`;
@@ -650,20 +650,20 @@ async function voirDetailCommande(cmd_id) {
     const dispo = l.stock_dispo || 0;
     let stockCouleur, stockTexte;
     if (dispo >= l.quantite) {
-      stockCouleur = 'var(--primary)';
+      stockCouleur = 'var(--primaire)';
       stockTexte = 'Stock prêt : ' + dispo;
     } else if (dispo > 0) {
-      stockCouleur = 'var(--accent)';
+      stockCouleur = 'var(--secondaire)';
       stockTexte = 'Stock prêt : ' + dispo + ' (pas assez)';
     } else {
-      stockCouleur = 'var(--danger)';
+      stockCouleur = 'var(--rouge)';
       stockTexte = 'Aucun stock prêt';
     }
     const proLigne = (typeof donneesProduits !== 'undefined') ? donneesProduits.find(p => String(p.pro_id) === String(l.pro_id)) : null;
     const colLigne = proLigne ? donneesCollections.find(c2 => String(c2.col_id) === String(proLigne.col_id)) : null;
     const gamLigne = proLigne ? donneesGammes.find(g2 => String(g2.gam_id) === String(proLigne.gam_id)) : null;
     const situation = [colLigne?.nom, gamLigne?.nom].filter(Boolean).join(' · ');
-    html += `<div style="padding:8px 0;border-bottom:1px solid var(--beige)">
+    html += `<div style="padding:8px 0;border-bottom:1px solid var(--sable)">
       <div>${echapperHtml(l.nom)} — ${echapperHtml(l.format_poids)} ${echapperHtml(l.format_unite)}</div>
       ${situation ? `<div class="texte-secondaire">${situation}</div>` : ''}
       <div class="texte-secondaire">Qté : ${l.quantite} × ${formaterPrix(l.prix_unitaire)} = ${formaterPrix(l.prix_unitaire * l.quantite)}</div>
@@ -689,10 +689,10 @@ async function voirDetailCommande(cmd_id) {
         <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Total des articles</span><span>${formaterPrix(totalArticles)}</span></div>
         <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Frais de livraison</span><span>${formaterPrix(livraisonNum)}</span></div>
         <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Escomptes</span><span>${rabaisNum > 0 ? '-' + formaterPrix(rabaisNum) : formaterPrix(0)}</span></div>
-        <div style="display:flex;justify-content:space-between;padding:6px 0;margin-top:2px;border-top:1px solid var(--beige);font-weight:600"><span>Total</span><span>${formaterPrix(totalCommande)}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;margin-top:2px;border-top:1px solid var(--sable);font-weight:600"><span>Total</span><span>${formaterPrix(totalCommande)}</span></div>
         <div style="display:flex;justify-content:space-between;padding:3px 0;margin-top:6px"><span>Acompte versé</span><span>${formaterPrix(c.acompte)}</span></div>
         <div style="display:flex;justify-content:space-between;padding:3px 0"><span>Paiement reçu</span><span>${formaterPrix(estPayee ? totalCommande : c.acompte)}</span></div>
-        <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--beige);color:var(--primary);font-weight:600"><span>Solde à payer</span><span>${formaterPrix(estPayee ? 0 : Math.max(0, totalCommande - (parseFloat(c.acompte) || 0)))}</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--sable);color:var(--primaire);font-weight:600"><span>Solde à payer</span><span>${formaterPrix(estPayee ? 0 : Math.max(0, totalCommande - (parseFloat(c.acompte) || 0)))}</span></div>
       </div>
     </div>`;
 
@@ -725,7 +725,7 @@ async function voirDetailCommande(cmd_id) {
     actionsHTML += `<div id="bloc-poste-${c.cmd_id}" class="cache">`;
     actionsHTML += `<div style="background:#fff4e6;border:1px solid #f0c98b;border-radius:6px;padding:10px 12px;margin-bottom:10px;font-size:0.85rem;color:#7a5a2a">⚠️ Attention, générer l'étiquette achète l'envoi chez Poste Canada et facture votre compte.</div>`;
     actionsHTML += `<div class="libelle">Poids du colis (g, boîte incluse)</div>`;
-    actionsHTML += `<input id="etiq-poids-${c.cmd_id}" type="text" inputmode="decimal" value="${c.poids_colis || ''}" placeholder="ex. 250" style="width:100%;padding:10px;border:1px solid var(--primary);border-radius:6px;margin-bottom:10px">`;
+    actionsHTML += `<input id="etiq-poids-${c.cmd_id}" type="text" inputmode="decimal" value="${c.poids_colis || ''}" placeholder="ex. 250" style="width:100%;padding:10px;border:1px solid var(--primaire);border-radius:6px;margin-bottom:10px">`;
     actionsHTML += `<button class="boutons" onclick="genererEtiquette('${c.cmd_id}')">Générer l'étiquette</button>`;
     actionsHTML += `</div>`;
   }
@@ -1023,7 +1023,7 @@ function ouvrirFormCompleter(cmd_id) {
       if (!rv || !rv.success || !rv.lignes || !rv.lignes.length) return;
       const zoneRecap = document.getElementById('form-completer-recap');
       if (!zoneRecap || cmdCompleterIdEnCours !== cmd_id) return;
-      let blocV = '<div style="margin-top:12px;padding:10px;border:1px dashed var(--accent);border-radius:6px"><div class="libelle">Version originale (avant la modification du client)</div>';
+      let blocV = '<div style="margin-top:12px;padding:10px;border:1px dashed var(--secondaire);border-radius:6px"><div class="libelle">Version originale (avant la modification du client)</div>';
       rv.lignes.forEach(function (l) {
         const pro = donneesProduits.find(p => p.pro_id === l.pro_id);
         blocV += '<div class="texte-secondaire">' + echapperHtml(pro ? pro.nom : l.pro_id) + ' — ' + echapperHtml(l.format_poids) + ' ' + echapperHtml(l.format_unite) + ' × ' + echapperHtml(l.quantite) + '</div>';
@@ -1047,9 +1047,9 @@ function ouvrirFormCompleter(cmd_id) {
     );
     const dispo = lot ? lot.nb_disponible : 0;
     let couleur, statut;
-    if (dispo >= l.quantite) { couleur = 'var(--primary)'; statut = 'pret'; }
-    else if (dispo > 0)      { couleur = 'var(--accent)';  statut = 'partiel'; }
-    else                     { couleur = 'var(--danger)';  statut = 'zero'; }
+    if (dispo >= l.quantite) { couleur = 'var(--primaire)'; statut = 'pret'; }
+    else if (dispo > 0)      { couleur = 'var(--secondaire)';  statut = 'partiel'; }
+    else                     { couleur = 'var(--rouge)';  statut = 'zero'; }
 
     const cureJours = pro && pro.cure && !isNaN(pro.cure) ? parseInt(pro.cure) : 28;
     const dateAuto  = new Date();
@@ -1274,8 +1274,8 @@ async function cmdCompleterCalculerTarif() {
     lignesDetail += '<strong>Total (taxes incluses) : ' + formaterPrix(res.montant) + '</strong>';
     const aUneRemise = (res.rabais || []).some(function(r) { return r.cout < 0; });
     lignesDetail += aUneRemise
-      ? '<br><span style="color:var(--primary)">✓ Une remise s\'applique.</span>'
-      : '<br><span style="color:var(--accent)">Aucune remise dans le détail — ce serait le tarif régulier.</span>';
+      ? '<br><span style="color:var(--primaire)">✓ Une remise s\'applique.</span>'
+      : '<br><span style="color:var(--secondaire)">Aucune remise dans le détail — ce serait le tarif régulier.</span>';
     detail.innerHTML = lignesDetail;
     appelAPIPost('updateCommandeEntete', { cmd_id: cmdCompleterIdEnCours, poids_colis: poids }).then(function (r) {
       if (!r || !r.success) {
@@ -2153,7 +2153,7 @@ function cmdAfficherTextos(liste) {
     + '<div class="form-body">'
     + '<div class="texte-secondaire" style="margin-bottom:10px">Ton appareil ouvre les messages un à la fois — un clic chacun.</div>'
     + liste.map((c, i) =>
-        '<div id="texto-' + i + '" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--beige)">'
+        '<div id="texto-' + i + '" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--sable)">'
         + '<span>' + echapperHtml(c.client || c.cmd_id) + ' <span class="texte-secondaire">' + echapperHtml(c.cmd_id) + '</span></span>'
         + '<button class="boutons boutons-petit" onclick="cmdEnvoyerTexto(' + i + ')">Texto</button></div>').join('')
     + '</div></div>';

@@ -107,7 +107,7 @@ function afficherPanneauAProduire(cmdEntetes, cmdLignes, lotsDispo, cibleId, pan
       '<td>' + echapperHtml(b.format_poids + ' ' + b.format_unite) + '</td>' +
       '<td>' + b.commande + '</td>' +
       '<td>' + dispo + '</td>' +
-      '<td style="color:' + (manque > 0 ? 'var(--rouge)' : 'var(--primary)') + ';font-weight:500">' + (manque > 0 ? manque + ' à produire' : '✅ OK') + '</td>' +
+      '<td style="color:' + (manque > 0 ? 'var(--rouge)' : 'var(--primaire)') + ';font-weight:500">' + (manque > 0 ? manque + ' à produire' : '✅ OK') + '</td>' +
     '</tr>';
   });
 

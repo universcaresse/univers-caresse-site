@@ -1,3 +1,175 @@
+/* Toutes les valeurs du site, à un seul endroit. */
+:root {
+  /* Couleurs */
+  --blanc-70: rgba(249,247,244,0.70);
+  --blanc-80: rgba(249,247,244,0.80);
+  --blancpur: #ffffff;
+  --blancpur-15: rgba(255,255,255,0.15);
+  --blancpur-45: rgba(255,255,255,0.45);
+  --blancpur-50: rgba(255,255,255,0.50);
+  --blancpur-60: rgba(255,255,255,0.60);
+  --blancpur-65: rgba(255,255,255,0.65);
+  --blancpur-70: rgba(255,255,255,0.70);
+  --blancpur-75: rgba(255,255,255,0.75);
+  --blancpur-80: rgba(255,255,255,0.80);
+  --blancpur-85: rgba(255,255,255,0.85);
+  --blancpur-88: rgba(255,255,255,0.88);
+  --blancpur-95: rgba(255,255,255,0.95);
+  --boite: #d9af5b;
+  --grise: #8b8680;
+  --grise-50: rgba(139,134,128,0.50);
+  --grise-60: rgba(139,134,128,0.60);
+  --grise-70: rgba(139,134,128,0.70);
+  --grise-foncee: #3d3b39;
+  --grise-foncee-70: rgba(61,59,57,0.70);
+  --logo: #333333;
+  --noir: #000000;
+  --noir-08: rgba(0,0,0,0.08);
+  --noir-10: rgba(0,0,0,0.10);
+  --noir-15: rgba(0,0,0,0.15);
+  --noir-20: rgba(0,0,0,0.20);
+  --noir-30: rgba(0,0,0,0.30);
+  --noir-40: rgba(0,0,0,0.40);
+  --noir-50: rgba(0,0,0,0.50);
+  --noir-60: rgba(0,0,0,0.60);
+  --noir-70: rgba(0,0,0,0.70);
+  --noir-75: rgba(0,0,0,0.75);
+  --noir-85: rgba(0,0,0,0.85);
+  --primaire: #5a8a3a;
+  --primaire-04: rgba(90,138,58,0.04);
+  --primaire-05: rgba(90,138,58,0.05);
+  --primaire-06: rgba(90,138,58,0.06);
+  --primaire-08: rgba(90,138,58,0.08);
+  --primaire-10: rgba(90,138,58,0.10);
+  --primaire-12: rgba(90,138,58,0.12);
+  --primaire-15: rgba(90,138,58,0.15);
+  --primaire-20: rgba(90,138,58,0.20);
+  --primaire-30: rgba(90,138,58,0.30);
+  --primaire-40: rgba(90,138,58,0.40);
+  --primaire-50: rgba(90,138,58,0.50);
+  --primaire-60: rgba(90,138,58,0.60);
+  --primaire-70: rgba(90,138,58,0.70);
+  --primaire-foncee: #4a6e2e;
+  --rouge: #c44536;
+  --rouge-06: rgba(196,69,54,0.06);
+  --rouge-08: rgba(196,69,54,0.08);
+  --rouge-88: rgba(196,69,54,0.88);
+  --sable: #f2e4cf;
+  --sable-15: rgba(232,220,200,0.15);
+  --sable-40: rgba(232,220,200,0.40);
+  --secondaire: #d4a445;
+  --secondaire-08: rgba(212,164,69,0.08);
+  --secondaire-12: rgba(212,164,69,0.12);
+  --secondaire-30: rgba(212,164,69,0.30);
+  --secondaire-50: rgba(212,164,69,0.50);
+  --secondaire-60: rgba(212,164,69,0.60);
+  --secondaire-70: rgba(212,164,69,0.70);
+  --square: #006AFF;
+  --texte-couleur: var(--grise-foncee);
+
+  /* Espacements */
+  --espace-2: 2px;
+  --espace-4: 4px;
+  --espace-5: 5px;
+  --espace-6: 6px;
+  --espace-8: 8px;
+  --espace-10: 10px;
+  --espace-12: 12px;
+  --espace-14: 14px;
+  --espace-16: 16px;
+  --espace-20: 20px;
+  --espace-22: 22px;
+  --espace-24: 24px;
+  --espace-28: 28px;
+  --espace-32: 32px;
+  --espace-40: 40px;
+  --espace-48: 48px;
+  --espace-56: 56px;
+  --espace-64: 64px;
+  --espace-80: 80px;
+  --espace-96: 96px;
+  --espace-120: 120px;
+  --espace-140: 140px;
+
+  /* Texte */
+  --interlettre-1: 0.1em;
+  --interlettre-02: 0.02em;
+  --interlettre-05: 0.05em;
+  --interlettre-12: 0.12em;
+  --interlettre-15: 0.15em;
+  --interlettre-20: 0.2em;
+  --interlettre-25: 0.25em;
+  --interligne-16: 1.6;
+  --interligne-17: 1.7;
+  --poids-300: 300;
+  --poids-450: 450;
+  --poids-500: 500;
+  --poids-550: 550;
+  --poids-600: 600;
+  --police-signature: 'Birthstone', cursive;
+  --police-texte: 'DM Sans', sans-serif;
+  --police-titre: 'Playfair Display', serif;
+  --texte-68: 0.68rem;
+  --texte-70: 0.70rem;
+  --texte-72: 0.72rem;
+  --texte-75: 0.75rem;
+  --texte-78: 0.78rem;
+  --texte-80: 0.80rem;
+  --texte-82: 0.82rem;
+  --texte-85: 0.85rem;
+  --texte-88: 0.88rem;
+  --texte-90: 0.90rem;
+  --texte-95: 0.95rem;
+  --texte-105: 1.05rem;
+  --texte-110: 1.10rem;
+  --texte-115: 1.15rem;
+  --texte-120: 1.2rem;
+  --texte-130: 1.30rem;
+  --texte-140: 1.4rem;
+  --texte-150: 1.50rem;
+  --texte-160: 1.6rem;
+  --texte-200: 2rem;
+  --texte-220: 2.2rem;
+  --texte-250: 2.5rem;
+  --texte-320: 3.2rem;
+  --texte-500: 5rem;
+  --texte-base: 1rem;
+
+  /* Bordures, rayons, ombres */
+  --bordure-1: 1px;
+  --bordure-2: 2px;
+  --bordure-3: 3px;
+  --bordure-05: 0.5px;
+  --ombre-forte: 0 var(--espace-4) var(--espace-16) var(--noir-30);
+  --ombre-legere: 0 var(--espace-8) var(--espace-32) var(--noir-15);
+  --rayon-1: 50%;
+  --rayon-2: 2px;
+  --rayon-4: 4px;
+
+  /* Dimensions et le reste */
+  --bord-page: 80px;
+  --bouton-cote: var(--espace-28);
+  --bouton-haut: var(--espace-10);
+  --decalage-8: -8px;
+  --modale-hauteur-max: 88vh;
+  --nav-h: 72px;
+  --opacite-inactif: 0.6;
+  --padding-mobile: 12px;
+  --padding-page: 75px;
+  --taille-16: 16px;
+  --taille-24: 24px;
+  --taille-28: 28px;
+  --taille-48: 48px;
+  --taille-64: 64px;
+  --taille-72: 72px;
+  --taille-80: 80px;
+  --taille-180: 180px;
+  --taille-220: 220px;
+  --taille-modale-max: 860px;
+  --transition-lente: 0.3s;
+  --transition-rapide: 0.2s;
+}
+
 /* ═══════════════════════════════════════
    UNIVERS CARESSE — generique.css
    Vocabulaire commun, construit au fur et à mesure.
@@ -5,139 +177,6 @@
    Indépendant : ses propres variables ci-dessous.
    ═══════════════════════════════════════ */
  
-:root {
-  /* Couleurs principales */
-  --primaire:       #5a8a3a;
-  --primaire-04:    rgba(90,138,58,0.04);
-  --primaire-08:    rgba(90,138,58,0.08);
-
-  --secondaire:     #d4a445;
-  --secondaire-04:  rgba(212,164,69,0.04);
-  --secondairee-08: rgba(212,164,69,0.08);
-
-  --rouge:          #c44536;
-  --sable:          #f2e4cf;
-
-  --blancpur:       #ffffff;
-  --blancpur-15:    rgba(255,255,255,0.15);
-  --blancpur-95:    rgba(255,255,255,0.95);
-  --blancpur-85: 	rgba(255,255,255,0.85);
-
-  --grise:          #8b8680;
-  --grise-foncee:   #3d3b39;
-
-  --noir-15:        rgba(0,0,0,0.15);
-  --noir-30:        rgba(0,0,0,0.30);
-  --noir-50:        rgba(0,0,0,0.50);
-
-  /* Ombres */
-  --ombre-legere:   0 var(--espace-8) var(--espace-32) var(--noir-15);
-  --ombre-forte:    0 var(--espace-4) var(--espace-16) var(--noir-30);
-
-  /* Bordures */
-  --bordure-05: 0.5px;
-  --bordure-1:  1px;
-  --bordure-2:  2px;
-  --bordure-3:  3px;
-
-  /* Espacements */
-  --espace-2:   2px;
-  --espace-4:   4px;
-  --espace-5:   5px;
-  --espace-6:   6px;
-  --espace-8:   8px;
-  --espace-10:  10px;
-  --espace-12:  12px;
-  --espace-14:  14px;
-  --espace-16:  16px;
-  --espace-20:  20px;
-  --espace-22:  22px;
-  --espace-24:  24px;
-  --espace-28:  28px;
-  --espace-32:  32px;
-  --espace-40:  40px;
-  --espace-48:  48px;
-  --espace-56:  56px;
-  --espace-120: 120px;
-
-  /* Tailles fixes */
-  --taille-16:  16px;
-  --taille-24:  24px;
-  --taille-28:  28px;
-  --taille-48:  48px;
-  --taille-64:  64px;
-  --taille-72:  72px;
-  --taille-80:  80px;
-  --taille-180: 180px;
-  --taille-220: 220px;
-  --taille-modale-max: 860px;
-
-  /* Le bouton */
-  --bouton-haut: var(--espace-10);
-  --bouton-cote: var(--espace-28);
-  --opacite-inactif: 0.6;
-
-  /* Rayons */
-  --rayon-1: 50%;
-
-  /* Typo — tailles */
-  --texte-68:  0.68rem;
-  --texte-70:  0.70rem;
-  --texte-72:  0.72rem;
-  --texte-78:  0.78rem;
-  --texte-80:  0.80rem;
-  --texte-85:  0.85em;
-  --texte-85r: 0.85rem;
-  --texte-88:  0.88rem;
-  --texte-90:  0.90rem;
-  --texte-95:  0.95rem;
-  --texte-105: 1.05rem;
-  --texte-115: 1.15rem;
-  --texte-140: 1.4rem;
-  --texte-160: 1.6rem;
-  --texte-base: 1rem;
-
-  /* Typo — lettrage */
-  --interlettre-02: 0.02em;
-  --interlettre-1:  0.1em;
-  --interlettre-12: 0.12em;
-  --interlettre-15: 0.15em;
-  --interlettre-25: 0.25em;
-
-  /* Typo — poids */
-  --poids-300: 300;
-  --poids-450: 450;
-  --poids-500: 500;
-  --poids-550: 550;
-  --poids-600: 600;
-
-  /* Typo — interligne */
-  --interligne-16: 1.6;
-  --interligne-17: 1.7;
-
-  /* Polices */
-  --police-texte:     'DM Sans', sans-serif;
-  --police-titre:     'Playfair Display', serif;
-  --police-signature: 'Birthstone', cursive;
-
-  /* Couleur de texte de base */
-  --texte-couleur: var(--grise-foncee);
-
-  /* Transitions */
-  --transition-rapide: 0.2s;
-  --transition-lente:  0.3s;
-
-  /* Décalages (translateY négatifs, etc.) */
-  --decalage-8: -8px;
-
-  /* Dimensions modale */
-  --modale-largeur-max: 94%;
-  --modale-hauteur-max: 88vh;
-
-  /* Marges de page */
-  --bord-page: 80px;
-}
-
 /*═════════════════════════════════════════════════
    Base du texte — generique tient seul
    ════════════════════════════════════════════════ */
@@ -462,7 +501,7 @@ thead tr { border-bottom: var(--bordure-2) solid var(--primaire); }
 :where(th) {
   text-align: left;
   font-family: var(--police-texte);
-  font-size: var(--texte-85r);
+  font-size: var(--texte-85);
   font-weight: var(--poids-600);
   color: var(--grise-foncee);
   padding: var(--espace-6) var(--espace-10) var(--espace-6) 0;
@@ -777,7 +816,7 @@ textarea.zonedetexte {
 }
 .accroche { 
 font-family:  var(--police-texte);
-font-size:    var(--texte-78 ); letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent);  font-weight: 500; min-height: 1.2rem; }
+font-size:    var(--texte-78 ); letter-spacing: var(--interlettre-25); text-transform: uppercase; color: var(--secondaire);  font-weight: 500; min-height: 1.2rem; }
 
 
 
@@ -900,7 +939,7 @@ input:autofill {
 /* Admin, de 1024 à 1199 px (iPad à l'horizontale) : le menu du haut tient sur la largeur (19 nov. 2026 : il
    débordait et « accueil » sortait de l'écran à gauche) */
 @media (min-width: 1024px) and (max-width: 1199px) {
-  .nav-admin-btn { padding: 8px 6px; letter-spacing: 0.03em; }
+  .nav-admin-btn { padding: var(--espace-8) var(--espace-6); letter-spacing: var(--interlettre-02); }
 }
 
 /* Un nombre tapé qui n'est pas clair : la case reste rouge jusqu'à la correction (22 déc. 2026) */

@@ -420,7 +420,7 @@ function venMettreAJourPromos() {
     o.value = JSON.stringify({ kind: 'programmee', promo_id: p.promo_id, statut });
     const prefix = statut === 'applicable' ? '✅ ' : `🔜 (manque ${manque}) `;
     o.textContent = prefix + p.nom;
-    if (statut === 'presque') o.style.color = 'var(--accent)';
+    if (statut === 'presque') o.style.color = 'var(--secondaire)';
     sel.appendChild(o);
   });
 
@@ -469,16 +469,16 @@ function venAppliquerPromotion() {
     if (data.statut === 'presque') {
       if (info) {
         info.style.display = 'block';
-        info.style.borderLeftColor = 'var(--accent)';
-        info.style.background = 'var(--accent-08)';
+        info.style.borderLeftColor = 'var(--secondaire)';
+        info.style.background = 'var(--secondaire-08)';
         info.textContent = '🔜 Pas encore applicable — encouragez le client à compléter sa commande !';
       }
     } else {
       const rabais = venCalculerRabais();
       if (info) {
         info.style.display = 'block';
-        info.style.borderLeftColor = 'var(--primary)';
-        info.style.background = 'var(--primary-06)';
+        info.style.borderLeftColor = 'var(--primaire)';
+        info.style.background = 'var(--primaire-06)';
         info.textContent = `✅ Rabais appliqué : -${formaterPrix(rabais)}`;
       }
     }
@@ -611,11 +611,11 @@ function ouvrirApercuFacture() {
   const nomPromo  = venGetNomPromo();
 
   let html = `
-    <div style="font-family:'DM Sans',sans-serif;color:var(--gris-fonce)">
+    <div style="font-family:'DM Sans',sans-serif;color:var(--grise-foncee)">
       `;
 
   if (client || courriel || telephone) {
-    html += `<div style="margin-bottom:16px;font-size:0.85rem;color:var(--gris)">`;
+    html += `<div style="margin-bottom:16px;font-size:0.85rem;color:var(--grise)">`;
     if (client)    html += `<div>${echapperHtml(client)}</div>`;
     if (courriel)  html += `<div>${echapperHtml(courriel)}</div>`;
     if (telephone) html += `<div>${echapperHtml(telephone)}</div>`;
@@ -624,20 +624,20 @@ function ouvrirApercuFacture() {
 
   html += `<table style="width:100%;border-collapse:collapse;margin-bottom:16px;font-size:0.85rem">
     <thead>
-      <tr style="border-bottom:2px solid var(--beige)">
-        <th style="text-align:left;padding:8px 0;color:var(--gris);font-weight:500;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase">Produit</th>
-        <th style="text-align:right;padding:8px 0;color:var(--gris);font-weight:500;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase">Total</th>
+      <tr style="border-bottom:2px solid var(--sable)">
+        <th style="text-align:left;padding:8px 0;color:var(--grise);font-weight:500;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase">Produit</th>
+        <th style="text-align:right;padding:8px 0;color:var(--grise);font-weight:500;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase">Total</th>
       </tr>
     </thead>
     <tbody>`;
 
   venPanier.forEach(l => {
     const nomGamme = venGetNomGamme(l.pro_id);
-    html += `<tr style="border-bottom:1px solid var(--beige)">
+    html += `<tr style="border-bottom:1px solid var(--sable)">
       <td style="padding:10px 0">
-        ${nomGamme ? `<div style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px">${nomGamme}</div>` : ''}
+        ${nomGamme ? `<div style="font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--secondaire);margin-bottom:2px">${nomGamme}</div>` : ''}
         <div>${l.nom} — ${l.poids} ${l.unite}</div>
-        <div style="display:flex;gap:16px;margin-top:4px;color:var(--gris);font-size:0.8rem">
+        <div style="display:flex;gap:16px;margin-top:4px;color:var(--grise);font-size:0.8rem">
           <span>Qté : ${l.quantite}</span>
           <span>${formaterPrix(l.prix_unitaire)} / unité</span>
         </div>
@@ -648,18 +648,18 @@ function ouvrirApercuFacture() {
 
   html += `</tbody></table>
     <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;font-size:0.85rem;padding-left:30%">
-      <div style="display:flex;justify-content:space-between;width:280px"><span style="color:var(--gris)">Sous-total</span><span>${formaterPrix(sousTotal)}</span></div>`;
+      <div style="display:flex;justify-content:space-between;width:280px"><span style="color:var(--grise)">Sous-total</span><span>${formaterPrix(sousTotal)}</span></div>`;
 
   if (rabais > 0) {
-    html += `<div style="display:flex;justify-content:space-between;width:280px;color:var(--primary)"><span>${echapperHtml(nomPromo || 'Rabais')}</span><span>-${formaterPrix(rabais)}</span></div>`;
+    html += `<div style="display:flex;justify-content:space-between;width:280px;color:var(--primaire)"><span>${echapperHtml(nomPromo || 'Rabais')}</span><span>-${formaterPrix(rabais)}</span></div>`;
   }
   if (livraison > 0) {
-    html += `<div style="display:flex;justify-content:space-between;width:280px"><span style="color:var(--gris)">Livraison</span><span>${formaterPrix(livraison)}</span></div>`;
+    html += `<div style="display:flex;justify-content:space-between;width:280px"><span style="color:var(--grise)">Livraison</span><span>${formaterPrix(livraison)}</span></div>`;
   }
 
-  html += `<div style="display:flex;justify-content:space-between;width:280px;font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--primary);border-top:1px solid var(--beige);padding-top:8px;margin-top:4px"><span>Total</span><span>${formaterPrix(total)}</span></div>
+  html += `<div style="display:flex;justify-content:space-between;width:280px;font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--primaire);border-top:1px solid var(--sable);padding-top:8px;margin-top:4px"><span>Total</span><span>${formaterPrix(total)}</span></div>
     </div>
-    <div style="text-align:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--beige);font-family:'Playfair Display',serif;font-style:italic;color:var(--gris);font-size:0.9rem">Merci pour votre achat !</div>
+    <div style="text-align:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--sable);font-family:'Playfair Display',serif;font-style:italic;color:var(--grise);font-size:0.9rem">Merci pour votre achat !</div>
   </div>`;
 
   document.getElementById('modal-fv-contenu').innerHTML = html;
@@ -1002,11 +1002,11 @@ async function envoyerFactureCourriel(venIdRecu) {
     venEnvoiCourrielEnCours = false;
     const apresVenteOuvert = document.getElementById('modal-apres-vente').classList.contains('ouvert');
     if (apresVenteOuvert) {
-      document.getElementById('apv-courriel').style.border = '2px solid var(--danger)';
+      document.getElementById('apv-courriel').style.border = '2px solid var(--rouge)';
       document.getElementById('apv-courriel').placeholder = 'Courriel requis';
       document.getElementById('apv-courriel').focus();
     } else if (ficheOuverte && champFvCourriel) {
-      champFvCourriel.style.border = '2px solid var(--danger)';
+      champFvCourriel.style.border = '2px solid var(--rouge)';
       champFvCourriel.placeholder = 'Courriel requis pour envoyer';
       champFvCourriel.focus();
       return;
@@ -1075,7 +1075,7 @@ async function envoyerFactureTexto(venIdRecu) {
   const telephone = (ficheOuverte && champFv ? champFv.value : '') || champApv.value || document.getElementById('ven-telephone').value;
   if (!telephone) {
     const champVisible = (ficheOuverte && champFv) ? champFv : champApv;
-    champVisible.style.border = '2px solid var(--danger)';
+    champVisible.style.border = '2px solid var(--rouge)';
     champVisible.placeholder = 'Téléphone requis pour envoyer par texto';
     champVisible.focus();
     return;

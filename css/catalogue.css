@@ -5,7 +5,7 @@
 
 /* ── BODY ── */
 .catalogue-body-print {
-  background: var(--blanc) !important;
+  background: var(--blancpur) !important;
   padding: 40px 20px;
 }
 
@@ -14,7 +14,7 @@
 
 /* ── LABEL DE PAGE ── */
 .page-label {
-  text-align: center; color: var(--gris);
+  text-align: center; color: var(--grise);
   font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
   margin-bottom: 6px; margin-top: 40px;
 }
@@ -22,7 +22,7 @@
 /* ── PAGE 8.5×11 ── */
 .page {
   width: 816px; height: 1056px;
-  background: var(--blanc);
+  background: var(--blancpur);
   margin: 0 auto 4px;
   position: relative; overflow: hidden;
   display: flex; flex-direction: column;
@@ -32,11 +32,11 @@
 .cat-pied {
   flex-shrink: 0;
   display: flex; align-items: center; gap: 14px;
-  font-size: 9px; color: var(--gris); letter-spacing: 0.06em; font-weight: 300;
+  font-size: 9px; color: var(--grise); letter-spacing: 0.06em; font-weight: 300;
 }
 .page-g .cat-pied { margin: 0 0 36px 36px; flex-direction: row; }
 .page-d .cat-pied { margin: 0 36px 36px 0; flex-direction: row; }
-.cat-pied-ligne { height: 1px; background: var(--beige); width: 30%; flex-shrink: 0; }
+.cat-pied-ligne { height: 1px; background: var(--sable); width: 30%; flex-shrink: 0; }
 
 /* ── PAGES 4-5 SAPONICA ── */
 
@@ -77,27 +77,27 @@
 }
 
 .sap4-texte { display: flex; flex-direction: column; gap: 10px; }
-.sap4-nom { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 400; color: var(--gris-fonce); line-height: 1; }
+.sap4-nom { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 400; color: var(--grise-foncee); line-height: 1; }
 .sap4-slogan { font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic; color: var(--col-hex); line-height: 1.4; }
-.sap4-description { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 300; color: var(--gris-fonce); line-height: 2; }
+.sap4-description { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 300; color: var(--grise-foncee); line-height: 2; }
 
-/* CITATION — fond var(--primary) FIXE, 80% de la largeur du page-int */
+/* CITATION — fond var(--primaire) FIXE, 80% de la largeur du page-int */
 .sap4-citation {
   flex-shrink: 0;
-  background: var(--primary);
+  background: var(--primaire);
   padding: 24px 32px;
   width: 80%;
 }
-.sap4-citation-texte { font-family: 'Playfair Display', serif; font-size: 13px; font-style: italic; color: var(--blanc); line-height: 1.9; }
+.sap4-citation-texte { font-family: 'Playfair Display', serif; font-size: 13px; font-style: italic; color: var(--blancpur); line-height: 1.9; }
 .sap4-citation-auteur { font-family: 'DM Sans', sans-serif; font-size: 8px; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 10px; }
 
 /* PAGE 5 — gamme */
 .sap5-gamme { flex-shrink: 0; margin-bottom: 24px; }
 .sap5-gamme-entete { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-.sap5-gamme-nom { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 400; color: var(--gris-fonce); }
+.sap5-gamme-nom { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 400; color: var(--grise-foncee); }
 .sap5-gamme-cube { width: 24px; height: 24px; flex-shrink: 0; background: var(--gam-hex, #c1882e); }
 .sap5-gamme-trait { height: 1px; width: 32px; background: var(--gam-hex, #c1882e); margin-bottom: 12px; }
-.sap5-gamme-desc { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 300; color: var(--gris); line-height: 1.9; }
+.sap5-gamme-desc { font-family: 'DM Sans', sans-serif; font-size: 11px; font-weight: 300; color: var(--grise); line-height: 1.9; }
 
 /* PAGE 5 — grille produits : rangées alignées, gap 48px */
 .sap5-produits { flex: 1; display: flex; flex-direction: column; gap: 24px; min-height: 0; }
@@ -128,7 +128,7 @@
 /* Photo — jamais coupée */
 .prod-photo-wrap {
   flex: 1;
-  background: var(--beige);
+  background: var(--sable);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -169,7 +169,7 @@
 
 /* ── UTILITAIRES PARTAGÉS ── */
 .photo-pleine { width: 100%; height: 100%; object-fit: cover; display: block; }
-.fondu-droite { position: absolute; inset: 0; background: linear-gradient(to right, transparent 40%, var(--blanc)); }
+.fondu-droite { position: absolute; inset: 0; background: linear-gradient(to right, transparent 40%, var(--blancpur)); }
 .fondu-bas { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.70) 100%); }
 .fondu-beige-bas { position: absolute; inset: 0; background: linear-gradient(to top, rgba(242,228,207,0.92) 0%, rgba(242,228,207,0.3) 60%, rgba(242,228,207,0.1) 100%); }
 .overflow-cache { overflow: hidden; position: relative; }
@@ -180,7 +180,7 @@
 /* ══════════════════════════════════════
    P1 — COUVERTURE
 ══════════════════════════════════════ */
-.p-cover { background: var(--blanc); } 
+.p-cover { background: var(--blancpur); } 
 
 .cover-photo {
   position: absolute;
@@ -199,21 +199,21 @@
 
 .cover-eyebrow {
   font-size: 14px; font-weight: 500; letter-spacing: 0.5em; text-transform: uppercase;
-  color: var(--blanc); display: flex; align-items: center; gap: 12px;
+  color: var(--blancpur); display: flex; align-items: center; gap: 12px;
   background: rgba(212,164,69,0.75); padding: 6px 12px; align-self: flex-start; margin-left: -50px;
 }
-.cover-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--accent); display: block; }
+.cover-eyebrow::before { content: ''; width: 20px; height: 1px; background: var(--secondaire); display: block; }
 
 .cover-cols { position: absolute; top: 100px; right: 100px; z-index: 2; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; }
 .cover-col-ligne { display: flex; align-items: center; gap: 10px; }
-.cover-col-nom { font-size: 15px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--blanc); }
+.cover-col-nom { font-size: 15px; font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; color: var(--blancpur); }
 .cover-col-carre { width: 18px; height: 18px; background: var(--col-hex); flex-shrink: 0; }
 
 /* ══════════════════════════════════════
    P2 — CHANTAL
 ══════════════════════════════════════ */
-.p-chantal { background: var(--blanc); flex-direction: column; }
-.p-chantal .page-int { flex-direction: row; background: var(--blanc); }
+.p-chantal { background: var(--blancpur); flex-direction: column; }
+.p-chantal .page-int { flex-direction: row; background: var(--blancpur); }
 
 .chantal-photo { 
   width: 340px;
@@ -234,21 +234,21 @@
   content: ''; 
   position: absolute; 
   inset: 0; 
-  background: linear-gradient(to right, transparent 40%, var(--beige)); 
+  background: linear-gradient(to right, transparent 40%, var(--sable)); 
 }
 
 
 .chantal-texte { flex: 1; padding: 80px 56px 0; display: flex; flex-direction: column; gap: 20px; }
 
-.chantal-titre { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; color: var(--gris-fonce); line-height: 1.2; }
-.chantal-titre em { font-style: italic; color: var(--primary); }
-.chantal-corps { font-size: 13px; color: var(--gris); line-height: 2; font-weight: 300; }
-.chantal-citation { border-left: 2px solid var(--accent); padding-left: 18px; font-family: 'Playfair Display', serif; font-size: 13px; font-style: italic; color: var(--gris-fonce); line-height: 1.8; }
+.chantal-titre { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; color: var(--grise-foncee); line-height: 1.2; }
+.chantal-titre em { font-style: italic; color: var(--primaire); }
+.chantal-corps { font-size: 13px; color: var(--grise); line-height: 2; font-weight: 300; }
+.chantal-citation { border-left: 2px solid var(--secondaire); padding-left: 18px; font-family: 'Playfair Display', serif; font-size: 13px; font-style: italic; color: var(--grise-foncee); line-height: 1.8; }
 
 /* ══════════════════════════════════════
    P3 — TABLE DES MATIÈRES
 ══════════════════════════════════════ */
-.p-tdm { background: var(--blanc); }
+.p-tdm { background: var(--blancpur); }
 .p-tdm .page-int { overflow: hidden; position: relative; }
 
 .tdm-overlay { position: absolute; inset: 0; background: linear-gradient(to left, rgba(255,255,255,1) 40%, rgba(255,255,255,0.6) 65%, rgba(255,255,255,0.1) 100%); }
@@ -256,12 +256,12 @@
 .tdm-corps { position: relative; z-index: 2; width: 100%; height: 100%; padding: 60px 64px 60px 120px; display: flex; flex-direction: column; justify-content: center; gap: 32px; }
 
 .tdm-liste { display: flex; flex-direction: column; }
-.tdm-ligne { display: flex; align-items: center; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--beige-40); }
-.tdm-ligne:first-child { border-top: 1px solid var(--beige-40); }
+.tdm-ligne { display: flex; align-items: center; gap: 14px; padding: 20px 0; border-bottom: 1px solid var(--sable-40); }
+.tdm-ligne:first-child { border-top: 1px solid var(--sable-40); }
 .tdm-carre { width: 10px; height: 10px; flex-shrink: 0; }
-.tdm-nom { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; color: var(--gris-fonce); white-space: nowrap; }
-.tdm-slogan { font-size: 11px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris); flex: 1; }
-.tdm-page { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; color: var(--beige); min-width: 32px; text-align: right; }
+.tdm-nom { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 400; color: var(--grise-foncee); white-space: nowrap; }
+.tdm-slogan { font-size: 11px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grise); flex: 1; }
+.tdm-page { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; color: var(--sable); min-width: 32px; text-align: right; }
 
 /* ══════════════════════════════════════
    STRUCTURE COMMUNE — COLLECTIONS
@@ -272,7 +272,7 @@
 .col-hero-photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
 .col-hero-contenu { position: absolute; bottom: 0; left: 0; right: 0; padding: 0 48px 24px; z-index: 2; }
 .col-hero-trait { width: 28px; height: 2px; margin-bottom: 10px; background: var(--col-hex); }
-.col-hero-nom { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 400; color: var(--blanc); line-height: 1; margin-bottom: 5px; }
+.col-hero-nom { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 400; color: var(--blancpur); line-height: 1; margin-bottom: 5px; }
 .col-hero-slogan { font-size: 10px; font-weight: 300; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blanc-80); }
 
 .col-corps { flex: 1; padding: 20px 36px 0; display: flex; flex-direction: column; overflow: hidden; }
@@ -287,19 +287,19 @@
 .cat-carte-visuel { flex: 1; overflow: hidden; }
 .cat-carte-visuel img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .cat-carte-hex { background: var(--col-hex); padding: 8px 10px; flex-shrink: 0; }
-.cat-carte-nom { font-family: 'Playfair Display', serif; font-size: 9px; font-weight: 600; color: var(--blanc); line-height: 1.2; margin-bottom: 2px; }
+.cat-carte-nom { font-family: 'Playfair Display', serif; font-size: 9px; font-weight: 600; color: var(--blancpur); line-height: 1.2; margin-bottom: 2px; }
 .cat-carte-desc { font-size: 7px; font-weight: 300; color: var(--blanc-70); font-style: italic; line-height: 1.4; margin-bottom: 3px; }
 .cat-carte-prix { font-size: 8px; font-weight: 400; color: var(--blanc-80); letter-spacing: 0.04em; }
 
 /* ── PAGE PARTAGÉE ── */
 .p-partage { display: flex; flex-direction: column; }
 
-.col-mini { flex: 1; display: flex; flex-direction: column; border-bottom: 1px solid var(--beige); overflow: hidden; }
+.col-mini { flex: 1; display: flex; flex-direction: column; border-bottom: 1px solid var(--sable); overflow: hidden; }
 .col-mini:last-of-type { border-bottom: none; }
 .col-mini-entete { padding: 14px 48px 8px; display: flex; align-items: baseline; gap: 12px; flex-shrink: 0; }
 .col-mini-trait { width: 16px; height: 2px; flex-shrink: 0; margin-top: 6px; }
 .col-mini-nom { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 400; }
-.col-mini-slogan { font-size: 8px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris); margin-left: auto; }
+.col-mini-slogan { font-size: 8px; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grise); margin-left: auto; }
 .col-mini-grille { padding: 0 48px 10px; display: grid; gap: 8px; flex: 1; }
 .col-mini-grille.g3 { grid-template-columns: repeat(3, 1fr); }
 .col-mini-grille.g4 { grid-template-columns: repeat(4, 1fr); }
@@ -312,13 +312,13 @@
 .sap-page-gauche .page-int-g { flex-direction: row; }
 
 .sap-photo-collection { width: 280px; flex-shrink: 0; position: relative; overflow: hidden; }
-.sap-photo-fondu { position: absolute; inset: 0; background: linear-gradient(to right, transparent 40%, var(--blanc)); }
+.sap-photo-fondu { position: absolute; inset: 0; background: linear-gradient(to right, transparent 40%, var(--blancpur)); }
 
 .sap-contenu-gauche { flex: 1; padding: 40px 32px 0 28px; display: flex; flex-direction: column; overflow: hidden; }
-.sap-nom { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 400; color: var(--gris-fonce); line-height: 1; margin-bottom: 6px; }
-.sap-slogan { font-size: 9px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gris); margin-bottom: 16px; }
+.sap-nom { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 400; color: var(--grise-foncee); line-height: 1; margin-bottom: 6px; }
+.sap-slogan { font-size: 9px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grise); margin-bottom: 16px; }
 .sap-description { margin-bottom: 20px; }
-.sap-description p { font-size: 10px; line-height: 1.8; color: var(--gris); font-weight: 300; margin-bottom: 8px; }
+.sap-description p { font-size: 10px; line-height: 1.8; color: var(--grise); font-weight: 300; margin-bottom: 8px; }
 .sap-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; flex: 1; }
 
 .sap-page-droite { display: flex; flex-direction: column; position: relative; background: color-mix(in srgb, var(--col-hex) 9%, white); }
@@ -342,16 +342,16 @@
 .sap-bande-v { position: absolute; left: 0; top: 0; bottom: 0; width: 30%; background: var(--col-hex); display: flex; align-items: flex-end; padding: 10px 6px; z-index: 2; }
 .sap-bande-v-texte { width: 100%; }
 
-.sap-bas-blanc { flex-shrink: 0; height: 30%; background: var(--blanc); padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; }
+.sap-bas-blanc { flex-shrink: 0; height: 30%; background: var(--blancpur); padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; }
 .sap-trait-hex { width: 16px; height: 2px; margin-bottom: 5px; background: var(--col-hex); }
 .sap-photo-bas { position: absolute; bottom: 0; left: 0; right: 0; padding: 8px 10px; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%); }
 
-.sap-carte-nom { font-family: 'Playfair Display', serif; font-size: 9px; font-weight: 600; color: var(--blanc); line-height: 1.2; margin-bottom: 2px; }
+.sap-carte-nom { font-family: 'Playfair Display', serif; font-size: 9px; font-weight: 600; color: var(--blancpur); line-height: 1.2; margin-bottom: 2px; }
 .sap-carte-nom-v { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 8px; }
-.sap-bas-blanc .sap-carte-nom { color: var(--gris-fonce); }
+.sap-bas-blanc .sap-carte-nom { color: var(--grise-foncee); }
 .sap-carte-desc { font-size: 7px; font-weight: 300; color: var(--blanc-70); font-style: italic; line-height: 1.4; margin-bottom: 3px; }
 .sap-carte-prix { font-size: 8px; font-weight: 400; color: var(--blanc-80); letter-spacing: 0.04em; }
-.sap-prix-fonce { color: var(--gris); }
+.sap-prix-fonce { color: var(--grise); }
 
 /* ══════════════════════════════════════
    PETIT NUAGE — PAGE 6
@@ -363,45 +363,45 @@
 .pn-photo-petite { flex: 1; overflow: hidden; margin-top: 48px; }
 
 .pn-texte { padding: 24px 56px 16px; flex-shrink: 0; }
-.pn-nom { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 400; color: var(--gris-fonce); margin-bottom: 4px; }
-.pn-slogan { font-size: 8px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gris); margin-bottom: 14px; }
-.pn-description p { font-size: 11px; line-height: 1.8; color: var(--gris); font-weight: 300; margin-bottom: 6px; }
+.pn-nom { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 400; color: var(--grise-foncee); margin-bottom: 4px; }
+.pn-slogan { font-size: 8px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grise); margin-bottom: 14px; }
+.pn-description p { font-size: 11px; line-height: 1.8; color: var(--grise); font-weight: 300; margin-bottom: 6px; }
 
 .pn-grille { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 56px; flex: 1; }
 
 /* ══════════════════════════════════════
    CAPRIN — PAGE 7
 ══════════════════════════════════════ */
-.cap-page { background: var(--blanc); flex-direction: column; }
+.cap-page { background: var(--blancpur); flex-direction: column; }
 
 .cap-haut { display: flex; height: 380px; flex-shrink: 0; }
 .cap-haut-texte { flex: 1; padding: 40px 36px 32px 48px; display: flex; flex-direction: column; justify-content: center; }
 .cap-haut-photo { flex: 1; overflow: hidden; }
 
-.cap-nom { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; color: var(--gris-fonce); line-height: 1; margin-bottom: 6px; }
-.cap-slogan { font-size: 8px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gris); margin-bottom: 16px; }
-.cap-description p { font-size: 11px; line-height: 1.8; color: var(--gris); font-weight: 300; margin-bottom: 8px; }
+.cap-nom { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 400; color: var(--grise-foncee); line-height: 1; margin-bottom: 6px; }
+.cap-slogan { font-size: 8px; font-weight: 300; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grise); margin-bottom: 16px; }
+.cap-description p { font-size: 11px; line-height: 1.8; color: var(--grise); font-weight: 300; margin-bottom: 8px; }
 
 .cap-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px 48px 0; flex: 1; }
 
 /* ══════════════════════════════════════
    PHILOSOPHIE
 ══════════════════════════════════════ */
-.p-philo { background: var(--gris-fonce); justify-content: center; align-items: center; }
+.p-philo { background: var(--grise-foncee); justify-content: center; align-items: center; }
 .philo-contenu { padding: 64px; text-align: center; max-width: 560px; z-index: 2; }
-.philo-trait { width: 32px; height: 1px; background: var(--accent); margin: 0 auto 20px; }
+.philo-trait { width: 32px; height: 1px; background: var(--secondaire); margin: 0 auto 20px; }
 .philo-valeurs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; text-align: left; margin-top: 48px; }
 
 /* ══════════════════════════════════════
    DOS DE COUVERTURE
 ══════════════════════════════════════ */
-.p-dos { background: var(--blanc); justify-content: center; align-items: center; }
+.p-dos { background: var(--blancpur); justify-content: center; align-items: center; }
 .dos-corps { text-align: center; padding: 48px; }
 .dos-marque { font-size: 52px; margin-bottom: 6px; }
-.dos-sep { width: 40px; height: 1px; background: var(--beige); margin: 32px auto; }
+.dos-sep { width: 40px; height: 1px; background: var(--sable); margin: 32px auto; }
 .dos-coords { margin-bottom: 28px; }
-.dos-coord { font-size: 12px; color: var(--gris-fonce); letter-spacing: 0.04em; margin-bottom: 6px; }
-.dos-note { font-size: 10px; color: var(--gris); line-height: 1.8; font-style: italic; max-width: 340px; margin: 0 auto 40px; }
+.dos-coord { font-size: 12px; color: var(--grise-foncee); letter-spacing: 0.04em; margin-bottom: 6px; }
+.dos-note { font-size: 10px; color: var(--grise); line-height: 1.8; font-style: italic; max-width: 340px; margin: 0 auto 40px; }
 .dos-dots { display: flex; gap: 8px; justify-content: center; }
 .dos-dot { width: 8px; height: 8px; border-radius: 50%; }
 
@@ -425,8 +425,8 @@
 }
 
 .livre-bouton {
-  background: var(--gris-fonce);
-  color: var(--blanc);
+  background: var(--grise-foncee);
+  color: var(--blancpur);
   border: none;
   padding: 10px 28px;
   font-family: 'DM Sans', sans-serif;
@@ -447,7 +447,7 @@
   font-size: 10px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--gris-fonce);
+  color: var(--grise-foncee);
   min-width: 120px;
   text-align: center;
 }
